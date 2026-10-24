@@ -69,4 +69,18 @@ class FieldSettingsTest extends TestCase
         $this->environment->db->results = array(array(array('settings' => base64_encode('malformed serialized settings'))));
         $this->assertSame(array(), (new FieldSettingsSubject)->getSettings());
     }
+    /**
+     * Preserve a legacy escaped dictionary and its original valid-prefix tolerance.
+     *
+     * @return void
+     */
+    public function testLegacyEscapedSettingsRemainReadable()
+    {
+        $settings = new FieldSettingsSubject('low_title');
+        foreach (array('', 'trailing') as $suffix) {
+            $this->environment->db->results = array(array(array('settings' => base64_encode('a:1:{s:4:"name";S:1:"\41";}' . $suffix))));
+            $this->assertSame(array('name' => 'A'), $settings->getSettings());
+        }
+    }
+
 }

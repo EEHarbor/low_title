@@ -26,7 +26,7 @@ class AutoloadTest extends TestCase
         $directory = sys_get_temp_dir() . '/low-title-loader-' . getmypid() . '-' . bin2hex(random_bytes(6));
         mkdir($directory);
         $root = dirname(__DIR__, 3);
-        $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, '-d', 'opcache.enable_cli=' . (in_array($case, array('opcache', 'restricted-opcache-api'), true) ? '1' : '0'), '-d', 'opcache.validate_permission=' . ($case === 'opcache' ? '1' : '0'));
+        $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, '-d', 'opcache.enable_cli=' . (in_array($case, array('opcache', 'restricted-opcache-api'), true) ? '1' : '0'), '-d', 'opcache.validate_permission=' . ($case === 'opcache' ? '1' : '0'));
         if ($case === 'no-opcache-api') {
             $command = array_merge($command, array('-d', 'disable_functions=opcache_get_configuration'));
         }

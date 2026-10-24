@@ -44,7 +44,7 @@ while IFS='|' read -r label request ee_version case_name; do
         arguments+=("$temp_dir")
         flags+=(-d "session.save_handler=files" -d "session.use_cookies=0" -d "session.cache_limiter=")
     fi
-    if LOW_TITLE_COVERAGE_SOURCE= LOW_TITLE_EE_REQUEST="$request" LOW_TITLE_EE_VERSION="$ee_version" LOW_TITLE_BRANCH_REPORT="$report_dir/$label.raw.json" TMPDIR="$temp_dir" "$runtime" -d error_reporting=-1 -d display_errors=stderr -d "sys_temp_dir=$temp_dir" -d "zend_extension=$extension" -d xdebug.mode=coverage -d "auto_prepend_file=$root/tests/Support/BranchFilter.php" "${flags[@]}" "$script" "${arguments[@]}" > "$report_dir/$label.stdout.json" 2> "$report_dir/$label.stderr.txt"; then
+    if LOW_TITLE_COVERAGE_SOURCE= LOW_TITLE_EE_REQUEST="$request" LOW_TITLE_EE_VERSION="$ee_version" LOW_TITLE_BRANCH_REPORT="$report_dir/$label.raw.json" TMPDIR="$temp_dir" "$runtime" -d error_reporting=-1 -d display_errors=stderr -d display_startup_errors=1 -d "sys_temp_dir=$temp_dir" -d "zend_extension=$extension" -d xdebug.mode=coverage -d "auto_prepend_file=$root/tests/Support/BranchFilter.php" "${flags[@]}" "$script" "${arguments[@]}" > "$report_dir/$label.stdout.json" 2> "$report_dir/$label.stderr.txt"; then
         printf '0' > "$report_dir/$label.exit"
     else
         printf '%s' "$?" > "$report_dir/$label.exit"

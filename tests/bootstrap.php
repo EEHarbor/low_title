@@ -1,9 +1,6 @@
 <?php
 
-error_reporting(E_ALL);
-set_error_handler(static function ($severity, $message, $file, $line) {
-    throw new \ErrorException($message, 0, $severity, $file, $line);
-}, E_ALL);
+require_once __DIR__ . '/strict-diagnostics.php';
 require_once __DIR__ . '/Support/Coverage.php';
 \LowTitleTests\Coverage::start(dirname(__DIR__));
 require_once __DIR__ . '/Support/Environment.php';

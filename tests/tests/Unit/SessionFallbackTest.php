@@ -28,7 +28,7 @@ class SessionFallbackTest extends TestCase
         mkdir($directory);
         $root = dirname(__DIR__, 3);
         try {
-            $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, '-d', 'session.save_handler=files', '-d', 'session.use_cookies=0', '-d', 'session.cache_limiter=', $root . '/tests/scripts/session-probe.php', $case, $directory);
+            $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, '-d', 'session.save_handler=files', '-d', 'session.use_cookies=0', '-d', 'session.cache_limiter=', $root . '/tests/scripts/session-probe.php', $case, $directory);
             $process = Process::run($command, $root, array_merge(getenv(), array('TMPDIR' => $directory, 'LOW_TITLE_BRANCH_REPORT' => '', 'LOW_TITLE_COVERAGE_SOURCE' => '')));
             $result = json_decode($process['stdout'], true);
             if (!is_array($result)) {

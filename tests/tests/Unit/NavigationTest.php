@@ -170,7 +170,7 @@ class NavigationTest extends TestCase
         $directory = sys_get_temp_dir() . '/low-title-navigation-' . getmypid() . '-' . bin2hex(random_bytes(6));
         mkdir($directory, 0700);
         $root = dirname(__DIR__, 3);
-        $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, $root . '/tests/scripts/navigation-probe.php', $case, $directory);
+        $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, $root . '/tests/scripts/navigation-probe.php', $case, $directory);
         try {
             $process = Process::run($command, $root, array_merge($_ENV, array('LOW_TITLE_COVERAGE_SOURCE' => '', 'LOW_TITLE_BRANCH_REPORT' => '', 'TMPDIR' => $directory)));
             $result = json_decode($process['stdout'], true);

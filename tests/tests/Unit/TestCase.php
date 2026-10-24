@@ -20,7 +20,7 @@ abstract class TestCase extends PHPUnitTestCase
     protected function setUp(): void
     {
         $this->callerReporting = error_reporting();
-        error_reporting(E_ALL);
+        error_reporting(-1);
         $this->callerGlobals = array();
         foreach (array('_GET', '_POST', '_REQUEST', '_SERVER', '_COOKIE', '_FILES', '_ENV', '_SESSION', 'low_title_ee', 'low_title_form_calls') as $name) {
             $this->callerGlobals[$name] = array(array_key_exists($name, $GLOBALS), isset($GLOBALS[$name]) ? $GLOBALS[$name] : null);

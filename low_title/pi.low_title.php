@@ -18,13 +18,13 @@ use Low\Title\FluxCapacitor\Base\Pi;
 
 class Low_title extends Pi
 {
+    public $return_data = '';
+
 
     /**
-     * Entry
+     * Resolve and format the requested entry title.
      *
-     * Get title for entry
-     *
-     * @return  string
+     * @return string The tag output.
      */
     public function entry()
     {
@@ -119,7 +119,7 @@ class Low_title extends Pi
             $pages = isset($pages[$site_id]) ? $pages[$site_id] : false;
 
             // Flip id => page_uri
-            if (is_array($pages) && is_array($pages['uris'])) {
+            if (is_array($pages) && isset($pages['uris']) && is_array($pages['uris'])) {
                 $pages = array_flip($pages['uris']);
             }
 
@@ -397,15 +397,15 @@ class Low_title extends Pi
     // --------------------------------------------------------------------
 
     /**
-     * Format
+     * Format the tag output after normalizing a missing title to an empty string.
      *
-     * Format return data
-     *
-     * @access  private
-     * @return  void
+     * @return void
      */
     private function _format()
     {
+        if ($this->return_data === null) {
+            $this->return_data = '';
+        }
         if (!strlen($this->return_data) || ee()->TMPL->fetch_param('format') === 'no') {
             return;
         }

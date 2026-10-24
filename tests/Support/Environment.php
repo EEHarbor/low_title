@@ -441,6 +441,6 @@ class Environment extends \stdClass
      */
     public static function diagnostic($severity, $message, $file, $line)
     {
-        throw new ErrorException($message, 0, $severity, $file, $line);
+        \LowTitleDiagnostics::handle($severity, $message, $file, $line);
     }
 }

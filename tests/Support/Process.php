@@ -16,6 +16,13 @@ class Process
      */
     public static function run(array $command, $directory, array $environment, $timeout = 2.0)
     {
+        if ($command[0] === PHP_BINARY) {
+            array_splice($command, 1, 0, array('-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'log_errors=0'));
+        }
+        $identityPath = getenv('LOW_TITLE_RUNTIME_IDENTITIES');
+        if ($identityPath && !array_key_exists('LOW_TITLE_RUNTIME_IDENTITIES', $environment)) {
+            $environment['LOW_TITLE_RUNTIME_IDENTITIES'] = $identityPath;
+        }
         $output = tmpfile();
         $errors = tmpfile();
         $process = null;
@@ -36,7 +43,7 @@ class Process
         }
         try {
             $controlPath = stream_get_meta_data($control)['uri'];
-            $wrapper = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'xdebug.mode=off', dirname(__DIR__) . '/scripts/process-worker.php', $controlPath);
+            $wrapper = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'log_errors=0', '-d', 'xdebug.mode=off', dirname(__DIR__) . '/scripts/process-worker.php', $controlPath);
             $process = proc_open(array_merge($wrapper, $command), array(0 => array('pipe', 'r'), 1 => $output, 2 => $errors), $pipes, $directory, $environment);
             if (!is_resource($process)) {
                 throw new \RuntimeException('Cannot start the native process');

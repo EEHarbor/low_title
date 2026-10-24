@@ -1,9 +1,6 @@
 <?php
 
-error_reporting(E_ALL);
-set_error_handler(static function ($severity, $message, $file, $line) {
-    throw new \ErrorException($message, 0, $severity, $file, $line);
-}, E_ALL);
+require_once dirname(__DIR__) . '/strict-diagnostics.php';
 require dirname(__DIR__) . '/Support/Encryption.php';
 require dirname(__DIR__) . '/bootstrap.php';
 require dirname(__DIR__) . '/Support/BaseSubjects.php';

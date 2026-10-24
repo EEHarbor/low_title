@@ -32,7 +32,7 @@ class FixtureInstallationTest extends TestCase
         $copy = $directory . '/low_title/low_title.phar';
         copy($archive, $copy);
         $this->assertSame(hash_file('sha256', $archive), hash_file('sha256', $copy));
-        $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, $root . '/tests/scripts/fixture-probe.php', $case, $directory);
+        $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, $root . '/tests/scripts/fixture-probe.php', $case, $directory);
         try {
             $process = Process::run($command, $root, array_merge($_ENV, array('LOW_TITLE_COVERAGE_SOURCE' => '', 'LOW_TITLE_BRANCH_REPORT' => '', 'TMPDIR' => $directory)));
             $stdout = $process['stdout'];

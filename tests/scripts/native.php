@@ -1,9 +1,6 @@
 <?php
 
-error_reporting(E_ALL);
-set_error_handler(static function ($severity, $message, $file, $line) {
-    throw new \ErrorException($message, 0, $severity, $file, $line);
-}, E_ALL);
+require_once dirname(__DIR__) . '/strict-diagnostics.php';
 ini_set('display_errors', 'stderr');
 $case = $argv[1];
 if ($case === 'bridge-version') {
@@ -117,7 +114,12 @@ try {
         }
     }
     if ($case === 'static-info') {
-        Low_title::info();
+        ee()->db->results = array(array());
+        $info = Low_title::info();
+        $metadata = json_decode(file_get_contents(dirname(__DIR__, 2) . '/low_title/addon.json'), true);
+        if ($info !== array('pi_name' => $metadata['name'], 'pi_version' => $metadata['version'], 'pi_author' => 'EEHarbor', 'pi_author_url' => 'https://eeharbor.com', 'pi_description' => $metadata['description'])) {
+            throw new RuntimeException('Static plugin metadata changed');
+        }
     }
     if ($case === 'load-all') {
         $phar = new Phar(dirname(__DIR__, 2) . '/low_title/low_title.phar');
@@ -136,6 +138,13 @@ try {
         $class = 'Low\\Title\\' . str_replace('/', '\\', substr($case, 5));
         if (!class_exists($class)) {
             throw new RuntimeException('Unable to load ' . $class);
+        }
+    }
+    if ($case === 'caught-diagnostic') {
+        try {
+            @trigger_error('Low Title owned caught diagnostic', E_USER_DEPRECATED);
+        } catch (ErrorException $error) {
+            // The durable receipt must reject this otherwise successful process.
         }
     }
     if ($case === 'suppressed-diagnostic') {

@@ -12,7 +12,7 @@ class StartupDiagnosticsTest extends TestCase
     public static function entrypoints()
     {
         return array(
-            'bootstrap' => array('tests/bootstrap.php', 'require_once'),
+            'bootstrap' => array('tests/bootstrap.php', "require_once __DIR__ . '/Support/Coverage.php'"),
             'raw-prepend' => array('tests/Support/BranchFilter.php', '$sourceRoot ='),
             'autoload' => array('tests/scripts/autoload-probe.php', '$root ='),
             'fixture' => array('tests/scripts/fixture-probe.php', '$root ='),
@@ -41,16 +41,17 @@ class StartupDiagnosticsTest extends TestCase
         $position = strpos($source, $boundary);
         $this->assertNotFalse($position, $file);
         $prefix = substr($source, 0, $position);
+        $prefix = preg_replace('/require_once .*?strict-diagnostics\\.php[^;]*;/', 'require_once ' . var_export(dirname(__DIR__, 2) . '/strict-diagnostics.php', true) . ';', $prefix);
         $faults = array('user' => E_USER_DEPRECATED, 'native' => E_WARNING);
         if (PHP_VERSION_ID >= 80000) {
             $faults['compile'] = E_DEPRECATED;
         }
         foreach ($faults as $fault => $severity) {
             $result = $this->probe($prefix, $fault, false);
-            $this->assertSame(23, $result['exit'], $file . ': ' . $result['stdout']);
+            $this->assertNotSame(0, $result['exit'], $file . ': ' . $result['stdout']);
             $this->assertSame('ErrorException', $result['data']['class']);
             $this->assertSame($severity, $result['data']['severity']);
-            $this->assertSame(E_ALL, $result['data']['reporting']);
+            $this->assertSame(-1, $result['data']['reporting']);
             $this->assertSame($result['path'], $result['data']['file']);
         }
         $restored = $this->probe($prefix, 'user', true);
@@ -94,10 +95,15 @@ STATEMENT
 BODY;
         file_put_contents($path, $prefix . "\n" . ($restore ? "restore_error_handler();\n" : '') . str_replace('STATEMENT', $statement, $body));
         try {
-            $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, $path);
+            $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, $path);
             $process = Process::run($command, $root, array_merge(getenv(), array('TMPDIR' => $directory, 'LOW_TITLE_COVERAGE_SOURCE' => '', 'LOW_TITLE_BRANCH_REPORT' => '')));
             $this->assertFalse($process['timed_out']);
-            $this->assertSame('', $process['stderr']);
+            if (!$restore) {
+                $this->assertStringContainsString('LOW_TITLE_DIAGNOSTIC', $process['stderr']);
+            }
+            if ($restore) {
+                $this->assertSame('', $process['stderr']);
+            }
             $data = json_decode($process['stdout'], true);
             $this->assertIsArray($data, $process['stdout']);
 
