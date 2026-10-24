@@ -18,12 +18,11 @@ use Low\Title\FluxCapacitor\FluxCapacitor;
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Mcp
 {
     public $flux;
-    public $version;
-    public $nav;
-    public $data = array();
 
 
     public function __construct()

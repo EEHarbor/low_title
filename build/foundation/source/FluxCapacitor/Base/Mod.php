@@ -13,10 +13,11 @@ use Low\Title\FluxCapacitor\FluxCapacitor;
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Mod
 {
     public $flux;
-    public $version;
 
 
     public function __construct()

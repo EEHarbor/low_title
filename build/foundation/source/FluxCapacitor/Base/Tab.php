@@ -14,10 +14,11 @@ use Low\Title\FluxCapacitor\Conduit\Version;
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Tab
 {
     public $flux;
-    public $version;
 
 
     public function __construct()

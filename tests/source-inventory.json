@@ -1,6 +1,6 @@
 {
     "baseline": "e3e13533ab0e67d13cdd16bedc0e377fa13910f0",
-    "archive_sha256": "f5a4c397b702dfb6d9cd2cd056dd82041d58a24ff86c5e99c7ffe7fba66cee65",
+    "archive_sha256": "0ec90a0d43ed97007e4d3fd449adced6ae49c09ccc2b4bf6d809ab47d18a7692",
     "files": {
         "low_title/addon.setup.php": {
             "origin": "low_title/addon.setup.php",
@@ -63,97 +63,97 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Ext.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Ext.php",
-            "sha256": "38effb49ef26566727df36156fa2b0628a0b2ce63a6a9b5fbaaf4da4113c917a",
-            "bytes": 5932,
+            "sha256": "c14f0c9396da0d7bf1dc6d1c097962c31a39398cad21a821983c0c9473318dfc",
+            "bytes": 5951,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 30,
-                    "end_line": 37,
+                    "line": 28,
+                    "end_line": 35,
                     "executable": true
                 },
                 {
                     "name": "activateExtension",
-                    "line": 39,
-                    "end_line": 47,
+                    "line": 37,
+                    "end_line": 45,
                     "executable": true
                 },
                 {
                     "name": "updateExtension",
-                    "line": 49,
-                    "end_line": 54,
+                    "line": 47,
+                    "end_line": 52,
                     "executable": true
                 },
                 {
                     "name": "disableExtension",
-                    "line": 60,
-                    "end_line": 73,
+                    "line": 58,
+                    "end_line": 71,
                     "executable": true
                 },
                 {
                     "name": "updateVersion",
-                    "line": 75,
-                    "end_line": 88,
+                    "line": 73,
+                    "end_line": 86,
                     "executable": true
                 },
                 {
                     "name": "registerExtension",
-                    "line": 90,
-                    "end_line": 125,
+                    "line": 88,
+                    "end_line": 123,
                     "executable": true
                 },
                 {
                     "name": "unregisterExtension",
-                    "line": 127,
-                    "end_line": 141,
+                    "line": 125,
+                    "end_line": 139,
                     "executable": true
                 },
                 {
                     "name": "cpCustomMenu",
-                    "line": 150,
-                    "end_line": 158,
+                    "line": 148,
+                    "end_line": 156,
                     "executable": true
                 },
                 {
                     "name": "disable_extension",
-                    "line": 168,
-                    "end_line": 171,
+                    "line": 166,
+                    "end_line": 169,
                     "executable": true
                 },
                 {
                     "name": "activate_extension",
-                    "line": 173,
-                    "end_line": 176,
+                    "line": 171,
+                    "end_line": 174,
                     "executable": true
                 },
                 {
                     "name": "update_extension",
-                    "line": 178,
-                    "end_line": 181,
+                    "line": 176,
+                    "end_line": 179,
                     "executable": true
                 },
                 {
                     "name": "update_version",
-                    "line": 183,
-                    "end_line": 186,
+                    "line": 181,
+                    "end_line": 184,
                     "executable": true
                 },
                 {
                     "name": "register_extension",
-                    "line": 197,
-                    "end_line": 200,
+                    "line": 195,
+                    "end_line": 198,
                     "executable": true
                 },
                 {
                     "name": "unregister_extension",
-                    "line": 209,
-                    "end_line": 212,
+                    "line": 207,
+                    "end_line": 210,
                     "executable": true
                 },
                 {
                     "name": "cp_custom_menu",
-                    "line": 214,
-                    "end_line": 217,
+                    "line": 212,
+                    "end_line": 215,
                     "executable": true
                 }
             ],
@@ -161,8 +161,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Ft.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Ft.php",
-            "sha256": "b925bde49dc9fb43e6d172b050d69b76d16fad872aa1f8877047b9184782b682",
-            "bytes": 4930,
+            "sha256": "1ff5201d7a7f4f4227d50c88b30e8579376104f0e2c6664803fe78d6d0eb7642",
+            "bytes": 4981,
             "functions": [
                 {
                     "name": "__construct",
@@ -217,43 +217,43 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Mcp.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Mcp.php",
-            "sha256": "90a5c18b3cd4d47a1bc982ea31def5f74a5860ad16e41c4267ef43dfd09ecc22",
-            "bytes": 7765,
+            "sha256": "a1b05eaac162d3c2d82353b5f3e39e46b30201aff765b48d724f49f0ce9c63b4",
+            "bytes": 7804,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 29,
-                    "end_line": 38,
+                    "line": 28,
+                    "end_line": 37,
                     "executable": true
                 },
                 {
                     "name": "index",
-                    "line": 40,
-                    "end_line": 43,
+                    "line": 39,
+                    "end_line": 42,
                     "executable": true
                 },
                 {
                     "name": "license",
-                    "line": 45,
-                    "end_line": 68,
+                    "line": 44,
+                    "end_line": 67,
                     "executable": true
                 },
                 {
                     "name": "save_license",
-                    "line": 70,
-                    "end_line": 140,
+                    "line": 69,
+                    "end_line": 139,
                     "executable": true
                 },
                 {
                     "name": "paginateModel",
-                    "line": 152,
-                    "end_line": 187,
+                    "line": 151,
+                    "end_line": 186,
                     "executable": true
                 },
                 {
                     "name": "canIncludeNav",
-                    "line": 195,
-                    "end_line": 208,
+                    "line": 194,
+                    "end_line": 207,
                     "executable": true
                 }
             ],
@@ -261,19 +261,19 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Mod.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Mod.php",
-            "sha256": "1e54b0dc09ddccb26e630836849f3019aa456d6947f535b1505dec3917e377c3",
-            "bytes": 1208,
+            "sha256": "471d86ce1751e83bb1e31d23cd95941989884117a6bf4f692c350825bc11b000",
+            "bytes": 1292,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 22,
-                    "end_line": 26,
+                    "line": 23,
+                    "end_line": 27,
                     "executable": true
                 },
                 {
                     "name": "getParameter",
-                    "line": 36,
-                    "end_line": 50,
+                    "line": 37,
+                    "end_line": 51,
                     "executable": true
                 }
             ],
@@ -281,19 +281,19 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Pi.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Pi.php",
-            "sha256": "7584dde9823809571f1c3cc01b015ac3a602d0c1f8f16d8a08b14eed64a29531",
-            "bytes": 1092,
+            "sha256": "f2c9c07f7794c34fecd70bc1f432c3e528e56cf0e87d4bd4f95265c3c46330dd",
+            "bytes": 1176,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 22,
-                    "end_line": 26,
+                    "line": 23,
+                    "end_line": 27,
                     "executable": true
                 },
                 {
                     "name": "info",
-                    "line": 33,
-                    "end_line": 43,
+                    "line": 34,
+                    "end_line": 44,
                     "executable": true
                 }
             ],
@@ -301,43 +301,43 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Tab.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Tab.php",
-            "sha256": "aa6fb200035b851bb18fd1c5f15473c119b3cab79752db85926fa85b368a22cb",
-            "bytes": 2033,
+            "sha256": "c8d2fed67b8b0082663282f5e6010c0767129df262ff07aae6f88fd481df3a5e",
+            "bytes": 2117,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 23,
-                    "end_line": 32,
+                    "line": 24,
+                    "end_line": 33,
                     "executable": true
                 },
                 {
                     "name": "display",
-                    "line": 35,
-                    "end_line": 38,
+                    "line": 36,
+                    "end_line": 39,
                     "executable": true
                 },
                 {
                     "name": "publish_tabs",
-                    "line": 41,
-                    "end_line": 44,
+                    "line": 42,
+                    "end_line": 45,
                     "executable": true
                 },
                 {
                     "name": "save",
-                    "line": 47,
-                    "end_line": 50,
+                    "line": 48,
+                    "end_line": 51,
                     "executable": true
                 },
                 {
                     "name": "publish_data_db",
-                    "line": 53,
-                    "end_line": 56,
+                    "line": 54,
+                    "end_line": 57,
                     "executable": true
                 },
                 {
                     "name": "getEntryVariables",
-                    "line": 58,
-                    "end_line": 77,
+                    "line": 59,
+                    "end_line": 78,
                     "executable": true
                 }
             ],
@@ -345,8 +345,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Upd.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Upd.php",
-            "sha256": "c25f459c89ac83d775587d027f0c78745511ad1be48019018b799dcd1a22b9f7",
-            "bytes": 4075,
+            "sha256": "970d75a75867862305362fa99d37d03226909a7e0df6836db01df8c09a102a41",
+            "bytes": 4134,
             "functions": [
                 {
                     "name": "__construct",
@@ -645,8 +645,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE2.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE2.php",
-            "sha256": "bec288434e5e37896c409977f0d36b314e52d27008b9d8807c0909db49abd377",
-            "bytes": 17130,
+            "sha256": "392be32e9567d23521e4f4b1e81600ace36bc0bf116ec4415f02dc86a128896d",
+            "bytes": 17089,
             "functions": [
                 {
                     "name": "__construct",
@@ -827,8 +827,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE3.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE3.php",
-            "sha256": "832e9070b8cba5778b525fea70332ee5aa8250dfe85e5f8aa1a0c485d1f2fd26",
-            "bytes": 17609,
+            "sha256": "a340d7ec67a22456d3868466d9dba1f04a83cfaa4d9770462dc3556513eb2788",
+            "bytes": 17568,
             "functions": [
                 {
                     "name": "__construct",
@@ -1015,8 +1015,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE4.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE4.php",
-            "sha256": "edb60b3e95c1cf7b5f90d43628b4918e743c82f2f76e78f2e41c0ef6f602aa8d",
-            "bytes": 17693,
+            "sha256": "f0d3f3c8ba52125276c6b678484b159a6da57e233156a3d6b79ee97df7db12d8",
+            "bytes": 17652,
             "functions": [
                 {
                     "name": "__construct",
@@ -1203,8 +1203,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE5.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE5.php",
-            "sha256": "ef68d77fdaa38ac1c2392d20968f779868cdb8b683e40f3876ec0cba0acea3d3",
-            "bytes": 17693,
+            "sha256": "6206c70bd2f5c9571677cdfab5c76df8c96cec1ea860ec945209a107e7ade1fb",
+            "bytes": 17652,
             "functions": [
                 {
                     "name": "__construct",
@@ -1398,8 +1398,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/GlobalFieldSettings.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/GlobalFieldSettings.php",
-            "sha256": "dad70c2d2b372f7ebaceec963a9a7e8eeefc9f62eb36fd33e196e93e1bce69b4",
-            "bytes": 2332,
+            "sha256": "468afad6a2ba42196334ed089785cfa84fdcb97bfea9af6673126f164dfc3166",
+            "bytes": 2549,
             "functions": [
                 {
                     "name": "__construct",
@@ -1410,19 +1410,19 @@
                 {
                     "name": "getSetting",
                     "line": 25,
-                    "end_line": 32,
+                    "end_line": 40,
                     "executable": true
                 },
                 {
                     "name": "getSettings",
-                    "line": 40,
-                    "end_line": 57,
+                    "line": 48,
+                    "end_line": 65,
                     "executable": true
                 },
                 {
                     "name": "updateSetting",
-                    "line": 59,
-                    "end_line": 74,
+                    "line": 67,
+                    "end_line": 82,
                     "executable": true
                 }
             ],
@@ -1430,103 +1430,103 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/McpNav.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/McpNav.php",
-            "sha256": "278c5cc3a116b6b1c0f4346ae9ef6e4152678b6871c784706153ffa11edf1b62",
-            "bytes": 7991,
+            "sha256": "70b584046d4bd5982425b5c29d3e2313f8628c9b0c4a6a37284266768d976b37",
+            "bytes": 8078,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 34,
-                    "end_line": 61,
+                    "line": 35,
+                    "end_line": 62,
                     "executable": true
                 },
                 {
                     "name": "generateNav",
-                    "line": 67,
-                    "end_line": 78,
+                    "line": 68,
+                    "end_line": 79,
                     "executable": true
                 },
                 {
                     "name": "formatItems",
-                    "line": 80,
-                    "end_line": 112,
+                    "line": 81,
+                    "end_line": 113,
                     "executable": true
                 },
                 {
                     "name": "itemsToNav",
-                    "line": 114,
-                    "end_line": 128,
+                    "line": 115,
+                    "end_line": 129,
                     "executable": true
                 },
                 {
                     "name": "buttonsToItems",
-                    "line": 130,
-                    "end_line": 138,
+                    "line": 131,
+                    "end_line": 139,
                     "executable": true
                 },
                 {
                     "name": "setActive",
-                    "line": 140,
-                    "end_line": 167,
+                    "line": 141,
+                    "end_line": 168,
                     "executable": true
                 },
                 {
                     "name": "setBreadcrumb",
-                    "line": 169,
-                    "end_line": 175,
+                    "line": 170,
+                    "end_line": 176,
                     "executable": true
                 },
                 {
                     "name": "getActiveItem",
-                    "line": 177,
-                    "end_line": 180,
+                    "line": 178,
+                    "end_line": 181,
                     "executable": true
                 },
                 {
                     "name": "deferGenerate",
-                    "line": 182,
-                    "end_line": 185,
+                    "line": 183,
+                    "end_line": 186,
                     "executable": true
                 },
                 {
                     "name": "preGenerateNav",
-                    "line": 187,
-                    "end_line": 189,
+                    "line": 188,
+                    "end_line": 190,
                     "executable": true
                 },
                 {
                     "name": "postGenerateNav",
-                    "line": 191,
-                    "end_line": 193,
+                    "line": 192,
+                    "end_line": 194,
                     "executable": true
                 },
                 {
                     "name": "getUrl",
-                    "line": 222,
-                    "end_line": 235,
+                    "line": 223,
+                    "end_line": 236,
                     "executable": true
                 },
                 {
                     "name": "defaultItems",
-                    "line": 237,
-                    "end_line": 240,
+                    "line": 238,
+                    "end_line": 241,
                     "executable": true
                 },
                 {
                     "name": "defaultButtons",
-                    "line": 242,
-                    "end_line": 245,
+                    "line": 243,
+                    "end_line": 246,
                     "executable": true
                 },
                 {
                     "name": "defaultActiveMap",
-                    "line": 247,
-                    "end_line": 250,
+                    "line": 248,
+                    "end_line": 251,
                     "executable": true
                 },
                 {
                     "name": "setToolbarIcon",
-                    "line": 252,
-                    "end_line": 267,
+                    "line": 253,
+                    "end_line": 268,
                     "executable": true
                 }
             ],
@@ -1670,67 +1670,67 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/Version.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/Version.php",
-            "sha256": "f8506c2b0caa8d1464a818c9b3e14362fcb4ac0863613874a0baed95109c5c97",
-            "bytes": 27779,
+            "sha256": "48c157e36a78483ba0b4c49543256574f500f0a6df5e1cf3d55fd3e6bca1d1df",
+            "bytes": 27866,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 25,
-                    "end_line": 29,
+                    "line": 26,
+                    "end_line": 30,
                     "executable": true
                 },
                 {
                     "name": "keyExistsForAddon",
-                    "line": 31,
-                    "end_line": 46,
+                    "line": 32,
+                    "end_line": 47,
                     "executable": true
                 },
                 {
                     "name": "saveLicenseKey",
-                    "line": 48,
-                    "end_line": 65,
+                    "line": 49,
+                    "end_line": 66,
                     "executable": true
                 },
                 {
                     "name": "deleteLicenseKey",
-                    "line": 67,
-                    "end_line": 72,
+                    "line": 68,
+                    "end_line": 73,
                     "executable": true
                 },
                 {
                     "name": "verifyLicenseTable",
-                    "line": 79,
-                    "end_line": 133,
+                    "line": 80,
+                    "end_line": 134,
                     "executable": true
                 },
                 {
                     "name": "check",
-                    "line": 140,
-                    "end_line": 197,
+                    "line": 141,
+                    "end_line": 198,
                     "executable": true
                 },
                 {
                     "name": "getLicenseKey",
-                    "line": 199,
-                    "end_line": 212,
+                    "line": 200,
+                    "end_line": 213,
                     "executable": true
                 },
                 {
                     "name": "getIgnoreSite",
-                    "line": 214,
-                    "end_line": 226,
+                    "line": 215,
+                    "end_line": 227,
                     "executable": true
                 },
                 {
                     "name": "getOpenSSLPublicKey",
-                    "line": 228,
-                    "end_line": 231,
+                    "line": 229,
+                    "end_line": 232,
                     "executable": true
                 },
                 {
                     "name": "spiderSafe",
-                    "line": 233,
-                    "end_line": 241,
+                    "line": 234,
+                    "end_line": 242,
                     "executable": true
                 }
             ],
@@ -1823,25 +1823,25 @@
         },
         "low_title/serialization.php": {
             "origin": "low_title/serialization.php",
-            "sha256": "8dbe5ab9ac8b3be5c4542b1be16fdd93035c149872bc9053c1215bb624fce883",
-            "bytes": 5461,
+            "sha256": "20615fe09e542f2ced7f6871692302bad21e0b5665dd9e44d862b436ff013c9b",
+            "bytes": 6415,
             "functions": [
                 {
                     "name": "decode",
                     "line": 15,
-                    "end_line": 51,
+                    "end_line": 59,
                     "executable": true
                 },
                 {
                     "name": "{closure}",
-                    "line": 30,
-                    "end_line": 45,
+                    "line": 28,
+                    "end_line": 52,
                     "executable": true
                 },
                 {
                     "name": "normalizeEscapedStrings",
-                    "line": 59,
-                    "end_line": 156,
+                    "line": 67,
+                    "end_line": 164,
                     "executable": true
                 }
             ],

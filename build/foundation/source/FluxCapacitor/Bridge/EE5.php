@@ -507,10 +507,10 @@ class EE5 extends AbstractBridge
             require_once PATH_THIRD . 'low_title/serialization.php';
             $encoded = $ftSettingsQuery->row('settings');
             $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $ftSettings = is_string($stored) && strpos($stored, 'a:') === 0 ? \Low\Title\SerializedData::decode($stored) : array();
+            $ftSettings = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : array();
 
             // It is possible there is actually nothing in the FT settings. So if not, just return an empty array
-            if (!is_array($ftSettings)) {
+            if (!$ftSettings) {
                 $ftSettings = array();
             }
         } else {

@@ -14,11 +14,11 @@ use Low\Title\FluxCapacitor\Conduit\Version;
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Upd
 {
     public $flux;
-    public $version;
-    public $module_name;
 
     public $has_cp_backend = 'y';
     public $has_publish_fields = 'n';

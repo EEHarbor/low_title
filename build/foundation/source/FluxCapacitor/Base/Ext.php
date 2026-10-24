@@ -15,13 +15,11 @@ use Low\Title\FluxCapacitor\FluxCapacitor;
 
 // --------------------------------------------------------------------
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Ext
 {
     public $flux;
-    public $version;
-    public $name;
-    public $description;
-    public $docs_url;
 
     public $settings=array();
     public $hooks=array();

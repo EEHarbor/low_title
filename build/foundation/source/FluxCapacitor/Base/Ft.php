@@ -31,11 +31,11 @@ if (!defined('Low\Title\VERSION')) {
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 abstract class Ft extends \EE_Fieldtype
 {
     public $flux;
-    public $version;
-    public $GlobalFieldSettings;
 
     public $rows = array();
     public $content_types = array('channel');

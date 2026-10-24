@@ -334,7 +334,7 @@ clearstatcache();
 
 Extract_low_title::go();
 __HALT_COMPILER(); ?>
-ˇ            low_title.phar    	   index.php{  Ç›j{  -DGÌ      )   FluxCapacitor/Conduit/PersistentCache.phpª!  Ç›jª!  ÄπÈ´§      %   FluxCapacitor/Conduit/StaticCache.phpﬁ  Ç›jﬁ  $Œ~§          FluxCapacitor/Conduit/McpNav.php7  Ç›j7  (»˜1Ì      !   FluxCapacitor/Conduit/Version.phpÉl  Ç›jÉl  ÂÌ      -   FluxCapacitor/Conduit/GlobalFieldSettings.php	  Ç›j	  `\u"§         FluxCapacitor/Bridge/EE2.phpÍB  Ç›jÍB  ïSÛ‚Ì         FluxCapacitor/Bridge/EE3.php…D  Ç›j…D  	ò¨AÌ         FluxCapacitor/Bridge/EE4.phpE  Ç›jE  Dü©ËÌ         FluxCapacitor/Bridge/EE5.phpE  Ç›jE  …ªÀ§         FluxCapacitor/Bridge/EE6.phpÆ  Ç›jÆ  R√„N§         FluxCapacitor/Bridge/EE.phpw  Ç›jw  Fu∞Ì      '   FluxCapacitor/Bridge/AbstractBridge.phpX  Ç›jX  ÑÀ-Ì         FluxCapacitor/FluxCapacitor.php!  Ç›j!  Ï)$ÛÌ         FluxCapacitor/Base/Ft.phpB  Ç›jB  xíçÌ         FluxCapacitor/Base/Tab.phpÒ  Ç›jÒ  5`˘´Ì         FluxCapacitor/Base/Pi.phpD  Ç›jD  VMï§         FluxCapacitor/Base/Upd.phpÎ  Ç›jÎ  ¶Ê?¬Ì         FluxCapacitor/Base/Mod.php∏  Ç›j∏  QåÎÌ         FluxCapacitor/Base/Mcp.phpU  Ç›jU  ¬ ˝oÌ         FluxCapacitor/Base/Ext.php,  Ç›j,  é^6rÌ         Views/license.phpÍ)  Ç›jÍ)  ätc3Ì      <?php
+ˇ            low_title.phar    	   index.php{  ú›j{  -DGÌ      )   FluxCapacitor/Conduit/PersistentCache.phpª!  ú›jª!  ÄπÈ´§      %   FluxCapacitor/Conduit/StaticCache.phpﬁ  ú›jﬁ  $Œ~§          FluxCapacitor/Conduit/McpNav.phpé  ú›jé  ™ﬁÉsÌ      !   FluxCapacitor/Conduit/Version.php⁄l  ú›j⁄l  /LÚWÌ      -   FluxCapacitor/Conduit/GlobalFieldSettings.phpı	  ú›jı	  Ü{◊‚§         FluxCapacitor/Bridge/EE2.php¡B  ú›j¡B  á!ÙÌ         FluxCapacitor/Bridge/EE3.php†D  ú›j†D  fìÌ         FluxCapacitor/Bridge/EE4.phpÙD  ú›jÙD  ¨Ã]ÌÌ         FluxCapacitor/Bridge/EE5.phpÙD  ú›jÙD  ˚÷[§         FluxCapacitor/Bridge/EE6.phpÆ  ú›jÆ  R√„N§         FluxCapacitor/Bridge/EE.phpw  ú›jw  Fu∞Ì      '   FluxCapacitor/Bridge/AbstractBridge.phpX  ú›jX  ÑÀ-Ì         FluxCapacitor/FluxCapacitor.php!  ú›j!  Ï)$ÛÌ         FluxCapacitor/Base/Ft.phpu  ú›ju  &˚ òÌ         FluxCapacitor/Base/Tab.phpE  ú›jE  ø:ıºÌ         FluxCapacitor/Base/Pi.phpò  ú›jò  ·(C√§         FluxCapacitor/Base/Upd.php&  ú›j&  bÇ€Ì         FluxCapacitor/Base/Mod.php  ú›j  õÒøæÌ         FluxCapacitor/Base/Mcp.php|  ú›j|  ˆÕ.tÌ         FluxCapacitor/Base/Ext.php?  ú›j?  ™ÇD¥Ì         Views/license.phpÍ)  ú›jÍ)  ätc3Ì      <?php
 // Register a new autoloader
 spl_autoload_register(function ($class_name) {
     // This is the PHAR path for this addon
@@ -745,9 +745,10 @@ if (is_file(PATH_THIRD . 'low_title/Conduit/McpNav.php')) {
  * @link            https://eeharbor.com
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 abstract class McpNav
 {
-    public $flux;
 
     private $items = array();
     private $buttons = array();
@@ -1010,9 +1011,10 @@ use Low\Title\FluxCapacitor\Conduit\StaticCache;
  * @link            https://eeharbor.com
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Version
 {
-    public $flux;
 
     // Assume the license table is corrupt until we can verify otherwise.
     private $table_corrupt = true;
@@ -1242,10 +1244,10 @@ namespace Low\Title\FluxCapacitor\Conduit;
 
 use Low\Title\FluxCapacitor\FluxCapacitor;
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class GlobalFieldSettings
 {
-    public $flux;
-    public $fieldtype_name;
 
     public function __construct($fieldtype_name=null)
     {
@@ -1254,25 +1256,33 @@ class GlobalFieldSettings
     }
 
     /**
-     * Read one fieldtype setting without diagnosing a missing key.
+     * Read array/string offsets or invoke the native ArrayAccess getter directly.
      *
-     * @param string $name Setting name.
-     * @return mixed Setting value or null when absent.
-     * @throws \Throwable When a stored object callback or external diagnostic handler throws.
+     * @param string $name Setting key.
+     * @return mixed Setting value or null when an array key is absent.
+     * @throws \Throwable When a stored callback or native getter fails.
      */
     public function getSetting($name)
     {
         $ftSettings = $this->getSettings();
-        if ($ftSettings) {
-            return array_key_exists($name, $ftSettings) ? $ftSettings[$name] : null;
+        if (!$ftSettings) {
+            return null;
         }
-        return null;
+        if ($ftSettings instanceof \ArrayAccess) {
+            return $ftSettings[$name];
+        }
+
+        if (!is_array($ftSettings) && !is_string($ftSettings)) {
+            return null;
+        }
+
+        return isset($ftSettings[$name]) ? $ftSettings[$name] : null;
     }
 
     /**
      * Read a persisted fieldtype dictionary while preserving valid legacy storage.
      *
-     * @return array|null Settings, or null when no fieldtype row exists.
+     * @return mixed Native saved settings, an empty array, or null without a row.
      * @throws \Throwable When a stored object callback or external diagnostic handler throws.
      */
     public function getSettings()
@@ -1285,8 +1295,8 @@ class GlobalFieldSettings
             require_once PATH_THIRD . 'low_title/serialization.php';
             $encoded = $ftSettingsQuery->row('settings');
             $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $decoded = is_string($stored) && strpos($stored, 'a:') === 0 ? \Low\Title\SerializedData::decode($stored) : false;
-            $ftSettings = is_array($decoded) ? $decoded : array();
+            $decoded = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : false;
+            $ftSettings = $decoded ?: array();
         } else {
             return null;
         }
@@ -1790,10 +1800,10 @@ class EE2 extends AbstractBridge
             require_once PATH_THIRD . 'low_title/serialization.php';
             $encoded = $ftSettingsQuery->row('settings');
             $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $ftSettings = is_string($stored) && strpos($stored, 'a:') === 0 ? \Low\Title\SerializedData::decode($stored) : array();
+            $ftSettings = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : array();
 
             // It is possible there is actually nothing in the FT settings. So if not, just return an empty array
-            if (!is_array($ftSettings)) {
+            if (!$ftSettings) {
                 $ftSettings = array();
             }
         } else {
@@ -2353,10 +2363,10 @@ class EE3 extends AbstractBridge
             require_once PATH_THIRD . 'low_title/serialization.php';
             $encoded = $ftSettingsQuery->row('settings');
             $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $ftSettings = is_string($stored) && strpos($stored, 'a:') === 0 ? \Low\Title\SerializedData::decode($stored) : array();
+            $ftSettings = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : array();
 
             // It is possible there is actually nothing in the FT settings. So if not, just return an empty array
-            if (!is_array($ftSettings)) {
+            if (!$ftSettings) {
                 $ftSettings = array();
             }
         } else {
@@ -2899,10 +2909,10 @@ class EE4 extends AbstractBridge
             require_once PATH_THIRD . 'low_title/serialization.php';
             $encoded = $ftSettingsQuery->row('settings');
             $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $ftSettings = is_string($stored) && strpos($stored, 'a:') === 0 ? \Low\Title\SerializedData::decode($stored) : array();
+            $ftSettings = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : array();
 
             // It is possible there is actually nothing in the FT settings. So if not, just return an empty array
-            if (!is_array($ftSettings)) {
+            if (!$ftSettings) {
                 $ftSettings = array();
             }
         } else {
@@ -3445,10 +3455,10 @@ class EE5 extends AbstractBridge
             require_once PATH_THIRD . 'low_title/serialization.php';
             $encoded = $ftSettingsQuery->row('settings');
             $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $ftSettings = is_string($stored) && strpos($stored, 'a:') === 0 ? \Low\Title\SerializedData::decode($stored) : array();
+            $ftSettings = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : array();
 
             // It is possible there is actually nothing in the FT settings. So if not, just return an empty array
-            if (!is_array($ftSettings)) {
+            if (!$ftSettings) {
                 $ftSettings = array();
             }
         } else {
@@ -3750,11 +3760,11 @@ if (!defined('Low\Title\VERSION')) {
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 abstract class Ft extends \EE_Fieldtype
 {
     public $flux;
-    public $version;
-    public $GlobalFieldSettings;
 
     public $rows = array();
     public $content_types = array('channel');
@@ -3891,10 +3901,11 @@ use Low\Title\FluxCapacitor\Conduit\Version;
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Tab
 {
     public $flux;
-    public $version;
 
 
     public function __construct()
@@ -3968,10 +3979,11 @@ use Low\Title\FluxCapacitor\FluxCapacitor;
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Pi
 {
     public $flux;
-    public $version;
 
 
     public function __construct()
@@ -4013,11 +4025,11 @@ use Low\Title\FluxCapacitor\Conduit\Version;
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Upd
 {
     public $flux;
-    public $version;
-    public $module_name;
 
     public $has_cp_backend = 'y';
     public $has_publish_fields = 'n';
@@ -4149,10 +4161,11 @@ use Low\Title\FluxCapacitor\FluxCapacitor;
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Mod
 {
     public $flux;
-    public $version;
 
 
     public function __construct()
@@ -4205,12 +4218,11 @@ use Low\Title\FluxCapacitor\FluxCapacitor;
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Mcp
 {
     public $flux;
-    public $version;
-    public $nav;
-    public $data = array();
 
 
     public function __construct()
@@ -4411,13 +4423,11 @@ use Low\Title\FluxCapacitor\FluxCapacitor;
 
 // --------------------------------------------------------------------
 
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Ext
 {
     public $flux;
-    public $version;
-    public $name;
-    public $description;
-    public $docs_url;
 
     public $settings=array();
     public $hooks=array();
@@ -4866,4 +4876,4 @@ class Ext
 
     <?php echo form_close(); ?>
 </div>
-∏Ó¿ÀêKÍ âD^·Ω¶ÈÇ   GBMB
+¸∏~\”oé&gU=(°‰{ëQ}W   GBMB

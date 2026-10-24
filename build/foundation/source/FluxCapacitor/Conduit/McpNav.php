@@ -17,9 +17,10 @@ if (is_file(PATH_THIRD . 'low_title/Conduit/McpNav.php')) {
  * @link            https://eeharbor.com
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 abstract class McpNav
 {
-    public $flux;
 
     private $items = array();
     private $buttons = array();

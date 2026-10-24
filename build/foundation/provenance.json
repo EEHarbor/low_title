@@ -148,8 +148,14 @@
   "tools_comparison": "10 of22 members match current4.11 source after shipped4.9 tokens and original JS; remaining version-specific source differences retained, never upgraded.",
   "serialization_helper": {
     "source": "Fieldpack fieldpack/ff2ee2/serialization.php",
-    "commit": "e1b07ae668c405ff214d006f718d3f56eb07c571",
-    "sha256": "75bf802b848754220fe3155ac1718984b9d045ed77e4fa59f4f413bddf5d3e2a",
-    "authorship": "slot07 native decode boundary with slot04 lexical lineage; slot08 independently reviewed, then adapted namespace/class/PHPDoc only in loose low_title/serialization.php."
+    "commit": "c5e2d33ff02d60a5d93222bf9907a9a89fa0a613",
+    "sha256": "82c9c4af371b19faa78ac181e78836540a3b8c18e6b5083dec117fb8a8606fc8",
+    "authorship": "Original slot07 decode boundary/slot04 lexical lineage; slot08 native API correction informed by read-only slot01/05 proofs, retargeted namespace/class/PHPDoc only. Current writer08 authored the correction; different independent review is required.",
+    "prior_source": {
+      "source": "Fieldpack fieldpack/ff2ee2/serialization.php",
+      "commit": "e1b07ae668c405ff214d006f718d3f56eb07c571",
+      "sha256": "75bf802b848754220fe3155ac1718984b9d045ed77e4fa59f4f413bddf5d3e2a",
+      "authorship": "slot07 native decode boundary with slot04 lexical lineage; slot08 independently reviewed, then adapted namespace/class/PHPDoc only in loose low_title/serialization.php."
+    }
   }
 }

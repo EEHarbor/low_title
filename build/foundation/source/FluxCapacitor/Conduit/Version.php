@@ -14,9 +14,10 @@ use Low\Title\FluxCapacitor\Conduit\StaticCache;
  * @link            https://eeharbor.com
  * @copyright       Copyright (c) 2018, Tom Jaeger/EEHarbor
  */
+// Retain legacy subclass visibility and magic storage for undeclared fields.
+#[\AllowDynamicProperties]
 class Version
 {
-    public $flux;
 
     // Assume the license table is corrupt until we can verify otherwise.
     private $table_corrupt = true;
