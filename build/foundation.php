@@ -30,6 +30,9 @@ try {
     $archive = new Phar($temporary . '/low_title.phar', FilesystemIterator::CURRENT_AS_FILEINFO | FilesystemIterator::KEY_AS_FILENAME, 'low_title.phar');
     $archive->buildFromDirectory($contents);
     $stub = file_get_contents($source . '/stub.php');
+    if (!preg_match('/\bconst LEN = ([0-9]+);/', $stub, $length) || (int) $length[1] !== strlen($stub)) {
+        throw new RuntimeException('Extraction stub manifest offset does not match its byte length.');
+    }
     $archive->setStub($stub);
     $archive->setSignatureAlgorithm(Phar::SHA1);
 

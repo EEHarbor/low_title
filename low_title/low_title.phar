@@ -109,7 +109,7 @@ const GZ = 0x1000;
 const BZ2 = 0x2000;
 const MASK = 0x3000;
 const START = 'index.php';
-const LEN = 8022;
+const LEN = 8088;
 /**
  * Extract the archive into an owned directory and optionally execute its entry.
  *
@@ -313,6 +313,7 @@ return $data;
  */
 static function _removeTmpFiles($temp, $origdir)
 {
+$temp = rtrim($temp, DIRECTORY_SEPARATOR === '\\' ? '/\\' : '/');
 if (is_link($temp)) {
 unlink($temp);
 chdir($origdir);
@@ -334,7 +335,7 @@ clearstatcache();
 
 Extract_low_title::go();
 __HALT_COMPILER(); ?>
-ÿ            low_title.phar    	   index.php{  œİj{  -DGí      )   FluxCapacitor/Conduit/PersistentCache.php»!  œİj»!  €¹é«¤      %   FluxCapacitor/Conduit/StaticCache.phpŞ  œİjŞ  $Î~¤          FluxCapacitor/Conduit/McpNav.php  œİj  ªŞƒsí      !   FluxCapacitor/Conduit/Version.phpÚl  œİjÚl  /LòWí      -   FluxCapacitor/Conduit/GlobalFieldSettings.phpõ	  œİjõ	  †{×â¤         FluxCapacitor/Bridge/EE2.phpÁB  œİjÁB  ‡!ôí         FluxCapacitor/Bridge/EE3.php D  œİj D  f“í         FluxCapacitor/Bridge/EE4.phpôD  œİjôD  ¬Ì]íí         FluxCapacitor/Bridge/EE5.phpôD  œİjôD  ûÖ[¤         FluxCapacitor/Bridge/EE6.php®  œİj®  RÃãN¤         FluxCapacitor/Bridge/EE.phpw  œİjw  Fu°í      '   FluxCapacitor/Bridge/AbstractBridge.phpX  œİjX  „Ë-í         FluxCapacitor/FluxCapacitor.php!  œİj!  ì)$óí         FluxCapacitor/Base/Ft.phpu  œİju  &û ˜í         FluxCapacitor/Base/Tab.phpE  œİjE  ¿:õ¼í         FluxCapacitor/Base/Pi.php˜  œİj˜  á(CÃ¤         FluxCapacitor/Base/Upd.php&  œİj&  b‚Ûí         FluxCapacitor/Base/Mod.php  œİj  ›ñ¿¾í         FluxCapacitor/Base/Mcp.php|  œİj|  öÍ.tí         FluxCapacitor/Base/Ext.php?  œİj?  ª‚D´í         Views/license.phpê)  œİjê)  Štc3í      <?php
+ÿ            low_title.phar    	   index.php{  $İj{  -DGí      )   FluxCapacitor/Conduit/PersistentCache.php&  $İj&  oEÕ¤      %   FluxCapacitor/Conduit/StaticCache.phpŞ  $İjŞ  $Î~¤          FluxCapacitor/Conduit/McpNav.php  $İj  ªŞƒsí      !   FluxCapacitor/Conduit/Version.phpÚl  $İjÚl  /LòWí      -   FluxCapacitor/Conduit/GlobalFieldSettings.phpõ	  $İjõ	  †{×â¤         FluxCapacitor/Bridge/EE2.phpÁB  $İjÁB  ‡!ôí         FluxCapacitor/Bridge/EE3.php D  $İj D  f“í         FluxCapacitor/Bridge/EE4.phpôD  $İjôD  ¬Ì]íí         FluxCapacitor/Bridge/EE5.phpôD  $İjôD  ûÖ[¤         FluxCapacitor/Bridge/EE6.php®  $İj®  RÃãN¤         FluxCapacitor/Bridge/EE.phpw  $İjw  Fu°í      '   FluxCapacitor/Bridge/AbstractBridge.phpX  $İjX  „Ë-í         FluxCapacitor/FluxCapacitor.php!  $İj!  ì)$óí         FluxCapacitor/Base/Ft.phpu  $İju  &û ˜í         FluxCapacitor/Base/Tab.phpE  $İjE  ¿:õ¼í         FluxCapacitor/Base/Pi.php˜  $İj˜  á(CÃ¤         FluxCapacitor/Base/Upd.php&  $İj&  b‚Ûí         FluxCapacitor/Base/Mod.php  $İj  ›ñ¿¾í         FluxCapacitor/Base/Mcp.php|  $İj|  öÍ.tí         FluxCapacitor/Base/Ext.php?  $İj?  ª‚D´í         Views/license.phpê)  $İjê)  Štc3í      <?php
 // Register a new autoloader
 spl_autoload_register(function ($class_name) {
     // This is the PHAR path for this addon
@@ -547,16 +548,33 @@ class PersistentCache
     }
 
     /**
-     * Create an absent cache directory only below an existing writable parent.
+     * Create cache directories while preserving supported configured aliases.
      *
-     * @param string $path Directory to create.
-     * @return bool Whether creation succeeded.
+     * @param string $path Original configured directory path.
+     * @return bool Whether native creation succeeded.
      */
     private static function createDirectory($path)
     {
-        $path = rtrim($path, '/');
-        $parent = dirname($path);
-        if (file_exists($path) || is_link($path) || !is_dir($parent) || !is_writable($parent)) {
+        $directory = rtrim($path, DIRECTORY_SEPARATOR === '\\' ? '/\\' : '/');
+        $parent = realpath(dirname($directory));
+        if ($parent === false) {
+            return false;
+        }
+        $directory = $parent . DIRECTORY_SEPARATOR . basename($directory);
+        if (is_link($directory)) {
+            $target = readlink($directory);
+            if ($target === false) {
+                return false;
+            }
+            $absolute = $target !== '' && ($target[0] === '/' || (DIRECTORY_SEPARATOR === '\\' && ($target[0] === '\\' || preg_match('/^[A-Za-z]:[\\\\\/]/', $target))));
+            $directory = rtrim($absolute ? $target : $parent . DIRECTORY_SEPARATOR . $target, DIRECTORY_SEPARATOR === '\\' ? '/\\' : '/');
+            // Native mkdir supports one absent target, but cannot traverse a second absent alias.
+            if (is_link($directory)) {
+                return false;
+            }
+        }
+        $parent = dirname($directory);
+        if (file_exists($directory) || !is_dir($parent) || !is_writable($parent) || (DIRECTORY_SEPARATOR === '/' && !is_executable($parent))) {
             return false;
         }
 
@@ -586,7 +604,7 @@ class PersistentCache
         }
 
         // Make sure the generic cache folder is writable.
-        if (!is_writable(self::$cache_path)) {
+        if (!is_writable(self::$cache_path) || (DIRECTORY_SEPARATOR === '/' && !is_executable(self::$cache_path))) {
             ee()->load->library('logger');
             ee()->logger->developer('Low Title: Write Cache enabled but cache path not writable: ' . self::$cache_path);
             return false;
@@ -605,7 +623,7 @@ class PersistentCache
         }
 
         // Make sure the module-specific cache folder is writable.
-        if (!is_writable(self::$module_cache_path)) {
+        if (!is_writable(self::$module_cache_path) || (DIRECTORY_SEPARATOR === '/' && !is_executable(self::$module_cache_path))) {
             // If the path is wrong we'll turn off caching
             ee()->load->library('logger');
             ee()->logger->developer('Low Title: Write Cache enabled but module cache path not writable: ' . self::$module_cache_path);
@@ -4876,4 +4894,4 @@ class Ext
 
     <?php echo form_close(); ?>
 </div>
-ü¸~\Óo&gU=(¡ä{‘Q}W   GBMB
+A|ö·¶˜ù°÷-]E	pLö3   GBMB

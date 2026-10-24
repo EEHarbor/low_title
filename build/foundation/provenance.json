@@ -157,5 +157,16 @@
       "sha256": "75bf802b848754220fe3155ac1718984b9d045ed77e4fa59f4f413bddf5d3e2a",
       "authorship": "slot07 native decode boundary with slot04 lexical lineage; slot08 independently reviewed, then adapted namespace/class/PHPDoc only in loose low_title/serialization.php."
     }
+  },
+  "corrective_review_batch": {
+    "author": "slot08",
+    "source_basis": "Own actual original/candidate contract probes plus coordinator shared audit and independent slot02 six findings; no slot02 Low Search source copied. Earlier01/05 native decoder and03 consumer-fixture lineage retained.",
+    "changes": [
+      "Bound serialized decimal text before native integer casts; preserve native cleanup",
+      "Preserve supported configured cache aliases and quiet blocked POSIX path failures",
+      "Trim only native cleanup separators before root-link checks"
+    ],
+    "decoder_path": "low_title/serialization.php",
+    "decoder_sha256": "0b4221e1d0e3aaec33333037a419a7e97dd72d75bbe73af67a441e2b7bde4c0e"
   }
 }

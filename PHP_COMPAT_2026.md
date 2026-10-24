@@ -35,3 +35,16 @@ Genuine earlier fixture corrections remain documented in the historical packet: 
 ## Reproduce
 
 Use explicit PHP7.4 with -d phar.readonly=0 build/foundation.php, then tests/scripts/inventory.php after an intentional archive rebuild. The scoped established recipe is in build/foundation/README.md. Set LOW_TITLE_PHP_BIN to a pinned7.4–8.5 binary and run bash tests/.phpunit/run-phpunit.sh -c phpunit.xml --no-coverage --do-not-cache-result --log-junit <fresh-path>. Logs and generated evidence remain outside the repository.
+
+
+## Corrective review batch
+
+The earlier frozen packets and matrices are retained as superseded evidence. The current correction compares serialized decimal lengths as text against the remaining bytes before casting; oversized ordinary/escaped strings and positive/negative custom payloads reach native parsing without an extra lexer warning or lost deferred hydration. Native leading-zero lengths, clamped integer values, accepted prefixes, callbacks, exceptions, prior-handler arguments and restoration retain their verified behavior. Actual settings setters also preserve stored string byte writes and their exact database serialization.
+
+Cache creation preserves configured absolute and relative one-hop aliases, including trailing separators, by checking availability through one target while passing the original configured path to native mkdir. Missing second aliases, cycles, missing/read-only/non-searchable parents and existing non-searchable cache/module directories return false and log through EE. POSIX directory search checks are conditional on the native platform; no Windows filesystem execution is claimed. Direct extraction cleanup trims only native separators before identifying an existing or dangling root link, retains its target, removes hidden stale members, and preserves valid POSIX backslash names. Concurrent adversarial filesystem replacement remains outside this proof.
+
+Actual EE3/4/5 root/zero navigation probes already pass all18 endpoint contexts, so this batch leaves navigation unchanged. The property-declaration correction and original native controller/storage contracts remain covered by the complete suite. The writing owner authored this batch; a different reviewer is required.
+
+The authoritative replacement counts, exact commands, sealed input hashes, full streams, fresh JUnit and effective startup identities are in the new external review packet. Preflight fixture/launcher failures remain retained separately. Tests execute actual loose source and rebuilt distributed members under all diagnostic startup flags; durable caught-diagnostic controls and native hydration checks remain mandatory. No publication approval is inferred from a local green matrix.
+
+The blocked-creation fixture now uses a configured alias to an occupied file, rather than treating every dangling alias as invalid. Actual original74/85 accepts a one-hop alias to an absent directory; the new positive filesystem roundtrip controls protect that contract. The original blocked-creation test identity and memory-preservation assertions remain. The prior final-v2 result is retained as a wrong-fixture failure, not green evidence.

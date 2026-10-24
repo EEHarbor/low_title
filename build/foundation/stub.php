@@ -109,7 +109,7 @@ const GZ = 0x1000;
 const BZ2 = 0x2000;
 const MASK = 0x3000;
 const START = 'index.php';
-const LEN = 8022;
+const LEN = 8088;
 /**
  * Extract the archive into an owned directory and optionally execute its entry.
  *
@@ -313,6 +313,7 @@ return $data;
  */
 static function _removeTmpFiles($temp, $origdir)
 {
+$temp = rtrim($temp, DIRECTORY_SEPARATOR === '\\' ? '/\\' : '/');
 if (is_link($temp)) {
 unlink($temp);
 chdir($origdir);

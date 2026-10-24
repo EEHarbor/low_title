@@ -1,6 +1,6 @@
 {
     "baseline": "e3e13533ab0e67d13cdd16bedc0e377fa13910f0",
-    "archive_sha256": "0ec90a0d43ed97007e4d3fd449adced6ae49c09ccc2b4bf6d809ab47d18a7692",
+    "archive_sha256": "f7c7822b9af0d39b71e39dd0a93770e4fd2c499691c0cfcd58e282df1f776a88",
     "files": {
         "low_title/addon.setup.php": {
             "origin": "low_title/addon.setup.php",
@@ -25,8 +25,8 @@
         },
         "low_title/low_title.phar#stub": {
             "origin": "low_title/low_title.phar#stub",
-            "sha256": "335ad00051793c009ad79fee4b71160a6d356d9b62edab9460e4e9baafae100d",
-            "bytes": 8022,
+            "sha256": "96697467e03d7549b4a8fba3148c53dd29458714549be4e27092b6c8da6e8165",
+            "bytes": 8088,
             "functions": [
                 {
                     "name": "go",
@@ -55,7 +55,7 @@
                 {
                     "name": "_removeTmpFiles",
                     "line": 314,
-                    "end_line": 332,
+                    "end_line": 333,
                     "executable": true
                 }
             ],
@@ -1534,8 +1534,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/PersistentCache.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/PersistentCache.php",
-            "sha256": "dd4a9946978b3ec57463e20e1728529d19281021d54b6ac78c16dd5a29a223d6",
-            "bytes": 8635,
+            "sha256": "e0dadc795d0e7ba2becb2100ca78744b6f42140ce636625e63ffb5079e162d6c",
+            "bytes": 9753,
             "functions": [
                 {
                     "name": "get",
@@ -1594,13 +1594,13 @@
                 {
                     "name": "createDirectory",
                     "line": 191,
-                    "end_line": 200,
+                    "end_line": 217,
                     "executable": true
                 },
                 {
                     "name": "checkPath",
-                    "line": 207,
-                    "end_line": 252,
+                    "line": 224,
+                    "end_line": 269,
                     "executable": true
                 }
             ],
@@ -1823,8 +1823,8 @@
         },
         "low_title/serialization.php": {
             "origin": "low_title/serialization.php",
-            "sha256": "20615fe09e542f2ced7f6871692302bad21e0b5665dd9e44d862b436ff013c9b",
-            "bytes": 6415,
+            "sha256": "0b4221e1d0e3aaec33333037a419a7e97dd72d75bbe73af67a441e2b7bde4c0e",
+            "bytes": 7247,
             "functions": [
                 {
                     "name": "decode",
@@ -1841,7 +1841,7 @@
                 {
                     "name": "normalizeEscapedStrings",
                     "line": 67,
-                    "end_line": 164,
+                    "end_line": 177,
                     "executable": true
                 }
             ],

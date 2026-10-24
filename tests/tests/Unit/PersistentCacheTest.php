@@ -316,7 +316,7 @@ class PersistentCacheTest extends TestCase
             $property->setAccessible(true);
         }
         $path = $this->directory . '/blocked';
-        foreach (array('readonly', 'dangling') as $kind) {
+        foreach (array('readonly', 'occupied-link') as $kind) {
             $property->setValue(null, $path . '/');
             StaticCache::put('unrelated', 'retained');
             $before = StaticCache::$cache_array;
@@ -324,7 +324,8 @@ class PersistentCacheTest extends TestCase
                 chmod($this->directory, 0555);
                 clearstatcache();
             } else {
-                symlink($this->directory . '/missing', $path);
+                file_put_contents($this->directory . '/occupied', 'owned file obstacle');
+                symlink($this->directory . '/occupied', $path);
             }
             try {
                 $this->assertFalse(PersistentCache::set('blocked', 'value'));
@@ -337,6 +338,7 @@ class PersistentCacheTest extends TestCase
                 } else {
                     $this->assertTrue(is_link($path));
                     unlink($path);
+                    unlink($this->directory . '/occupied');
                 }
             }
         }
