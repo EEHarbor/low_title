@@ -1,6 +1,6 @@
 {
     "baseline": "e3e13533ab0e67d13cdd16bedc0e377fa13910f0",
-    "archive_sha256": "f7c7822b9af0d39b71e39dd0a93770e4fd2c499691c0cfcd58e282df1f776a88",
+    "archive_sha256": "714503d86c2ebb3c7439535b6c4d165a3f68880509f222031331e6f173327266",
     "files": {
         "low_title/addon.setup.php": {
             "origin": "low_title/addon.setup.php",
@@ -1398,8 +1398,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/GlobalFieldSettings.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/GlobalFieldSettings.php",
-            "sha256": "468afad6a2ba42196334ed089785cfa84fdcb97bfea9af6673126f164dfc3166",
-            "bytes": 2549,
+            "sha256": "23d1c631d067129ca7bf4fb0b694f2435ece391aa797c2844ddf169e101c8d54",
+            "bytes": 3354,
             "functions": [
                 {
                     "name": "__construct",
@@ -1410,19 +1410,19 @@
                 {
                     "name": "getSetting",
                     "line": 25,
-                    "end_line": 40,
+                    "end_line": 44,
                     "executable": true
                 },
                 {
                     "name": "getSettings",
-                    "line": 48,
-                    "end_line": 65,
+                    "line": 52,
+                    "end_line": 69,
                     "executable": true
                 },
                 {
                     "name": "updateSetting",
-                    "line": 67,
-                    "end_line": 82,
+                    "line": 79,
+                    "end_line": 102,
                     "executable": true
                 }
             ],
@@ -1534,8 +1534,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/PersistentCache.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/PersistentCache.php",
-            "sha256": "e0dadc795d0e7ba2becb2100ca78744b6f42140ce636625e63ffb5079e162d6c",
-            "bytes": 9753,
+            "sha256": "306a6e6949b4a41a6702a0d64c0b2c3f362e1a8e5e242aa0a501d33d0b8291fd",
+            "bytes": 9447,
             "functions": [
                 {
                     "name": "get",
@@ -1593,14 +1593,20 @@
                 },
                 {
                     "name": "createDirectory",
-                    "line": 191,
-                    "end_line": 217,
+                    "line": 192,
+                    "end_line": 212,
+                    "executable": true
+                },
+                {
+                    "name": "{closure}",
+                    "line": 196,
+                    "end_line": 205,
                     "executable": true
                 },
                 {
                     "name": "checkPath",
-                    "line": 224,
-                    "end_line": 269,
+                    "line": 219,
+                    "end_line": 264,
                     "executable": true
                 }
             ],

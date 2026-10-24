@@ -335,7 +335,7 @@ clearstatcache();
 
 Extract_low_title::go();
 __HALT_COMPILER(); ?>
-ÿ            low_title.phar    	   index.php{  $İj{  -DGí      )   FluxCapacitor/Conduit/PersistentCache.php&  $İj&  oEÕ¤      %   FluxCapacitor/Conduit/StaticCache.phpŞ  $İjŞ  $Î~¤          FluxCapacitor/Conduit/McpNav.php  $İj  ªŞƒsí      !   FluxCapacitor/Conduit/Version.phpÚl  $İjÚl  /LòWí      -   FluxCapacitor/Conduit/GlobalFieldSettings.phpõ	  $İjõ	  †{×â¤         FluxCapacitor/Bridge/EE2.phpÁB  $İjÁB  ‡!ôí         FluxCapacitor/Bridge/EE3.php D  $İj D  f“í         FluxCapacitor/Bridge/EE4.phpôD  $İjôD  ¬Ì]íí         FluxCapacitor/Bridge/EE5.phpôD  $İjôD  ûÖ[¤         FluxCapacitor/Bridge/EE6.php®  $İj®  RÃãN¤         FluxCapacitor/Bridge/EE.phpw  $İjw  Fu°í      '   FluxCapacitor/Bridge/AbstractBridge.phpX  $İjX  „Ë-í         FluxCapacitor/FluxCapacitor.php!  $İj!  ì)$óí         FluxCapacitor/Base/Ft.phpu  $İju  &û ˜í         FluxCapacitor/Base/Tab.phpE  $İjE  ¿:õ¼í         FluxCapacitor/Base/Pi.php˜  $İj˜  á(CÃ¤         FluxCapacitor/Base/Upd.php&  $İj&  b‚Ûí         FluxCapacitor/Base/Mod.php  $İj  ›ñ¿¾í         FluxCapacitor/Base/Mcp.php|  $İj|  öÍ.tí         FluxCapacitor/Base/Ext.php?  $İj?  ª‚D´í         Views/license.phpê)  $İjê)  Štc3í      <?php
+ÿ            low_title.phar    	   index.php{  İ8İj{  -DGí      )   FluxCapacitor/Conduit/PersistentCache.phpç$  İ8İjç$  Gõp„¤      %   FluxCapacitor/Conduit/StaticCache.phpŞ  İ8İjŞ  $Î~¤          FluxCapacitor/Conduit/McpNav.php  İ8İj  ªŞƒsí      !   FluxCapacitor/Conduit/Version.phpÚl  İ8İjÚl  /LòWí      -   FluxCapacitor/Conduit/GlobalFieldSettings.php  İ8İj  &Úè¬¤         FluxCapacitor/Bridge/EE2.phpÁB  İ8İjÁB  ‡!ôí         FluxCapacitor/Bridge/EE3.php D  İ8İj D  f“í         FluxCapacitor/Bridge/EE4.phpôD  İ8İjôD  ¬Ì]íí         FluxCapacitor/Bridge/EE5.phpôD  İ8İjôD  ûÖ[¤         FluxCapacitor/Bridge/EE6.php®  İ8İj®  RÃãN¤         FluxCapacitor/Bridge/EE.phpw  İ8İjw  Fu°í      '   FluxCapacitor/Bridge/AbstractBridge.phpX  İ8İjX  „Ë-í         FluxCapacitor/FluxCapacitor.php!  İ8İj!  ì)$óí         FluxCapacitor/Base/Ft.phpu  İ8İju  &û ˜í         FluxCapacitor/Base/Tab.phpE  İ8İjE  ¿:õ¼í         FluxCapacitor/Base/Pi.php˜  İ8İj˜  á(CÃ¤         FluxCapacitor/Base/Upd.php&  İ8İj&  b‚Ûí         FluxCapacitor/Base/Mod.php  İ8İj  ›ñ¿¾í         FluxCapacitor/Base/Mcp.php|  İ8İj|  öÍ.tí         FluxCapacitor/Base/Ext.php?  İ8İj?  ª‚D´í         Views/license.phpê)  İ8İjê)  Štc3í      <?php
 // Register a new autoloader
 spl_autoload_register(function ($class_name) {
     // This is the PHAR path for this addon
@@ -548,37 +548,32 @@ class PersistentCache
     }
 
     /**
-     * Create cache directories while preserving supported configured aliases.
+     * Preserve native path resolution and report expected directory failures.
      *
      * @param string $path Original configured directory path.
      * @return bool Whether native creation succeeded.
+     * @throws \Throwable When an unexpected diagnostic handler throws.
      */
     private static function createDirectory($path)
     {
-        $directory = rtrim($path, DIRECTORY_SEPARATOR === '\\' ? '/\\' : '/');
-        $parent = realpath(dirname($directory));
-        if ($parent === false) {
-            return false;
-        }
-        $directory = $parent . DIRECTORY_SEPARATOR . basename($directory);
-        if (is_link($directory)) {
-            $target = readlink($directory);
-            if ($target === false) {
-                return false;
+        $mkdir_line = 0;
+        $previous = null;
+        $previous = set_error_handler(static function ($severity, $message, $file, $line) use (&$mkdir_line, &$previous) {
+            if ($severity === E_WARNING && $file === __FILE__ && $line === $mkdir_line &&
+                preg_match('/\Amkdir\(\): (?:Permission denied|File exists|Not a directory|No such file or directory|Too many levels of symbolic links|Read-only file system)\z/', $message)) {
+                return true;
             }
-            $absolute = $target !== '' && ($target[0] === '/' || (DIRECTORY_SEPARATOR === '\\' && ($target[0] === '\\' || preg_match('/^[A-Za-z]:[\\\\\/]/', $target))));
-            $directory = rtrim($absolute ? $target : $parent . DIRECTORY_SEPARATOR . $target, DIRECTORY_SEPARATOR === '\\' ? '/\\' : '/');
-            // Native mkdir supports one absent target, but cannot traverse a second absent alias.
-            if (is_link($directory)) {
-                return false;
+            if ($previous !== null) {
+                return $previous(...func_get_args());
             }
-        }
-        $parent = dirname($directory);
-        if (file_exists($directory) || !is_dir($parent) || !is_writable($parent) || (DIRECTORY_SEPARATOR === '/' && !is_executable($parent))) {
             return false;
+        }, E_ALL);
+        try {
+            $mkdir_line = __LINE__ + 1;
+            return mkdir($path, DIR_WRITE_MODE);
+        } finally {
+            restore_error_handler();
         }
-
-        return mkdir($path, DIR_WRITE_MODE);
     }
 
     /**
@@ -1276,7 +1271,7 @@ class GlobalFieldSettings
     /**
      * Read array/string offsets or invoke the native ArrayAccess getter directly.
      *
-     * @param string $name Setting key.
+     * @param mixed $name Native setting offset.
      * @return mixed Setting value or null when an array key is absent.
      * @throws \Throwable When a stored callback or native getter fails.
      */
@@ -1292,6 +1287,10 @@ class GlobalFieldSettings
 
         if (!is_array($ftSettings) && !is_string($ftSettings)) {
             return null;
+        }
+
+        if (is_array($ftSettings) && is_float($name)) {
+            $name = (int) $name;
         }
 
         return isset($ftSettings[$name]) ? $ftSettings[$name] : null;
@@ -1322,19 +1321,35 @@ class GlobalFieldSettings
         return $ftSettings;
     }
 
+    /**
+     * Preserve accepted byte writes and ordinary-array numeric key semantics.
+     *
+     * @param mixed $key Native setting offset.
+     * @param mixed $value Setting value.
+     * @return bool Whether a settings row was available for updating.
+     * @throws \Throwable When an invalid carrier or a native callback fails.
+     */
     public function updateSetting($key, $value)
     {
         $ftSettings = $this->getSettings();
-
-        if (!is_null($ftSettings)) {
-            $ftSettings[$key] = $value;
-            $settingsForDb = array('settings' => base64_encode(serialize($ftSettings)));
-
-            ee()->db->where('name', $this->fieldtype_name)
-                ->update('fieldtypes', $settingsForDb);
-        } else {
+        if ($ftSettings === null) {
             return false;
         }
+        if (is_array($ftSettings) && is_float($key)) {
+            $key = (int) $key;
+        }
+        if (is_string($ftSettings) && (is_scalar($value) || is_resource($value)
+            || (is_object($value) && method_exists($value, '__toString')))) {
+            $value = (string) $value;
+            if (strlen($value) > 1) {
+                $value = $value[0];
+            }
+        }
+
+        $ftSettings[$key] = $value;
+        $settingsForDb = array('settings' => base64_encode(serialize($ftSettings)));
+        ee()->db->where('name', $this->fieldtype_name)
+            ->update('fieldtypes', $settingsForDb);
 
         return true;
     }
@@ -4894,4 +4909,4 @@ class Ext
 
     <?php echo form_close(); ?>
 </div>
-A|ö·¶˜ù°÷-]E	pLö3   GBMB
+ë%h¨[a¬Kûö?àpñ¦›cáÂ   GBMB

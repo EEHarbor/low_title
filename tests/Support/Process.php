@@ -11,13 +11,18 @@ class Process
      * @param string $directory
      * @param array $environment
      * @param float $timeout
+     * @param array $expectedDiagnostics Explicitly supervised negative-control receipts.
      * @return array
+     * @throws \InvalidArgumentException
      * @throws \RuntimeException
      */
-    public static function run(array $command, $directory, array $environment, $timeout = 2.0)
+    public static function run(array $command, $directory, array $environment, $timeout = 2.0, array $expectedDiagnostics = array())
     {
+        if (!is_numeric($timeout) || !is_finite((float) $timeout) || $timeout <= 0) {
+            throw new \InvalidArgumentException('Process deadline must be positive and finite.');
+        }
         if ($command[0] === PHP_BINARY) {
-            array_splice($command, 1, 0, array('-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'log_errors=0'));
+            $command = self::guardPhpCommand($command);
         }
         $identityPath = getenv('LOW_TITLE_RUNTIME_IDENTITIES');
         if ($identityPath && !array_key_exists('LOW_TITLE_RUNTIME_IDENTITIES', $environment)) {
@@ -29,6 +34,10 @@ class Process
         $control = tmpfile();
         $pid = null;
         $ownedGroup = false;
+        $controlJournal = $expectedDiagnostics ? tempnam(sys_get_temp_dir(), 'low-title-control-') : null;
+        $environment['LOW_TITLE_DIAGNOSTIC_JOURNAL'] = $controlJournal ?: \LowTitleDiagnostics::journal();
+        $journal = $environment['LOW_TITLE_DIAGNOSTIC_JOURNAL'];
+        $journalBefore = strlen(file_get_contents($journal));
         if ($output === false || $errors === false || $control === false) {
             if (is_resource($output)) {
                 fclose($output);
@@ -76,12 +85,21 @@ class Process
             $exit = $status['exitcode'] >= 0 ? $status['exitcode'] : $closed;
             rewind($output);
             rewind($errors);
-
-            return array('exit' => $timedOut ? 124 : $exit, 'stdout' => stream_get_contents($output), 'stderr' => stream_get_contents($errors), 'timed_out' => $timedOut, 'pid' => $pid);
+            $stdout = stream_get_contents($output);
+            $stderr = stream_get_contents($errors);
+            \LowTitleDiagnostics::observeNativeOutput($stderr, $journal, $journalBefore);
+            return array('exit' => $timedOut ? 124 : $exit, 'stdout' => $stdout, 'stderr' => $stderr, 'timed_out' => $timedOut, 'pid' => $pid);
         } finally {
             if (is_resource($process)) {
                 self::stop($process, $pid, $ownedGroup);
                 proc_close($process);
+            }
+            if ($controlJournal !== null) {
+                try {
+                    \LowTitleDiagnostics::joinControl($controlJournal, $expectedDiagnostics);
+                } finally {
+                    unlink($controlJournal);
+                }
             }
             fclose($output);
             fclose($errors);
@@ -119,4 +137,51 @@ class Process
             } while (hrtime(true) < $deadline);
         }
     }
+    /**
+     * Guard owned PHP file and inline entrypoints before compiling their source.
+     *
+     * @param array $command Selected PHP command and arguments.
+     * @return array Strict command with application arguments unchanged.
+     */
+    private static function guardPhpCommand(array $command): array
+    {
+        $guard = dirname(__DIR__) . '/strict-diagnostics.php';
+        $hasPrepend = false;
+        for ($index = 1; isset($command[$index]); $index++) {
+            $argument = $command[$index];
+            if ($argument === '--' || $argument === '' || $argument[0] !== '-') {
+                break;
+            }
+            if (in_array($argument, array('-d', '--define', '-c', '--php-ini', '-z', '--zend-extension'), true)) {
+                if (($argument === '-d' || $argument === '--define') && isset($command[$index + 1])
+                    && strpos($command[$index + 1], 'auto_prepend_file=') === 0) {
+                    $hasPrepend = true;
+                }
+                $index++;
+                continue;
+            }
+            if (strpos($argument, '-dauto_prepend_file=') === 0 || strpos($argument, '--define=auto_prepend_file=') === 0) {
+                $hasPrepend = true;
+                continue;
+            }
+            if ($argument === '-r' && isset($command[$index + 1])) {
+                $code = $command[$index + 1];
+                $command[$index + 1] = 'require_once ' . var_export($guard, true) . '; eval(' . var_export($code, true) . ');';
+                break;
+            }
+            if (strpos($argument, '-r') === 0 && strlen($argument) > 2) {
+                $code = substr($argument, 2);
+                $command[$index] = '-rrequire_once ' . var_export($guard, true) . '; eval(' . var_export($code, true) . ');';
+                break;
+            }
+        }
+        $flags = array('-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'log_errors=0');
+        if (!$hasPrepend) {
+            $flags[] = '-d';
+            $flags[] = 'auto_prepend_file=' . $guard;
+        }
+        array_splice($command, 1, 0, $flags);
+        return $command;
+    }
+
 }
