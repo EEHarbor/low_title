@@ -1,7 +1,7 @@
 {
   "format": 1,
   "purpose": "Finite authored tooling faults only: exact running parent source/case/ordinal, original argument and selected environment bytes, retained declared input bytes/modes, complete streams/outcome and diagnostic count/severity/message/frame. No caller regex or product parser/range warning exemptions.",
-  "kernel_sha256": "72d771c451ebc11ec7ec73a0ea0749cab8b532afd6da6aadea05bc844cbc1b8e",
+  "kernel_sha256": "65ac15a4d507f9961a0610dcede92263e5d416331ea87fe1559a588047e62fc8",
   "inputs": {
     "build/foundation.php": "440cb55a9cb7a10aabf2d7a5f50958cc9a9ae5f80497dbbefff8f40ff2b60a9b",
     "build/foundation/README.md": "26a0175cbfe209ad30420fc440b3654a074cc8df9f5ebf017bd99cec363770d7",
@@ -49,7 +49,7 @@
     "tests/Support/Environment.php": "ea0d1a18352397fe90dadc7381a2d42c6e4d8d913123e0d79f8c5193b5f2b16d",
     "tests/Support/Fieldtype.php": "ff9e5498da405d5b1c3009d4d0e5379516a4af3a240e26a3962f72ca07ed2a54",
     "tests/Support/NativeContract.php": "fb83eb973b4df3c4b3e4f04186fd2a3037018b0c1c4493bda13acf36ee687257",
-    "tests/Support/NativeInvocation.php": "72d771c451ebc11ec7ec73a0ea0749cab8b532afd6da6aadea05bc844cbc1b8e",
+    "tests/Support/NativeInvocation.php": "65ac15a4d507f9961a0610dcede92263e5d416331ea87fe1559a588047e62fc8",
     "tests/Support/Navigation.php": "4a0d0181cb6cfb179ffecaeecbdad2ddb9b9667e0b86bd141b0bb05011937d3f",
     "tests/Support/Plugin.php": "7e1ce330c099e28149c02fbde0663030d1c6eda1ee493a89a849c108936c35b2",
     "tests/Support/Process.php": "b3f59d8b47bbae6ad0e29168e464a9761484c737626c473a0ca7a2cc1cc55284",

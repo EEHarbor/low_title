@@ -72,12 +72,12 @@ final class LowTitleNativeInvocation
         }
         foreach ($bindings as $role => $path) {
             if (!in_array($role, array('work', 'fixture', 'probe', 'report', 'completion'), true) || !is_string($path)
-                || strpos($path, $temporary . DIRECTORY_SEPARATOR) !== 0) {
+                || !self::isTemporaryPath($path, $temporary)) {
                 throw new RuntimeException('Only explicit owned native fixture bindings are supported.');
             }
             $paths[$path] = '<' . strtoupper($role) . '>';
         }
-        uksort($paths, static function ($left, $right) { return strlen($right) <=> strlen($left); });
+        $paths = self::temporaryPaths($paths, $temporary);
         $normalize = static function ($value) use ($paths) {
             foreach ($paths as $path => $role) {
                 $value = str_replace(array($path, substr(json_encode($path), 1, -1)), $role, $value);
@@ -277,12 +277,12 @@ final class LowTitleNativeInvocation
             $paths[$temporary] = '<TMP>';
         }
         foreach ($plan['bindings'] as $name => $path) {
-            if (!in_array($name, array('work', 'fixture', 'probe', 'report', 'completion'), true) || !is_string($path) || strpos($path, $temporary . DIRECTORY_SEPARATOR) !== 0) {
+            if (!in_array($name, array('work', 'fixture', 'probe', 'report', 'completion'), true) || !is_string($path) || !self::isTemporaryPath($path, $temporary)) {
                 return array('invalid_bindings' => true);
             }
             $paths[$path] = '<' . strtoupper($name) . '>';
         }
-        uksort($paths, static function ($left, $right) { return strlen($right) <=> strlen($left); });
+        $paths = self::temporaryPaths($paths, $temporary);
         $normalize = static function ($value) use ($paths) {
             foreach ($paths as $path => $role) {
                 $value = str_replace(array($path, substr(json_encode($path), 1, -1)), $role, $value);
@@ -387,6 +387,48 @@ final class LowTitleNativeInvocation
         }
 
         return $profile;
+    }
+    /**
+     * Map lexical and physical spellings of declared temporary paths, longest first.
+     *
+     * @param array $paths Declared paths mapped to finite fixture roles.
+     * @param string $temporary Lexical temporary directory prefix.
+     * @return array Sorted path aliases without resolving fixture symlink targets.
+     */
+    private static function temporaryPaths(array $paths, $temporary): array
+    {
+        $physicalTemporary = realpath($temporary);
+        if ($physicalTemporary !== false && $physicalTemporary !== $temporary) {
+            foreach ($paths as $path => $role) {
+                if ($path === $temporary || strpos($path, $temporary . DIRECTORY_SEPARATOR) === 0) {
+                    $paths[$physicalTemporary . substr($path, strlen($temporary))] = $role;
+                }
+                if ($path === $physicalTemporary || strpos($path, $physicalTemporary . DIRECTORY_SEPARATOR) === 0) {
+                    $paths[$temporary . substr($path, strlen($physicalTemporary))] = $role;
+                }
+            }
+        }
+        uksort($paths, static function ($left, $right) { return strlen($right) <=> strlen($left); });
+
+        return $paths;
+    }
+
+    /**
+     * Recognize declared paths beneath either spelling of the actual temporary parent.
+     *
+     * @param string $path Already type-checked fixture path without resolving its target.
+     * @param string $temporary Lexical temporary directory prefix.
+     * @return bool Whether the path remains within the same owned temporary parent.
+     */
+    private static function isTemporaryPath($path, $temporary): bool
+    {
+        if (strpos($path, $temporary . DIRECTORY_SEPARATOR) === 0) {
+            return true;
+        }
+        $physicalTemporary = realpath($temporary);
+
+        return $physicalTemporary !== false
+            && strpos($path, $physicalTemporary . DIRECTORY_SEPARATOR) === 0;
     }
 
 }
