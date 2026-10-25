@@ -29,28 +29,25 @@ class CheckedDiagnosticsTest extends TestCase
         if ($phase === 'native') {
             $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', $root . '/tests/scripts/native.php', 'caught-diagnostic');
         }
-        $expected = array();
-        if ($phase !== 'clean') {
-            $expected = array(array(E_USER_DEPRECATED, '/\ALow Title owned caught diagnostic\z/'));
-            if ($phase === 'missing-class') {
-                $expected = array(array(E_WARNING, "/\Aunserialize\(\): Function LowTitleTests\\\\MissingSerializationCallback::load\(\) hasn't defined the class it was called for\z/"));
-            }
-        }
-        $result = Process::run($command, $root, $environment, 2.0, $expected);
+        $result = Process::run($command, $root, $environment, 2.0);
         self::assertFalse($result['timed_out']);
         if ($phase === 'clean') {
             self::assertSame(0, $result['exit'], $result['stdout'] . $result['stderr']);
             self::assertSame('', $result['stderr']);
-            self::assertStringContainsString('OK (1 test, 2 assertions)', $result['stdout']);
+            self::assertStringContainsString('OK (1 test, 3 assertions)', $result['stdout']);
             return;
         }
         self::assertNotSame(0, $result['exit'], $result['stdout']);
         self::assertStringContainsString('LOW_TITLE_DIAGNOSTIC', $result['stderr']);
-        self::assertStringContainsString($phase === 'missing-class' ? 'hasn\'t defined the class' : 'Low Title owned caught diagnostic', $result['stderr']);
+        self::assertStringContainsString($phase === 'missing-class' ? 'Low Title owned missing class callback' : 'Low Title owned caught diagnostic', $result['stderr']);
         if ($phase === 'native') {
             self::assertTrue(json_decode($result['stdout'], true)['ok']);
             return;
         }
-        self::assertStringContainsString('OK (1 test, 2 assertions)', $result['stdout']);
+        if ($phase === 'provider') {
+            self::assertStringContainsString('OK (1 test, 3 assertions)', $result['stdout']);
+            return;
+        }
+        self::assertStringContainsString('FAILURES!', $result['stdout']);
     }
 }

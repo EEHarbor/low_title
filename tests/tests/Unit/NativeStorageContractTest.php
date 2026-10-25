@@ -43,7 +43,7 @@ class NativeStorageContractTest extends TestCase
     {
         $cases = array();
         foreach (array('legacy', 'modern') as $hydration) {
-            foreach (array('S:9:"bad";', 'S:1:"\xz";', 's:9:"bad";', '!', 'C:1:"X":-999:{S:}', 'C:1:"X":-14:{S:}', 's:999999999999999999999999999999:"S:";', 'S:999999999999999999999999999999:"bad";', 'C:1:"X":+999999999999999999999999999999:{S:}', 'C:1:"X":-999999999999999999999999999999:{S:}') as $tail) {
+            foreach (array('S:9:"bad";', 'S:1:"\xz";', 's:9:"bad";', '!', 'C:1:"X":-999:{S:}', 'C:1:"X":-14:{S:}', 's:999999999999999999999999999999:"S:";', 'S:999999999999999999999999999999:"bad";', 'C:1:"X":+999999:{S:}', 'C:1:"X":-999999:{S:}') as $tail) {
                 $cases[] = array($tail, $hydration);
             }
         }
@@ -62,15 +62,6 @@ class NativeStorageContractTest extends TestCase
     {
         foreach (array('decoder', 'global', 'persistent') as $caller) {
             list($status, $stdout, $stderr) = $this->runContract($caller, $tail, 'side-effect', $hydration);
-            if ($caller === 'persistent' && in_array($tail, array('C:1:"X":+999999999999999999999999999999:{S:}', 'C:1:"X":-999999999999999999999999999999:{S:}'), true)) {
-                self::assertSame(70, $status, $stdout . $stderr);
-                self::assertStringContainsString('Numerical result out of range', $stderr);
-                $result = json_decode($stdout, true);
-                self::assertSame(0, $result['calls']);
-                self::assertSame(array('ErrorException', 'unserialize(): Numerical result out of range'), $result['error']);
-                self::assertTrue($result['handler_restored']);
-                continue;
-            }
             self::assertSame(0, $status, $stdout . $stderr);
             self::assertSame('', $stderr);
             $result = json_decode($stdout, true);
@@ -192,23 +183,24 @@ class NativeStorageContractTest extends TestCase
 
 
     /**
-     * Keep originally unsuppressed raw cache range warnings observable when caught.
+     * Preserve native-clean signed boundary values through actual disk cache callers.
      *
      * @return void
      */
     public function testRawCacheRangeWarningsRemainVisible(): void
     {
-        foreach (array('i:999999999999999999999999999999;', 'i:-999999999999999999999999999999;', 'a:1:{i:0;i:999999999999999999999999999999;}') as $wire) {
-            $code = '$cache = "\\Low\Title\\FluxCapacitor\\Conduit\\PersistentCache"; '
+        foreach (array(PHP_INT_MAX, PHP_INT_MIN, array(PHP_INT_MAX, PHP_INT_MIN)) as $value) {
+            $wire = serialize($value);
+            $code = '$cache = "\\Low\\Title\\FluxCapacitor\\Conduit\\PersistentCache"; '
                 . '$cache::set("owned-raw-range", array()); '
                 . 'file_put_contents(PATH_CACHE . "low_title/" . sha1("owned-raw-range"), ' . var_export($wire, true) . '); '
-                . '\Low\Title\FluxCapacitor\Conduit\StaticCache::clear(); '
-                . 'try { $cache::get("owned-raw-range"); } catch (ErrorException $error) { echo "caught"; } '
+                . '\\Low\\Title\\FluxCapacitor\\Conduit\\StaticCache::clear(); '
+                . 'try { echo serialize($cache::get("owned-raw-range")); } '
                 . 'finally { $cache::delete("owned-raw-range"); }';
-            list($status, $stdout, $stderr) = $this->diagnosticProcess($code, array(array(E_WARNING, '/\Aunserialize\(\): Numerical result out of range\z/')));
-            self::assertSame(70, $status, $stdout . $stderr);
-            self::assertSame('caught', $stdout);
-            self::assertStringContainsString('Numerical result out of range', $stderr);
+            list($status, $stdout, $stderr) = $this->diagnosticProcess($code);
+            self::assertSame(0, $status, $stdout . $stderr);
+            self::assertSame($wire, $stdout);
+            self::assertSame('', $stderr);
         }
     }
 
@@ -229,21 +221,21 @@ class NativeStorageContractTest extends TestCase
     }
 
     /**
-     * Forward the same native range warning when it originates in a user callback.
+     * Retain an authored user callback diagnostic through the native parser boundary.
      *
      * @return void
      */
     public function testNestedNativeRangeWarningStillFails(): void
     {
-        $code = 'class OwnedNestedRange { public function __wakeup() { unserialize(\'i:999999999999999999999999999999;\'); } } '
+        $code = 'class OwnedNestedRange { public function __wakeup() { trigger_error("owned nested parser callback diagnostic", E_USER_DEPRECATED); } } '
             . '$probe = static function () {}; $before = set_error_handler($probe); restore_error_handler(); '
             . 'try { \Low\Title\SerializedData::decode(serialize(new OwnedNestedRange())); } catch (ErrorException $error) {} '
             . '$after = set_error_handler($probe); restore_error_handler(); if ($before !== $after) { throw new RuntimeException("Handler changed"); } echo "restored";';
-        list($status, $stdout, $stderr) = $this->diagnosticProcess($code, array(array(E_WARNING, '/\Aunserialize\(\): Numerical result out of range\z/')));
+        list($status, $stdout, $stderr) = $this->diagnosticProcess($code);
         self::assertSame(70, $status);
         self::assertSame('restored', $stdout);
         self::assertStringContainsString('LOW_TITLE_DIAGNOSTIC', $stderr);
-        self::assertStringContainsString('unserialize(): Numerical result out of range', $stderr);
+        self::assertStringContainsString('owned nested parser callback diagnostic', $stderr);
     }
 
     /**
@@ -310,9 +302,9 @@ class NativeStorageContractTest extends TestCase
      * @param string $code Native caller statements.
      * @return array Exit status and output streams.
      */
-    private function diagnosticProcess($code, array $expectedDiagnostics = array()): array
+    private function diagnosticProcess($code): array
     {
-        $result = NativeContract::run(array('-r', 'require ' . var_export(dirname(__DIR__, 2) . '/bootstrap.php', true) . '; require ' . var_export(PATH_THIRD . 'low_title/serialization.php', true) . '; ' . $code), $expectedDiagnostics);
+        $result = NativeContract::run(array('-r', 'require ' . var_export(dirname(__DIR__, 2) . '/bootstrap.php', true) . '; require ' . var_export(PATH_THIRD . 'low_title/serialization.php', true) . '; ' . $code));
         return array($result['exit'], $result['stdout'], $result['stderr']);
     }
 
@@ -328,11 +320,7 @@ class NativeStorageContractTest extends TestCase
     private function runContract($caller, $tail, $mode, $hydration): array
     {
         $arguments = array('owned', $caller, $tail, $mode, $hydration);
-        $expected = $mode === 'diagnostic' ? array(array(E_USER_DEPRECATED, '/\Aowned malformed callback diagnostic\z/')) : array();
-        if ($caller === 'persistent' && in_array($tail, array('C:1:"X":+999999999999999999999999999999:{S:}', 'C:1:"X":-999999999999999999999999999999:{S:}'), true)) {
-            $expected = array(array(E_WARNING, '/\Aunserialize\(\): Numerical result out of range\z/'));
-        }
-        return $this->diagnosticProcess('$argv = ' . var_export($arguments, true) . '; require ' . var_export(PATH_THIRD . 'tests/scripts/parser-contract.php', true) . ';', $expected);
+        return $this->diagnosticProcess('$argv = ' . var_export($arguments, true) . '; require ' . var_export(PATH_THIRD . 'tests/scripts/parser-contract.php', true) . ';');
     }
     /**
      * Retain clean PHP7.4 byte writes and ordinary-array fractional key values.

@@ -82,8 +82,7 @@ class NativeRegressionTest extends TestCase
         mkdir($directory);
         $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, dirname(__DIR__, 2) . '/scripts/native.php', $case);
         try {
-            $expected = $case === 'suppressed-diagnostic' ? array(array(E_USER_DEPRECATED, '/\Astrict harness diagnostic probe\z/')) : array();
-            return Process::run($command, dirname(__DIR__, 3), array_merge($_ENV, array('LOW_TITLE_COVERAGE_SOURCE' => '', 'LOW_TITLE_BRANCH_REPORT' => '', 'LOW_TITLE_EE_REQUEST' => $request, 'LOW_TITLE_EE_VERSION' => $version, 'TMPDIR' => $directory)), 2.0, $expected);
+            return Process::run($command, dirname(__DIR__, 3), array_merge($_ENV, array('LOW_TITLE_COVERAGE_SOURCE' => '', 'LOW_TITLE_BRANCH_REPORT' => '', 'LOW_TITLE_EE_REQUEST' => $request, 'LOW_TITLE_EE_VERSION' => $version, 'TMPDIR' => $directory)), 2.0, array('work' => $directory));
         } finally {
             $this->removeDirectory($directory);
         }

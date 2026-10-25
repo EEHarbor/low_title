@@ -11,6 +11,7 @@ abstract class TestCase extends PHPUnitTestCase
     private $callerIncludePath;
     private $callerAutoloaders;
     private $callerReporting;
+    private $diagnosticsBefore;
 
     /**
      * Reset request collaborators and enforce strict diagnostics for each test.
@@ -19,6 +20,7 @@ abstract class TestCase extends PHPUnitTestCase
      */
     protected function setUp(): void
     {
+        $this->diagnosticsBefore = \LowTitleDiagnostics::count();
         $this->callerReporting = error_reporting();
         error_reporting(-1);
         $this->callerGlobals = array();
@@ -39,6 +41,7 @@ abstract class TestCase extends PHPUnitTestCase
      */
     protected function tearDown(): void
     {
+        \LowTitleNativeInvocation::endCase();
         foreach ($this->callerGlobals as $name => $state) {
             if ($state[0]) {
                 $GLOBALS[$name] = $state[1];
@@ -55,6 +58,7 @@ abstract class TestCase extends PHPUnitTestCase
         }
         restore_error_handler();
         error_reporting($this->callerReporting);
+        self::assertSame($this->diagnosticsBefore, \LowTitleDiagnostics::count(), 'Caught diagnostics and invalid native outcomes must fail validation.');
     }
 
     /**

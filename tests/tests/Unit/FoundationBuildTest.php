@@ -16,13 +16,14 @@ class FoundationBuildTest extends TestCase
         $provenance = json_decode(file_get_contents($root . '/build/foundation/provenance.json'), true);
         $path = $root . '/low_title/low_title.phar';
         $archive = new \Phar($path);
-        self::assertCount(22, $archive);
+        $members = array_merge($provenance['members'], $provenance['new_members']);
+        self::assertCount(count($members), $archive);
         self::assertSame($provenance['alias'], $archive->getAlias());
         self::assertSame($provenance['signature'], $archive->getSignature()['hash_type']);
         self::assertSame($provenance['metadata'], $archive->getMetadata());
         self::assertSame(file_get_contents($root . '/build/foundation/stub.php'), $archive->getStub());
         $rawModes = \lowTitlePharMemberModes($path);
-        foreach ($provenance['members'] as $name => $original) {
+        foreach ($members as $name => $original) {
             self::assertSame($original['permissions'], $rawModes[$name], $name);
             self::assertSame(file_get_contents($root . '/build/foundation/source/' . $name), $archive[$name]->getContent(), $name);
             self::assertSame($original['compressed'], $archive[$name]->isCompressed(), $name);

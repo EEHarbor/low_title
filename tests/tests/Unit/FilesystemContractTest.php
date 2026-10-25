@@ -201,11 +201,17 @@ class FilesystemContractTest extends TestCase
         };
         set_error_handler($handler, E_ALL);
         try {
-            $method = new \ReflectionMethod(PersistentCache::class, 'createDirectory');
+            $property = new \ReflectionProperty(PersistentCache::class, 'cache_path');
             if (PHP_VERSION_ID < 80100) {
-                $method->setAccessible(true);
+                $property->setAccessible(true);
             }
-            self::assertFalse($method->invoke(null, 'ownedcache://directory'));
+            $original = $property->getValue();
+            $property->setValue(null, 'ownedcache://directory/');
+            try {
+                self::assertFalse(PersistentCache::set('owned-directory-warning', 'stored'));
+            } finally {
+                $property->setValue(null, $original);
+            }
             self::assertSame(array(array(E_USER_WARNING, 'mkdir(): Permission denied', PHP_VERSION_ID < 80000 ? 5 : 4)), $events);
             $probe = static function () {};
             $after = set_error_handler($probe);
@@ -224,6 +230,18 @@ class FilesystemContractTest extends TestCase
 class OwnedMkdirWarningWrapper
 {
     public $context;
+
+    /**
+     * Leave the requested virtual directory absent before its native mkdir callback.
+     *
+     * @param string $path Owned virtual path.
+     * @param int $flags Native stat flags.
+     * @return false
+     */
+    public function url_stat($path, $flags)
+    {
+        return false;
+    }
 
     /**
      * Emit a diagnostic outside the actual native mkdir callsite and severity.

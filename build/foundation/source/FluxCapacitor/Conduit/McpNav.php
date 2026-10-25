@@ -4,8 +4,8 @@ namespace Low\Title\FluxCapacitor\Conduit;
 
 use Low\Title\FluxCapacitor\FluxCapacitor;
 
-if (is_file(PATH_THIRD . 'low_title/Conduit/McpNav.php')
-    && is_readable(PATH_THIRD . 'low_title/Conduit/McpNav.php')) {
+if (\is_file(PATH_THIRD . 'low_title/Conduit/McpNav.php')
+    && \is_readable(PATH_THIRD . 'low_title/Conduit/McpNav.php')) {
     include_once PATH_THIRD . 'low_title/Conduit/McpNav.php';
 }
 
@@ -227,7 +227,7 @@ abstract class McpNav
             $method = 'index';
         }
 
-        if (!preg_match('#^https?://#i', $method)) {
+        if (!\preg_match('#^https?://#i', $method)) {
             $url = $this->flux->getBaseURL($method);
         } else {
             $url = $method;

@@ -17,7 +17,7 @@ class StaticCache
     {
         $key = self::createKey($key, $key_processed);
 
-        return array_key_exists($key, self::$cache_array) ? self::$cache_array[$key] : false;
+        return \array_key_exists($key, self::$cache_array) ? self::$cache_array[$key] : false;
     }
 
     /**
@@ -66,7 +66,7 @@ class StaticCache
      */
     public static function has($key, $key_processed = false)
     {
-        return array_key_exists(self::createKey($key, $key_processed), self::$cache_array);
+        return \array_key_exists(self::createKey($key, $key_processed), self::$cache_array);
     }
 
     /**
@@ -90,11 +90,11 @@ class StaticCache
     }
 
     /**
-     * Hash legacy key parts while retaining meaningful zero components.
+     * Retain ordinary hashes and separate ambiguous compound key identities.
      *
-     * @param string|array $key Logical cache key.
-     * @param bool $key_processed Whether to retain an existing processed key.
-     * @return string Processed cache key.
+     * @param string|array $key Public key or ordered key pieces.
+     * @param bool $key_processed Whether the key already identifies cache storage.
+     * @return string
      */
     private static function createKey($key, $key_processed = false)
     {
@@ -106,6 +106,34 @@ class StaticCache
             $key = array($key);
         }
 
-        return sha1(implode(':', array_filter($key, static function ($part) { return $part === 0 || $part === '0' || (bool) $part; })));
+        require_once __DIR__ . '/SerializedData.php';
+        $localHash = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'sha1');
+        $localJoin = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'implode');
+        $localFilter = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'array_filter');
+        $keep = static function ($part) { return $part === 0 || $part === '0' || (bool) $part; };
+        if ($localHash || $localJoin || $localFilter) {
+            if ($localHash) {
+                return sha1($localJoin
+                    ? implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep))
+                    : \implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep)));
+            }
+
+            return \sha1($localJoin
+                ? implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep))
+                : \implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep)));
+        }
+
+        $key = \array_filter($key, $keep);
+        if (\count($key) > 1) {
+            $parts = \array_map('strval', \array_values($key));
+            foreach ($parts as $part) {
+                if (\strpbrk($part, ':\\') !== false) {
+                    return 'compound-' . \sha1(\serialize($parts));
+                }
+            }
+            $key = $parts;
+        }
+
+        return \sha1(\implode(':', $key));
     }
 }

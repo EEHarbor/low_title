@@ -144,10 +144,10 @@ class PersistentCache
     ************************************************************/
 
     /**
-     * Hash legacy key parts while retaining meaningful zero components.
+     * Retain ordinary hashes and separate ambiguous compound key identities.
      *
-     * @param string|array $key Logical cache key.
-     * @return string Processed cache key.
+     * @param string|array $key Public key or ordered key pieces.
+     * @return string
      */
     private static function createKey($key)
     {
@@ -155,7 +155,35 @@ class PersistentCache
             $key = array($key);
         }
 
-        return sha1(implode(':', array_filter($key, static function ($part) { return $part === 0 || $part === '0' || (bool) $part; })));
+        require_once __DIR__ . '/SerializedData.php';
+        $localHash = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'sha1');
+        $localJoin = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'implode');
+        $localFilter = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'array_filter');
+        $keep = static function ($part) { return $part === 0 || $part === '0' || (bool) $part; };
+        if ($localHash || $localJoin || $localFilter) {
+            if ($localHash) {
+                return sha1($localJoin
+                    ? implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep))
+                    : \implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep)));
+            }
+
+            return \sha1($localJoin
+                ? implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep))
+                : \implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep)));
+        }
+
+        $key = \array_filter($key, $keep);
+        if (\count($key) > 1) {
+            $parts = \array_map('strval', \array_values($key));
+            foreach ($parts as $part) {
+                if (\strpbrk($part, ':\\') !== false) {
+                    return 'compound-' . \sha1(\serialize($parts));
+                }
+            }
+            $key = $parts;
+        }
+
+        return \sha1(\implode(':', $key));
     }
 
     /**
@@ -170,61 +198,65 @@ class PersistentCache
     }
 
     /**
-     * Decode stored bytes before warming the request cache.
+     * Decode cached values with the selected malformed-storage miss contract.
      *
-     * @param string $value Stored serialized bytes.
-     * @return mixed Decoded value or false for invalid storage.
-     * @throws \Throwable When a stored object callback or external diagnostic handler throws.
+     * @param string $value Stored cache bytes.
+     * @return mixed
      */
     private static function serveCacheData($value)
     {
-        require_once PATH_THIRD . 'low_title/serialization.php';
-        $valid = null;
-        return \Low\Title\SerializedData::decode($value, $valid, true);
-    }
-
-    /**
-     * Preserve native path resolution and report expected directory failures.
-     *
-     * @param string $path Original configured directory path.
-     * @return bool Whether native creation succeeded.
-     * @throws \Throwable When an unexpected diagnostic handler throws.
-     */
-    private static function createDirectory($path)
-    {
-        $mkdir_line = 0;
-        $previous = null;
-        $previous = set_error_handler(static function ($severity, $message, $file, $line) use (&$mkdir_line, &$previous) {
-            if ($severity === E_WARNING && $file === __FILE__ && $line === $mkdir_line &&
-                preg_match('/\Amkdir\(\): (?:Permission denied|File exists|Not a directory|No such file or directory|Too many levels of symbolic links|Read-only file system)\z/', $message)) {
-                return true;
-            }
-            if ($previous !== null) {
-                return $previous(...func_get_args());
-            }
-            return false;
-        }, E_ALL);
-        try {
-            $mkdir_line = __LINE__ + 1;
-            return mkdir($path, DIR_WRITE_MODE);
-        } finally {
-            restore_error_handler();
+        require_once __DIR__ . '/SerializedData.php';
+        if (SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'unserialize')) {
+            return unserialize($value);
         }
+
+        $valid = null;
+        return \Low\Title\FluxCapacitor\Conduit\SerializedData::decode($value, $valid, true);
     }
 
+
+
     /**
-     * Prepare writable cache directories and report blocked creation to EE.
+     * Retain complete original mkdir expressions and quiet native fallback failures.
      *
-     * @return bool Whether both cache paths are writable.
+     * @return bool Whether both native directories are available.
+     * @throws \Throwable When an unexpected native or callback diagnostic handler fails.
      */
     private static function checkPath()
     {
+        $mkdir_line = 0;
+        $previous = null;
+        $mkdirHandler = static function ($severity, $message, $file, $line) use (&$mkdir_line, &$previous) {
+            if ($severity === \E_WARNING && $file === __FILE__ && $line === $mkdir_line &&
+                \preg_match('/\Amkdir\(\): (?:Permission denied|File exists|Not a directory|No such file or directory|Too many levels of symbolic links|Read-only file system|File name too long)\z/', $message)) {
+                return true;
+            }
+            if ($previous !== null) {
+                return $previous(...\func_get_args());
+            }
+            return false;
+        };
+
+        // Keep both original call expressions: native function, constant and reference caches differ by site.
         // Add a trailing slash to the path if needed
         self::$cache_path = preg_replace("/(.+?)\/*$/", "\\1/", self::$cache_path);
 
         // If the generic cache folder doesn't exist, try to create it.
         if (! @is_dir(self::$cache_path)) {
-            if (!self::createDirectory(self::$cache_path)) {
+            require_once __DIR__ . '/SerializedData.php';
+            $nativeMkdir = !SerializedData::hasLocal(__METHOD__ . '#generic', __NAMESPACE__, 'mkdir');
+            if ($nativeMkdir) {
+                $previous = \set_error_handler($mkdirHandler, \E_ALL);
+            }
+            try {
+                $mkdir_line = __LINE__ + 1;
+                $created = @mkdir(self::$cache_path, DIR_WRITE_MODE);
+            } finally {
+                if ($nativeMkdir) {
+                    \restore_error_handler();
+                }
+            }
+            if (!$created) {
                 ee()->load->library('logger');
                 ee()->logger->developer('Low Title: Write Cache enabled but could not create cache folder: ' . self::$cache_path);
                 return false;
@@ -235,7 +267,7 @@ class PersistentCache
         }
 
         // Make sure the generic cache folder is writable.
-        if (!is_writable(self::$cache_path) || (DIRECTORY_SEPARATOR === '/' && !is_executable(self::$cache_path))) {
+        if (!is_writable(self::$cache_path) || (\is_string(self::$cache_path) && \DIRECTORY_SEPARATOR === '/' && (\preg_match('~\A[A-Za-z0-9+.-]{2,}://~', self::$cache_path) === 0 || \strncasecmp(self::$cache_path, 'file://', 7) === 0) && !\is_executable(self::$cache_path))) {
             ee()->load->library('logger');
             ee()->logger->developer('Low Title: Write Cache enabled but cache path not writable: ' . self::$cache_path);
             return false;
@@ -243,7 +275,20 @@ class PersistentCache
 
         // If the module-specific cache folder doesn't exist, try to create it.
         if (!@is_dir(self::$module_cache_path)) {
-            if (!self::createDirectory(self::$module_cache_path)) {
+            require_once __DIR__ . '/SerializedData.php';
+            $nativeMkdir = !SerializedData::hasLocal(__METHOD__ . '#module', __NAMESPACE__, 'mkdir');
+            if ($nativeMkdir) {
+                $previous = \set_error_handler($mkdirHandler, \E_ALL);
+            }
+            try {
+                $mkdir_line = __LINE__ + 1;
+                $created = @mkdir(self::$module_cache_path, DIR_WRITE_MODE);
+            } finally {
+                if ($nativeMkdir) {
+                    \restore_error_handler();
+                }
+            }
+            if (!$created) {
                 ee()->load->library('logger');
                 ee()->logger->developer('Low Title: Write Cache enabled but could not create module cache folder: ' . self::$module_cache_path);
                 return false;
@@ -254,7 +299,7 @@ class PersistentCache
         }
 
         // Make sure the module-specific cache folder is writable.
-        if (!is_writable(self::$module_cache_path) || (DIRECTORY_SEPARATOR === '/' && !is_executable(self::$module_cache_path))) {
+        if (!is_writable(self::$module_cache_path) || (\is_string(self::$module_cache_path) && \DIRECTORY_SEPARATOR === '/' && (\preg_match('~\A[A-Za-z0-9+.-]{2,}://~', self::$module_cache_path) === 0 || \strncasecmp(self::$module_cache_path, 'file://', 7) === 0) && !\is_executable(self::$module_cache_path))) {
             // If the path is wrong we'll turn off caching
             ee()->load->library('logger');
             ee()->logger->developer('Low Title: Write Cache enabled but module cache path not writable: ' . self::$module_cache_path);

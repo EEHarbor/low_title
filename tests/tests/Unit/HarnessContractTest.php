@@ -317,7 +317,7 @@ class HarnessContractTest extends TestCase
         chmod($runtime, 0755);
         chmod($directory . '/verify.sh', 0755);
         try {
-            $process = Process::run(array('/bin/bash', $directory . '/run-phpunit.sh', '--version'), $root, array_merge($_ENV, array('LOW_TITLE_PHP_BIN' => $runtime)));
+            $process = Process::run(array('/bin/bash', $directory . '/run-phpunit.sh', '--version'), $root, array_merge($_ENV, array('LOW_TITLE_PHP_BIN' => $runtime)), 2.0, array('work' => $root));
             $stdout = $process['stdout'];
             $stderr = $process['stderr'];
             $exit = $process['exit'];

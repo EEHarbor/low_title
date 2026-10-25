@@ -68,8 +68,8 @@ class Upd
 
         // If you add an extension after installing, it just doesnt work.
         try{
-            if (is_file(PATH_THIRD . 'low_title/ext.low_title.php')
-                && is_readable(PATH_THIRD . 'low_title/ext.low_title.php')) {
+            if (\is_file(PATH_THIRD . 'low_title/ext.low_title.php')
+                && \is_readable(PATH_THIRD . 'low_title/ext.low_title.php')) {
                 include_once PATH_THIRD . 'low_title/ext.low_title.php';
             }
 

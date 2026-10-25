@@ -96,21 +96,7 @@ BODY;
         file_put_contents($path, $prefix . "\n" . ($restore ? "restore_error_handler();\n" : '') . str_replace('STATEMENT', $statement, $body));
         try {
             $command = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'xdebug.mode=off', '-d', 'sys_temp_dir=' . $directory, $path);
-            $expected = array();
-            if (!$restore) {
-                $message = '/\ALowTitleStartupControl\z/';
-                $severity = E_USER_DEPRECATED;
-                if ($fault === 'native') {
-                    $message = '/\Afopen\(' . preg_quote($directory . '/missing', '/') . '\): [Ff]ailed to open stream: No such file or directory\z/';
-                    $severity = E_WARNING;
-                }
-                if ($fault === 'compile') {
-                    $message = '/\A(?:(?:startup_control\(\): )?Optional parameter \$optional declared before required parameter \$required(?: is implicitly treated as a required parameter)?|Required parameter \$required follows optional parameter \$optional)\z/';
-                    $severity = E_DEPRECATED;
-                }
-                $expected = array(array($severity, $message));
-            }
-            $process = Process::run($command, $root, array_merge(getenv(), array('TMPDIR' => $directory, 'LOW_TITLE_COVERAGE_SOURCE' => '', 'LOW_TITLE_BRANCH_REPORT' => '')), 2.0, $expected);
+            $process = Process::run($command, $root, array_merge(getenv(), array('TMPDIR' => $directory, 'LOW_TITLE_COVERAGE_SOURCE' => '', 'LOW_TITLE_BRANCH_REPORT' => '')), 2.0, array('work' => $directory));
             $this->assertFalse($process['timed_out']);
             if (!$restore) {
                 $this->assertStringContainsString('LOW_TITLE_DIAGNOSTIC', $process['stderr']);

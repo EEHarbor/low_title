@@ -474,10 +474,19 @@ class EE2 extends AbstractBridge
             ->get('fieldtypes');
 
         if ((bool) $ftSettingsQuery->num_rows()) {
-            require_once PATH_THIRD . 'low_title/serialization.php';
-            $encoded = $ftSettingsQuery->row('settings');
-            $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $ftSettings = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : array();
+            require_once __DIR__ . '/../Conduit/SerializedData.php';
+            // Native resolves the outer parser before the carrier and row callbacks.
+            $localParser = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'unserialize');
+            $localCarrier = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'base64_decode');
+            if ($localParser) {
+                $ftSettings = @unserialize($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            } else {
+                $ftSettings = @\Low\Title\FluxCapacitor\Conduit\SerializedData::decode($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            }
 
             // It is possible there is actually nothing in the FT settings. So if not, just return an empty array
             if (!$ftSettings) {

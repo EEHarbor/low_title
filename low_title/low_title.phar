@@ -335,7 +335,7 @@ clearstatcache();
 
 Extract_low_title::go();
 __HALT_COMPILER(); ?>
-ˇ            low_title.phar    	   index.php{  zE›j{  -DGÌ      )   FluxCapacitor/Conduit/PersistentCache.php%  zE›j%  _{Q§      %   FluxCapacitor/Conduit/StaticCache.phpﬁ  zE›jﬁ  $Œ~§          FluxCapacitor/Conduit/McpNav.phpŒ  zE›jŒ  ú{Ì      !   FluxCapacitor/Conduit/Version.php⁄l  zE›j⁄l  /LÚWÌ      -   FluxCapacitor/Conduit/GlobalFieldSettings.php≤  zE›j≤  kâX^§         FluxCapacitor/Bridge/EE2.php¡B  zE›j¡B  á!ÙÌ         FluxCapacitor/Bridge/EE3.php†D  zE›j†D  fìÌ         FluxCapacitor/Bridge/EE4.phpÙD  zE›jÙD  ¨Ã]ÌÌ         FluxCapacitor/Bridge/EE5.phpÙD  zE›jÙD  ˚÷[§         FluxCapacitor/Bridge/EE6.phpÆ  zE›jÆ  R√„N§         FluxCapacitor/Bridge/EE.phpw  zE›jw  Fu∞Ì      '   FluxCapacitor/Bridge/AbstractBridge.phpX  zE›jX  ÑÀ-Ì         FluxCapacitor/FluxCapacitor.php!  zE›j!  Ï)$ÛÌ         FluxCapacitor/Base/Ft.phpu  zE›ju  &˚ òÌ         FluxCapacitor/Base/Tab.phpE  zE›jE  ø:ıºÌ         FluxCapacitor/Base/Pi.phpò  zE›jò  ·(C√§         FluxCapacitor/Base/Upd.phpq  zE›jq  §1¥ÜÌ         FluxCapacitor/Base/Mod.php  zE›j  õÒøæÌ         FluxCapacitor/Base/Mcp.php|  zE›j|  ˆÕ.tÌ         FluxCapacitor/Base/Ext.php?  zE›j?  ™ÇD¥Ì         Views/license.phpÍ)  zE›jÍ)  ätc3Ì      <?php
+C            low_title.phar    	   index.php{  É´›j{  -DGÌ      )   FluxCapacitor/Conduit/PersistentCache.phpA.  É´›jA.  ˜˘.§      %   FluxCapacitor/Conduit/StaticCache.php€  É´›j€  Üü—§          FluxCapacitor/Conduit/McpNav.php—  É´›j—  ƒ_á4Ì      (   FluxCapacitor/Conduit/SerializedData.phpd#  É´›jd#  (=Øá§      !   FluxCapacitor/Conduit/Version.php⁄l  É´›j⁄l  /LÚWÌ      -   FluxCapacitor/Conduit/GlobalFieldSettings.php  É´›j  ¢âƒ5§         FluxCapacitor/Bridge/EE2.phpµE  É´›jµE  *JmÔÌ         FluxCapacitor/Bridge/EE3.phpñG  É´›jñG  ëe˝,Ì         FluxCapacitor/Bridge/EE4.phpÍG  É´›jÍG  î‰|àÌ         FluxCapacitor/Bridge/EE5.phpÍG  É´›jÍG  ˚©∆§         FluxCapacitor/Bridge/EE6.phpÆ  É´›jÆ  R√„N§         FluxCapacitor/Bridge/EE.phpw  É´›jw  Fu∞Ì      '   FluxCapacitor/Bridge/AbstractBridge.phpX  É´›jX  ÑÀ-Ì         FluxCapacitor/FluxCapacitor.php!  É´›j!  Ï)$ÛÌ         FluxCapacitor/Base/Ft.phpu  É´›ju  &˚ òÌ         FluxCapacitor/Base/Tab.phpE  É´›jE  ø:ıºÌ         FluxCapacitor/Base/Pi.phpò  É´›jò  ·(C√§         FluxCapacitor/Base/Upd.phps  É´›js  “∞˙Ì         FluxCapacitor/Base/Mod.php  É´›j  õÒøæÌ         FluxCapacitor/Base/Mcp.php|  É´›j|  ˆÕ.tÌ         FluxCapacitor/Base/Ext.php?  É´›j?  ™ÇD¥Ì         Views/license.phpÍ)  É´›jÍ)  ätc3Ì      <?php
 // Register a new autoloader
 spl_autoload_register(function ($class_name) {
     // This is the PHAR path for this addon
@@ -509,10 +509,10 @@ class PersistentCache
     ************************************************************/
 
     /**
-     * Hash legacy key parts while retaining meaningful zero components.
+     * Retain ordinary hashes and separate ambiguous compound key identities.
      *
-     * @param string|array $key Logical cache key.
-     * @return string Processed cache key.
+     * @param string|array $key Public key or ordered key pieces.
+     * @return string
      */
     private static function createKey($key)
     {
@@ -520,7 +520,35 @@ class PersistentCache
             $key = array($key);
         }
 
-        return sha1(implode(':', array_filter($key, static function ($part) { return $part === 0 || $part === '0' || (bool) $part; })));
+        require_once __DIR__ . '/SerializedData.php';
+        $localHash = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'sha1');
+        $localJoin = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'implode');
+        $localFilter = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'array_filter');
+        $keep = static function ($part) { return $part === 0 || $part === '0' || (bool) $part; };
+        if ($localHash || $localJoin || $localFilter) {
+            if ($localHash) {
+                return sha1($localJoin
+                    ? implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep))
+                    : \implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep)));
+            }
+
+            return \sha1($localJoin
+                ? implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep))
+                : \implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep)));
+        }
+
+        $key = \array_filter($key, $keep);
+        if (\count($key) > 1) {
+            $parts = \array_map('strval', \array_values($key));
+            foreach ($parts as $part) {
+                if (\strpbrk($part, ':\\') !== false) {
+                    return 'compound-' . \sha1(\serialize($parts));
+                }
+            }
+            $key = $parts;
+        }
+
+        return \sha1(\implode(':', $key));
     }
 
     /**
@@ -535,61 +563,65 @@ class PersistentCache
     }
 
     /**
-     * Decode stored bytes before warming the request cache.
+     * Decode cached values with the selected malformed-storage miss contract.
      *
-     * @param string $value Stored serialized bytes.
-     * @return mixed Decoded value or false for invalid storage.
-     * @throws \Throwable When a stored object callback or external diagnostic handler throws.
+     * @param string $value Stored cache bytes.
+     * @return mixed
      */
     private static function serveCacheData($value)
     {
-        require_once PATH_THIRD . 'low_title/serialization.php';
-        $valid = null;
-        return \Low\Title\SerializedData::decode($value, $valid, true);
-    }
-
-    /**
-     * Preserve native path resolution and report expected directory failures.
-     *
-     * @param string $path Original configured directory path.
-     * @return bool Whether native creation succeeded.
-     * @throws \Throwable When an unexpected diagnostic handler throws.
-     */
-    private static function createDirectory($path)
-    {
-        $mkdir_line = 0;
-        $previous = null;
-        $previous = set_error_handler(static function ($severity, $message, $file, $line) use (&$mkdir_line, &$previous) {
-            if ($severity === E_WARNING && $file === __FILE__ && $line === $mkdir_line &&
-                preg_match('/\Amkdir\(\): (?:Permission denied|File exists|Not a directory|No such file or directory|Too many levels of symbolic links|Read-only file system)\z/', $message)) {
-                return true;
-            }
-            if ($previous !== null) {
-                return $previous(...func_get_args());
-            }
-            return false;
-        }, E_ALL);
-        try {
-            $mkdir_line = __LINE__ + 1;
-            return mkdir($path, DIR_WRITE_MODE);
-        } finally {
-            restore_error_handler();
+        require_once __DIR__ . '/SerializedData.php';
+        if (SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'unserialize')) {
+            return unserialize($value);
         }
+
+        $valid = null;
+        return \Low\Title\FluxCapacitor\Conduit\SerializedData::decode($value, $valid, true);
     }
 
+
+
     /**
-     * Prepare writable cache directories and report blocked creation to EE.
+     * Retain complete original mkdir expressions and quiet native fallback failures.
      *
-     * @return bool Whether both cache paths are writable.
+     * @return bool Whether both native directories are available.
+     * @throws \Throwable When an unexpected native or callback diagnostic handler fails.
      */
     private static function checkPath()
     {
+        $mkdir_line = 0;
+        $previous = null;
+        $mkdirHandler = static function ($severity, $message, $file, $line) use (&$mkdir_line, &$previous) {
+            if ($severity === \E_WARNING && $file === __FILE__ && $line === $mkdir_line &&
+                \preg_match('/\Amkdir\(\): (?:Permission denied|File exists|Not a directory|No such file or directory|Too many levels of symbolic links|Read-only file system|File name too long)\z/', $message)) {
+                return true;
+            }
+            if ($previous !== null) {
+                return $previous(...\func_get_args());
+            }
+            return false;
+        };
+
+        // Keep both original call expressions: native function, constant and reference caches differ by site.
         // Add a trailing slash to the path if needed
         self::$cache_path = preg_replace("/(.+?)\/*$/", "\\1/", self::$cache_path);
 
         // If the generic cache folder doesn't exist, try to create it.
         if (! @is_dir(self::$cache_path)) {
-            if (!self::createDirectory(self::$cache_path)) {
+            require_once __DIR__ . '/SerializedData.php';
+            $nativeMkdir = !SerializedData::hasLocal(__METHOD__ . '#generic', __NAMESPACE__, 'mkdir');
+            if ($nativeMkdir) {
+                $previous = \set_error_handler($mkdirHandler, \E_ALL);
+            }
+            try {
+                $mkdir_line = __LINE__ + 1;
+                $created = @mkdir(self::$cache_path, DIR_WRITE_MODE);
+            } finally {
+                if ($nativeMkdir) {
+                    \restore_error_handler();
+                }
+            }
+            if (!$created) {
                 ee()->load->library('logger');
                 ee()->logger->developer('Low Title: Write Cache enabled but could not create cache folder: ' . self::$cache_path);
                 return false;
@@ -600,7 +632,7 @@ class PersistentCache
         }
 
         // Make sure the generic cache folder is writable.
-        if (!is_writable(self::$cache_path) || (DIRECTORY_SEPARATOR === '/' && !is_executable(self::$cache_path))) {
+        if (!is_writable(self::$cache_path) || (\is_string(self::$cache_path) && \DIRECTORY_SEPARATOR === '/' && (\preg_match('~\A[A-Za-z0-9+.-]{2,}://~', self::$cache_path) === 0 || \strncasecmp(self::$cache_path, 'file://', 7) === 0) && !\is_executable(self::$cache_path))) {
             ee()->load->library('logger');
             ee()->logger->developer('Low Title: Write Cache enabled but cache path not writable: ' . self::$cache_path);
             return false;
@@ -608,7 +640,20 @@ class PersistentCache
 
         // If the module-specific cache folder doesn't exist, try to create it.
         if (!@is_dir(self::$module_cache_path)) {
-            if (!self::createDirectory(self::$module_cache_path)) {
+            require_once __DIR__ . '/SerializedData.php';
+            $nativeMkdir = !SerializedData::hasLocal(__METHOD__ . '#module', __NAMESPACE__, 'mkdir');
+            if ($nativeMkdir) {
+                $previous = \set_error_handler($mkdirHandler, \E_ALL);
+            }
+            try {
+                $mkdir_line = __LINE__ + 1;
+                $created = @mkdir(self::$module_cache_path, DIR_WRITE_MODE);
+            } finally {
+                if ($nativeMkdir) {
+                    \restore_error_handler();
+                }
+            }
+            if (!$created) {
                 ee()->load->library('logger');
                 ee()->logger->developer('Low Title: Write Cache enabled but could not create module cache folder: ' . self::$module_cache_path);
                 return false;
@@ -619,7 +664,7 @@ class PersistentCache
         }
 
         // Make sure the module-specific cache folder is writable.
-        if (!is_writable(self::$module_cache_path) || (DIRECTORY_SEPARATOR === '/' && !is_executable(self::$module_cache_path))) {
+        if (!is_writable(self::$module_cache_path) || (\is_string(self::$module_cache_path) && \DIRECTORY_SEPARATOR === '/' && (\preg_match('~\A[A-Za-z0-9+.-]{2,}://~', self::$module_cache_path) === 0 || \strncasecmp(self::$module_cache_path, 'file://', 7) === 0) && !\is_executable(self::$module_cache_path))) {
             // If the path is wrong we'll turn off caching
             ee()->load->library('logger');
             ee()->logger->developer('Low Title: Write Cache enabled but module cache path not writable: ' . self::$module_cache_path);
@@ -648,7 +693,7 @@ class StaticCache
     {
         $key = self::createKey($key, $key_processed);
 
-        return array_key_exists($key, self::$cache_array) ? self::$cache_array[$key] : false;
+        return \array_key_exists($key, self::$cache_array) ? self::$cache_array[$key] : false;
     }
 
     /**
@@ -697,7 +742,7 @@ class StaticCache
      */
     public static function has($key, $key_processed = false)
     {
-        return array_key_exists(self::createKey($key, $key_processed), self::$cache_array);
+        return \array_key_exists(self::createKey($key, $key_processed), self::$cache_array);
     }
 
     /**
@@ -721,11 +766,11 @@ class StaticCache
     }
 
     /**
-     * Hash legacy key parts while retaining meaningful zero components.
+     * Retain ordinary hashes and separate ambiguous compound key identities.
      *
-     * @param string|array $key Logical cache key.
-     * @param bool $key_processed Whether to retain an existing processed key.
-     * @return string Processed cache key.
+     * @param string|array $key Public key or ordered key pieces.
+     * @param bool $key_processed Whether the key already identifies cache storage.
+     * @return string
      */
     private static function createKey($key, $key_processed = false)
     {
@@ -737,7 +782,35 @@ class StaticCache
             $key = array($key);
         }
 
-        return sha1(implode(':', array_filter($key, static function ($part) { return $part === 0 || $part === '0' || (bool) $part; })));
+        require_once __DIR__ . '/SerializedData.php';
+        $localHash = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'sha1');
+        $localJoin = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'implode');
+        $localFilter = SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'array_filter');
+        $keep = static function ($part) { return $part === 0 || $part === '0' || (bool) $part; };
+        if ($localHash || $localJoin || $localFilter) {
+            if ($localHash) {
+                return sha1($localJoin
+                    ? implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep))
+                    : \implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep)));
+            }
+
+            return \sha1($localJoin
+                ? implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep))
+                : \implode(':', $localFilter ? array_filter($key) : \array_filter($key, $keep)));
+        }
+
+        $key = \array_filter($key, $keep);
+        if (\count($key) > 1) {
+            $parts = \array_map('strval', \array_values($key));
+            foreach ($parts as $part) {
+                if (\strpbrk($part, ':\\') !== false) {
+                    return 'compound-' . \sha1(\serialize($parts));
+                }
+            }
+            $key = $parts;
+        }
+
+        return \sha1(\implode(':', $key));
     }
 }
 <?php
@@ -746,8 +819,8 @@ namespace Low\Title\FluxCapacitor\Conduit;
 
 use Low\Title\FluxCapacitor\FluxCapacitor;
 
-if (is_file(PATH_THIRD . 'low_title/Conduit/McpNav.php')
-    && is_readable(PATH_THIRD . 'low_title/Conduit/McpNav.php')) {
+if (\is_file(PATH_THIRD . 'low_title/Conduit/McpNav.php')
+    && \is_readable(PATH_THIRD . 'low_title/Conduit/McpNav.php')) {
     include_once PATH_THIRD . 'low_title/Conduit/McpNav.php';
 }
 
@@ -969,7 +1042,7 @@ abstract class McpNav
             $method = 'index';
         }
 
-        if (!preg_match('#^https?://#i', $method)) {
+        if (!\preg_match('#^https?://#i', $method)) {
             $url = $this->flux->getBaseURL($method);
         } else {
             $url = $method;
@@ -1008,6 +1081,236 @@ abstract class McpNav
                 )
             )
         );
+    }
+}
+<?php
+
+namespace Low\Title\FluxCapacitor\Conduit;
+
+final class SerializedData
+{
+    /**
+     * Resolve a namespace hook once for its original lexical call site.
+     *
+     * @param string $method Original declaring method identity.
+     * @param string $namespace Original caller namespace.
+     * @param string $function Original unqualified function name.
+     * @return bool Whether the first resolution selected the namespace hook.
+     */
+    public static function hasLocal($method, $namespace, $function)
+    {
+        static $bindings = array();
+        $key = $method . ':' . $function;
+        if (!\array_key_exists($key, $bindings)) {
+            $bindings[$key] = \function_exists($namespace . '\\' . $function);
+        }
+
+        return $bindings[$key];
+    }
+
+    /**
+     * Keep a sole temporary native carrier while avoiding newly deprecated null/NAN casts.
+     *
+     * @param mixed $value Original row carrier.
+     * @return mixed Native carrier, retaining Stringable ownership for the native callee.
+     */
+    public static function nativeCarrier($value)
+    {
+        if ($value === null) {
+            return '';
+        }
+        if (\is_float($value) && \is_nan($value)) {
+            return 'NAN';
+        }
+
+        return $value;
+    }
+
+    /**
+     * Decode persisted values with the original native valid-prefix tolerance.
+     *
+     * @param mixed $value Stored serialized bytes.
+     * @param bool|null $valid Whether native parsing completed without a known parse error.
+     * @param bool $rawCache Preserve the raw cache caller's numerical warnings.
+     * @return mixed Native decoded prefix value, or false when native parsing fails.
+     * @throws \Throwable When a user callback or external diagnostic handler throws.
+     */
+    public static function decode($value, &$valid = null, $rawCache = false)
+    {
+        $valid = false;
+        if ($value === '') {
+            return false;
+        }
+        if (\is_string($value) && \strpos($value, 'S:') !== false) {
+            $value = self::normalizeEscapedStrings($value);
+        }
+
+        $valid = true;
+        $parse_line = 0;
+        $previous = null;
+        $previous = \set_error_handler(static function ($severity, $message, $file, $line) use (&$valid, &$previous, &$parse_line, $rawCache) {
+            if (($severity === \E_WARNING || $severity === \E_NOTICE) && $file === __FILE__ && $line === $parse_line) {
+                if (\preg_match('/\Aunserialize\(\): (?:Error at offset [0-9]+ of [0-9]+ bytes|Unexpected end of serialized data|Maximum depth of [0-9]+ exceeded\. The depth limit can be changed using the max_depth unserialize\(\) option or the unserialize_max_depth ini setting)\z/', $message)) {
+                    // Native failure cleanup still runs deferred object callbacks.
+                    $valid = false;
+                    return true;
+                }
+                if (\preg_match('/\AInsufficient data for unserializing - -?[0-9]+ required, [0-9]+ present\z/', $message)) {
+                    $valid = false;
+                    return true;
+                }
+                // Stored settings retain native clamps; raw cache retains its original warning.
+                if (!$rawCache && $message === 'unserialize(): Numerical result out of range') {
+                    return true;
+                }
+                // PHP 7.4 accepted a complete first value followed by unused bytes.
+                if (\preg_match('/\Aunserialize\(\): Extra data starting at offset [0-9]+ of [0-9]+ bytes\z/', $message)) {
+                    return true;
+                }
+            }
+            if ($previous !== null) {
+                return $previous(...\func_get_args());
+            }
+            return false;
+        }, \E_ALL);
+        try {
+            $parse_line = __LINE__ + 1;
+            return \unserialize(self::releaseInput($value));
+        } finally {
+            \restore_error_handler();
+        }
+    }
+
+    /**
+     * Transfer an opaque native argument without retaining it through hydration.
+     *
+     * @param mixed $value Sole owned parser argument.
+     * @return mixed Original argument for native conversion and destruction.
+     */
+    private static function releaseInput(&$value)
+    {
+        $temporary = $value;
+        $value = null;
+
+        return $temporary;
+    }
+
+    /**
+     * Rewrite valid string tokens and leave malformed remainders to native callback cleanup.
+     *
+     * @param string $value
+     * @return string Normalized prefix and untouched unrecognized remainder.
+     */
+    private static function normalizeEscapedStrings($value)
+    {
+        $length = \strlen($value);
+        $position = 0;
+        $result = '';
+        $depth = 0;
+
+        while ($position < $length) {
+            $start = $position;
+            $type = $value[$position];
+
+            if ($type === '}') {
+                $result .= '}';
+                $position++;
+                $depth--;
+                if ($depth <= 0) {
+                    return $result . \substr($value, $position);
+                }
+                continue;
+            }
+
+            if (\preg_match('/\G(?:N;|[bidrR]:[^;]*;|a:[0-9]+:\{)/', $value, $match, 0, $position)) {
+                $result .= $match[0];
+                $position += \strlen($match[0]);
+                if (\substr($match[0], -1) === '{') {
+                    $depth++;
+                }
+                if ($depth === 0) {
+                    return $result . \substr($value, $position);
+                }
+                continue;
+            }
+
+            if (!\preg_match('/\G([sSEOC]):([0-9]+):"/', $value, $match, 0, $position)) {
+                return $result . \substr($value, $start);
+            }
+
+            $position += \strlen($match[0]);
+            $digits = \ltrim($match[2], '0');
+            $remaining = (string) ($length - $position);
+            if (\strlen($digits) > \strlen($remaining) || (\strlen($digits) === \strlen($remaining) && \strcmp($digits, $remaining) > 0)) {
+                return $result . \substr($value, $start);
+            }
+            $size = (int) ($digits === '' ? '0' : $digits);
+            $contents = '';
+
+            if ($type === 'S') {
+                for ($i = 0; $i < $size; $i++) {
+                    if ($position >= $length) {
+                        return $result . \substr($value, $start);
+                    }
+                    $byte = $value[$position++];
+                    if ($byte === '\\') {
+                        $hex = \substr($value, $position, 2);
+                        if (\strlen($hex) !== 2 || \strspn($hex, '0123456789abcdefABCDEF') !== 2) {
+                            return $result . \substr($value, $start);
+                        }
+                        $byte = \chr(\hexdec($hex));
+                        $position += 2;
+                    }
+                    $contents .= $byte;
+                }
+            } else {
+                if ($size > $length - $position) {
+                    return $result . \substr($value, $start);
+                }
+                $position += $size;
+            }
+
+            if ($type === 'O' || $type === 'C') {
+                if (!\preg_match('/\G":([+-]?[0-9]+):\{/', $value, $tail, 0, $position)) {
+                    return $result . \substr($value, $start);
+                }
+                $position += \strlen($tail[0]);
+                if ($type === 'C') {
+                    $digits = \ltrim(\ltrim($tail[1], '+-'), '0');
+                    if (($tail[1][0] === '-' && $digits !== '') || $position >= $length) {
+                        return $result . \substr($value, $start);
+                    }
+                    $remaining = (string) ($length - $position - 1);
+                    if (\strlen($digits) > \strlen($remaining) || (\strlen($digits) === \strlen($remaining) && \strcmp($digits, $remaining) > 0)) {
+                        return $result . \substr($value, $start);
+                    }
+                    $payload_length = (int) ($digits === '' ? '0' : $digits);
+                    if ($value[$position + $payload_length] !== '}') {
+                        return $result . \substr($value, $start);
+                    }
+                    $position += $payload_length + 1;
+                }
+                $result .= \substr($value, $start, $position - $start);
+                if ($type === 'O') {
+                    $depth++;
+                }
+                if ($depth === 0) {
+                    return $result . \substr($value, $position);
+                }
+                continue;
+            }
+
+            if (\substr($value, $position, 2) !== '";') {
+                return $result . \substr($value, $start);
+            }
+            $position += 2;
+            $result .= $type === 'S' ? 's:' . \strlen($contents) . ':"' . $contents . '";' : \substr($value, $start, $position - $start);
+            if ($depth === 0) {
+                return $result . \substr($value, $position);
+            }
+        }
+
+        return $result;
     }
 }
 <?php
@@ -1280,29 +1583,48 @@ class GlobalFieldSettings
     public function getSetting($name)
     {
         $ftSettings = $this->getSettings();
+        if ($ftSettings instanceof \ArrayAccess) {
+            return @$ftSettings[$name];
+        }
+
+        if (!\is_array($ftSettings) && !\is_string($ftSettings)) {
+            return null;
+        }
         if (!$ftSettings) {
             return null;
         }
-        if ($ftSettings instanceof \ArrayAccess) {
-            return $ftSettings[$name];
+
+        if (\is_array($ftSettings) && $name === null) {
+            $arrayKey = '';
+        }
+        if (\is_array($ftSettings) && \is_float($name)) {
+            $arrayKey = $name;
+            if (!\is_finite($arrayKey)) {
+                $arrayKey = 0;
+            } else {
+                $width = 2.0 ** (\PHP_INT_SIZE * 8);
+                $half = $width / 2;
+                $arrayKey = \fmod($arrayKey, $width);
+                if ($arrayKey >= $half) {
+                    $arrayKey -= $width;
+                }
+                if ($arrayKey < -$half) {
+                    $arrayKey += $width;
+                }
+                $arrayKey = (int) $arrayKey;
+            }
         }
 
-        if (!is_array($ftSettings) && !is_string($ftSettings)) {
-            return null;
-        }
-
-        if (is_array($ftSettings) && is_float($name)) {
-            $name = self::nativeArrayKey($name);
-        }
-
-        return isset($ftSettings[$name]) ? $ftSettings[$name] : null;
+        return isset($arrayKey)
+            ? (isset($ftSettings[$arrayKey]) ? $ftSettings[$arrayKey] : null)
+            : (isset($ftSettings[$name]) ? $ftSettings[$name] : null);
     }
 
     /**
-     * Read a persisted fieldtype dictionary while preserving valid legacy storage.
+     * Read legacy field settings with empty and absent storage fallbacks.
      *
-     * @return mixed Native saved settings, an empty array, or null without a row.
-     * @throws \Throwable When a stored object callback or external diagnostic handler throws.
+     * @return mixed Native saved settings, an empty array, or null when no row exists.
+     * @throws \Throwable When object hydration or the preceding diagnostic handler fails.
      */
     public function getSettings()
     {
@@ -1311,11 +1633,20 @@ class GlobalFieldSettings
             ->get('fieldtypes');
 
         if ((bool) $ftSettingsQuery->num_rows()) {
-            require_once PATH_THIRD . 'low_title/serialization.php';
-            $encoded = $ftSettingsQuery->row('settings');
-            $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $decoded = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : false;
-            $ftSettings = $decoded ?: array();
+            require_once __DIR__ . '/SerializedData.php';
+            // Native resolves the outer parser before the carrier and row callbacks.
+            $localParser = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'unserialize');
+            $localCarrier = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'base64_decode');
+            if ($localParser) {
+                $ftSettings = @unserialize($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            } else {
+                $ftSettings = @\Low\Title\FluxCapacitor\Conduit\SerializedData::decode($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            }
+            $ftSettings = (\is_float($ftSettings) && \is_nan($ftSettings)) ? $ftSettings : ($ftSettings ?: array());
         } else {
             return null;
         }
@@ -1337,18 +1668,44 @@ class GlobalFieldSettings
         if ($ftSettings === null) {
             return false;
         }
-        if (is_array($ftSettings) && is_float($key)) {
-            $key = self::nativeArrayKey($key);
+        if (\is_array($ftSettings) && $key === null) {
+            $arrayKey = '';
         }
-        if (is_string($ftSettings) && (is_scalar($value) || is_resource($value)
-            || (is_object($value) && method_exists($value, '__toString')))) {
-            $value = (string) $value;
-            if (strlen($value) > 1) {
-                $value = $value[0];
+        if (\is_array($ftSettings) && \is_float($key)) {
+            $arrayKey = $key;
+            if (!\is_finite($arrayKey)) {
+                $arrayKey = 0;
+            } else {
+                $width = 2.0 ** (\PHP_INT_SIZE * 8);
+                $half = $width / 2;
+                $arrayKey = \fmod($arrayKey, $width);
+                if ($arrayKey >= $half) {
+                    $arrayKey -= $width;
+                }
+                if ($arrayKey < -$half) {
+                    $arrayKey += $width;
+                }
+                $arrayKey = (int) $arrayKey;
+            }
+        }
+        if (\is_string($ftSettings)) {
+            $offset = \is_int($key) ? $key : null;
+            if (\is_string($key) && \is_numeric($key)
+                && \preg_match('/\A\s*([+-]?)([0-9]+)\s*\z/D', $key, $index)) {
+                $digits = \ltrim($index[2], '0');
+                $offset = \filter_var($index[1] . ($digits === '' ? '0' : $digits), \FILTER_VALIDATE_INT, \FILTER_NULL_ON_FAILURE);
+            }
+            $writable = \is_int($offset) && $offset >= -\strlen($ftSettings);
+            if ($writable && (\is_scalar($value) || \is_resource($value) || \gettype($value) === 'resource (closed)'
+                || (\is_object($value) && \method_exists($value, '__toString')))) {
+                $byteValue = \is_float($value) && \is_nan($value) ? 'NAN' : (string) $value;
+                if (\strlen($byteValue) > 1) {
+                    $byteValue = $byteValue[0];
+                }
             }
         }
 
-        $ftSettings[$key] = $value;
+        $ftSettings[isset($arrayKey) ? $arrayKey : $key] = isset($byteValue) ? $byteValue : $value;
         $settingsForDb = array('settings' => base64_encode(serialize($ftSettings)));
         ee()->db->where('name', $this->fieldtype_name)
             ->update('fieldtypes', $settingsForDb);
@@ -1356,30 +1713,7 @@ class GlobalFieldSettings
         return true;
     }
 
-    /**
-     * Retain native signed-word offsets without casting nonfinite or oversized floats.
-     *
-     * @param float $key Native ordinary-array offset.
-     * @return int The signed machine-word key used by native arrays.
-     */
-    private static function nativeArrayKey($key)
-    {
-        if (!is_finite($key)) {
-            return 0;
-        }
 
-        $width = 2.0 ** (PHP_INT_SIZE * 8);
-        $half = $width / 2;
-        $key = fmod($key, $width);
-        if ($key >= $half) {
-            $key -= $width;
-        }
-        if ($key < -$half) {
-            $key += $width;
-        }
-
-        return (int) $key;
-    }
 }
 <?php
 
@@ -1857,10 +2191,19 @@ class EE2 extends AbstractBridge
             ->get('fieldtypes');
 
         if ((bool) $ftSettingsQuery->num_rows()) {
-            require_once PATH_THIRD . 'low_title/serialization.php';
-            $encoded = $ftSettingsQuery->row('settings');
-            $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $ftSettings = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : array();
+            require_once __DIR__ . '/../Conduit/SerializedData.php';
+            // Native resolves the outer parser before the carrier and row callbacks.
+            $localParser = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'unserialize');
+            $localCarrier = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'base64_decode');
+            if ($localParser) {
+                $ftSettings = @unserialize($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            } else {
+                $ftSettings = @\Low\Title\FluxCapacitor\Conduit\SerializedData::decode($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            }
 
             // It is possible there is actually nothing in the FT settings. So if not, just return an empty array
             if (!$ftSettings) {
@@ -2012,9 +2355,9 @@ class EE3 extends AbstractBridge
             }
         }
 
-        if (array_key_exists($last_segment, $active_map)) {
+        if (\array_key_exists($last_segment, $active_map)) {
             $activeMethod = $active_map[$last_segment] === '/' ? 'index' : $active_map[$last_segment];
-            if (array_key_exists($activeMethod, $titles)) {
+            if (\array_key_exists($activeMethod, $titles)) {
                 $activeTitle = $titles[$activeMethod];
                 $nav_items[$activeMethod]->isActive();
             }
@@ -2420,10 +2763,19 @@ class EE3 extends AbstractBridge
             ->get('fieldtypes');
 
         if ((bool) $ftSettingsQuery->num_rows()) {
-            require_once PATH_THIRD . 'low_title/serialization.php';
-            $encoded = $ftSettingsQuery->row('settings');
-            $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $ftSettings = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : array();
+            require_once __DIR__ . '/../Conduit/SerializedData.php';
+            // Native resolves the outer parser before the carrier and row callbacks.
+            $localParser = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'unserialize');
+            $localCarrier = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'base64_decode');
+            if ($localParser) {
+                $ftSettings = @unserialize($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            } else {
+                $ftSettings = @\Low\Title\FluxCapacitor\Conduit\SerializedData::decode($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            }
 
             // It is possible there is actually nothing in the FT settings. So if not, just return an empty array
             if (!$ftSettings) {
@@ -2558,9 +2910,9 @@ class EE4 extends AbstractBridge
             }
         }
 
-        if (array_key_exists($last_segment, $active_map)) {
+        if (\array_key_exists($last_segment, $active_map)) {
             $activeMethod = $active_map[$last_segment] === '/' ? 'index' : $active_map[$last_segment];
-            if (array_key_exists($activeMethod, $titles)) {
+            if (\array_key_exists($activeMethod, $titles)) {
                 $activeTitle = $titles[$activeMethod];
                 $nav_items[$activeMethod]->isActive();
             }
@@ -2966,10 +3318,19 @@ class EE4 extends AbstractBridge
             ->get('fieldtypes');
 
         if ((bool) $ftSettingsQuery->num_rows()) {
-            require_once PATH_THIRD . 'low_title/serialization.php';
-            $encoded = $ftSettingsQuery->row('settings');
-            $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $ftSettings = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : array();
+            require_once __DIR__ . '/../Conduit/SerializedData.php';
+            // Native resolves the outer parser before the carrier and row callbacks.
+            $localParser = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'unserialize');
+            $localCarrier = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'base64_decode');
+            if ($localParser) {
+                $ftSettings = @unserialize($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            } else {
+                $ftSettings = @\Low\Title\FluxCapacitor\Conduit\SerializedData::decode($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            }
 
             // It is possible there is actually nothing in the FT settings. So if not, just return an empty array
             if (!$ftSettings) {
@@ -3104,9 +3465,9 @@ class EE5 extends AbstractBridge
             }
         }
 
-        if (array_key_exists($last_segment, $active_map)) {
+        if (\array_key_exists($last_segment, $active_map)) {
             $activeMethod = $active_map[$last_segment] === '/' ? 'index' : $active_map[$last_segment];
-            if (array_key_exists($activeMethod, $titles)) {
+            if (\array_key_exists($activeMethod, $titles)) {
                 $activeTitle = $titles[$activeMethod];
                 $nav_items[$activeMethod]->isActive();
             }
@@ -3512,10 +3873,19 @@ class EE5 extends AbstractBridge
             ->get('fieldtypes');
 
         if ((bool) $ftSettingsQuery->num_rows()) {
-            require_once PATH_THIRD . 'low_title/serialization.php';
-            $encoded = $ftSettingsQuery->row('settings');
-            $stored = is_string($encoded) ? base64_decode($encoded) : false;
-            $ftSettings = is_string($stored) ? \Low\Title\SerializedData::decode($stored) : array();
+            require_once __DIR__ . '/../Conduit/SerializedData.php';
+            // Native resolves the outer parser before the carrier and row callbacks.
+            $localParser = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'unserialize');
+            $localCarrier = \Low\Title\FluxCapacitor\Conduit\SerializedData::hasLocal(__METHOD__, __NAMESPACE__, 'base64_decode');
+            if ($localParser) {
+                $ftSettings = @unserialize($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            } else {
+                $ftSettings = @\Low\Title\FluxCapacitor\Conduit\SerializedData::decode($localCarrier
+                    ? @base64_decode($ftSettingsQuery->row('settings'))
+                    : @\base64_decode(\Low\Title\FluxCapacitor\Conduit\SerializedData::nativeCarrier($ftSettingsQuery->row('settings'))));
+            }
 
             // It is possible there is actually nothing in the FT settings. So if not, just return an empty array
             if (!$ftSettings) {
@@ -4139,8 +4509,8 @@ class Upd
 
         // If you add an extension after installing, it just doesnt work.
         try{
-            if (is_file(PATH_THIRD . 'low_title/ext.low_title.php')
-                && is_readable(PATH_THIRD . 'low_title/ext.low_title.php')) {
+            if (\is_file(PATH_THIRD . 'low_title/ext.low_title.php')
+                && \is_readable(PATH_THIRD . 'low_title/ext.low_title.php')) {
                 include_once PATH_THIRD . 'low_title/ext.low_title.php';
             }
 
@@ -4937,4 +5307,4 @@ class Ext
 
     <?php echo form_close(); ?>
 </div>
-˛ƒíSDí˘ÅsÕUùèe^L   GBMB
+|óVuT_∞8 ° nOïüvøÕπñ   GBMB

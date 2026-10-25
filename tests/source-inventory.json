@@ -1,6 +1,6 @@
 {
     "baseline": "e3e13533ab0e67d13cdd16bedc0e377fa13910f0",
-    "archive_sha256": "98b232d8128fac9ffa850ce24ba177a0d255401c577b245688fd6160413fea5f",
+    "archive_sha256": "4667b1c853ef27dedd28a19b5085a03cd2f9017deacdda2cd1f08efa5daf54d6",
     "files": {
         "low_title/addon.setup.php": {
             "origin": "low_title/addon.setup.php",
@@ -345,8 +345,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Upd.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Upd.php",
-            "sha256": "08cb8e93365a2e216404133ea9ecd24ed92b45b1d5721788e6e98b68f0773911",
-            "bytes": 4209,
+            "sha256": "4ec77b3f4ede80bbebd0e3ec394ecddbcb8b3926deec32430a0a8102c5c8a676",
+            "bytes": 4211,
             "functions": [
                 {
                     "name": "__construct",
@@ -645,8 +645,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE2.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE2.php",
-            "sha256": "392be32e9567d23521e4f4b1e81600ace36bc0bf116ec4415f02dc86a128896d",
-            "bytes": 17089,
+            "sha256": "236523a86bcd14546d62f83f8fa1c83dee01aa126646e9c1c168b27cb884fc35",
+            "bytes": 17845,
             "functions": [
                 {
                     "name": "__construct",
@@ -795,31 +795,31 @@
                 {
                     "name": "initiateSettings",
                     "line": 439,
-                    "end_line": 497,
+                    "end_line": 506,
                     "executable": true
                 },
                 {
                     "name": "javascript_to_page",
-                    "line": 502,
-                    "end_line": 505,
+                    "line": 511,
+                    "end_line": 514,
                     "executable": true
                 },
                 {
                     "name": "module_installed",
-                    "line": 507,
-                    "end_line": 517,
+                    "line": 516,
+                    "end_line": 526,
                     "executable": true
                 },
                 {
                     "name": "assign_parameters",
-                    "line": 519,
-                    "end_line": 522,
+                    "line": 528,
+                    "end_line": 531,
                     "executable": true
                 },
                 {
                     "name": "assign_variables",
-                    "line": 529,
-                    "end_line": 532,
+                    "line": 538,
+                    "end_line": 541,
                     "executable": true
                 }
             ],
@@ -827,8 +827,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE3.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE3.php",
-            "sha256": "a340d7ec67a22456d3868466d9dba1f04a83cfaa4d9770462dc3556513eb2788",
-            "bytes": 17568,
+            "sha256": "15b4ea6dd0d85c475803672c7d3998c2fbf0bc1e9e10a2ac3b049632ed9e6f05",
+            "bytes": 18326,
             "functions": [
                 {
                     "name": "__construct",
@@ -989,25 +989,25 @@
                 {
                     "name": "initiateSettings",
                     "line": 468,
-                    "end_line": 527,
+                    "end_line": 536,
                     "executable": true
                 },
                 {
                     "name": "javascript_to_page",
-                    "line": 532,
-                    "end_line": 535,
+                    "line": 541,
+                    "end_line": 544,
                     "executable": true
                 },
                 {
                     "name": "module_installed",
-                    "line": 537,
-                    "end_line": 540,
+                    "line": 546,
+                    "end_line": 549,
                     "executable": true
                 },
                 {
                     "name": "assign_parameters",
-                    "line": 542,
-                    "end_line": 545,
+                    "line": 551,
+                    "end_line": 554,
                     "executable": true
                 }
             ],
@@ -1015,8 +1015,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE4.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE4.php",
-            "sha256": "f0d3f3c8ba52125276c6b678484b159a6da57e233156a3d6b79ee97df7db12d8",
-            "bytes": 17652,
+            "sha256": "807c8b031a6ce4be5449d58c0b82c06f30ccf24ffb5700bfb8d238859e7be7bd",
+            "bytes": 18410,
             "functions": [
                 {
                     "name": "__construct",
@@ -1177,25 +1177,25 @@
                 {
                     "name": "initiateSettings",
                     "line": 468,
-                    "end_line": 527,
+                    "end_line": 536,
                     "executable": true
                 },
                 {
                     "name": "javascript_to_page",
-                    "line": 532,
-                    "end_line": 535,
+                    "line": 541,
+                    "end_line": 544,
                     "executable": true
                 },
                 {
                     "name": "module_installed",
-                    "line": 537,
-                    "end_line": 540,
+                    "line": 546,
+                    "end_line": 549,
                     "executable": true
                 },
                 {
                     "name": "assign_parameters",
-                    "line": 542,
-                    "end_line": 545,
+                    "line": 551,
+                    "end_line": 554,
                     "executable": true
                 }
             ],
@@ -1203,8 +1203,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE5.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE5.php",
-            "sha256": "6206c70bd2f5c9571677cdfab5c76df8c96cec1ea860ec945209a107e7ade1fb",
-            "bytes": 17652,
+            "sha256": "57ee6eabcb2a6bb317a459f28bbc2c879cf0c313b08c93ac78b965a484d1a7d0",
+            "bytes": 18410,
             "functions": [
                 {
                     "name": "__construct",
@@ -1365,25 +1365,25 @@
                 {
                     "name": "initiateSettings",
                     "line": 468,
-                    "end_line": 527,
+                    "end_line": 536,
                     "executable": true
                 },
                 {
                     "name": "javascript_to_page",
-                    "line": 532,
-                    "end_line": 535,
+                    "line": 541,
+                    "end_line": 544,
                     "executable": true
                 },
                 {
                     "name": "module_installed",
-                    "line": 537,
-                    "end_line": 540,
+                    "line": 546,
+                    "end_line": 549,
                     "executable": true
                 },
                 {
                     "name": "assign_parameters",
-                    "line": 542,
-                    "end_line": 545,
+                    "line": 551,
+                    "end_line": 554,
                     "executable": true
                 }
             ],
@@ -1398,8 +1398,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/GlobalFieldSettings.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/GlobalFieldSettings.php",
-            "sha256": "782fc7036be2f45d48b004ca8dc79e7c21b95911b9ba01d0a5aa2233fa1894b2",
-            "bytes": 4018,
+            "sha256": "c69bf4f17a0f5b5be3cba1745b71ac90c5d14d3227c59162bddb467272e0db5e",
+            "bytes": 6165,
             "functions": [
                 {
                     "name": "__construct",
@@ -1410,25 +1410,19 @@
                 {
                     "name": "getSetting",
                     "line": 25,
-                    "end_line": 44,
+                    "end_line": 63,
                     "executable": true
                 },
                 {
                     "name": "getSettings",
-                    "line": 52,
-                    "end_line": 69,
+                    "line": 71,
+                    "end_line": 97,
                     "executable": true
                 },
                 {
                     "name": "updateSetting",
-                    "line": 79,
-                    "end_line": 102,
-                    "executable": true
-                },
-                {
-                    "name": "nativeArrayKey",
-                    "line": 110,
-                    "end_line": 127,
+                    "line": 107,
+                    "end_line": 156,
                     "executable": true
                 }
             ],
@@ -1436,8 +1430,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/McpNav.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/McpNav.php",
-            "sha256": "89146d6c07e1cbf17cf7a46fba72d53198bf2038ea83bf8ba35c38b506612894",
-            "bytes": 8142,
+            "sha256": "404a66f9ee8c16361178ac50a038d3a9945920659299ef52565a77be54f6cc46",
+            "bytes": 8145,
             "functions": [
                 {
                     "name": "__construct",
@@ -1540,8 +1534,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/PersistentCache.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/PersistentCache.php",
-            "sha256": "b3588a28d0a2b49c11e68184cd7cdb6cc33501f0dbd907e98b43e095627a7617",
-            "bytes": 9484,
+            "sha256": "fd6910e5d01373639b6e77ac8b119d1000428f4d078ee03b6de293116100caa7",
+            "bytes": 11841,
             "functions": [
                 {
                     "name": "get",
@@ -1576,43 +1570,81 @@
                 {
                     "name": "createKey",
                     "line": 152,
-                    "end_line": 159,
+                    "end_line": 187,
                     "executable": true
                 },
                 {
                     "name": "{closure}",
-                    "line": 158,
-                    "end_line": 158,
+                    "line": 162,
+                    "end_line": 162,
                     "executable": true
                 },
                 {
                     "name": "prepCacheData",
-                    "line": 167,
-                    "end_line": 170,
+                    "line": 195,
+                    "end_line": 198,
                     "executable": true
                 },
                 {
                     "name": "serveCacheData",
-                    "line": 179,
-                    "end_line": 184,
-                    "executable": true
-                },
-                {
-                    "name": "createDirectory",
-                    "line": 193,
-                    "end_line": 213,
-                    "executable": true
-                },
-                {
-                    "name": "{closure}",
-                    "line": 197,
-                    "end_line": 206,
+                    "line": 206,
+                    "end_line": 215,
                     "executable": true
                 },
                 {
                     "name": "checkPath",
-                    "line": 220,
-                    "end_line": 265,
+                    "line": 225,
+                    "end_line": 310,
+                    "executable": true
+                },
+                {
+                    "name": "{closure}",
+                    "line": 229,
+                    "end_line": 238,
+                    "executable": true
+                }
+            ],
+            "procedural": false
+        },
+        "low_title/low_title.phar/FluxCapacitor/Conduit/SerializedData.php": {
+            "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/SerializedData.php",
+            "sha256": "0cd3e3062314c6b32d4385bc9761dbda7d91ea28d48129ad41ec0587784903c0",
+            "bytes": 9060,
+            "functions": [
+                {
+                    "name": "hasLocal",
+                    "line": 15,
+                    "end_line": 24,
+                    "executable": true
+                },
+                {
+                    "name": "nativeCarrier",
+                    "line": 32,
+                    "end_line": 42,
+                    "executable": true
+                },
+                {
+                    "name": "decode",
+                    "line": 53,
+                    "end_line": 97,
+                    "executable": true
+                },
+                {
+                    "name": "{closure}",
+                    "line": 66,
+                    "end_line": 90,
+                    "executable": true
+                },
+                {
+                    "name": "releaseInput",
+                    "line": 105,
+                    "end_line": 111,
+                    "executable": true
+                },
+                {
+                    "name": "normalizeEscapedStrings",
+                    "line": 119,
+                    "end_line": 229,
                     "executable": true
                 }
             ],
@@ -1620,8 +1652,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/StaticCache.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/StaticCache.php",
-            "sha256": "d232f5a5ef4ca4d86bafa76f64da1834ac807309a5aafe8e7047ec2b64d972cf",
-            "bytes": 3806,
+            "sha256": "e6ddef6a206106fa2e3f8b3d63e7e9fb3d24ef4415ce7ed569ac0fc7ab3f9b29",
+            "bytes": 5083,
             "functions": [
                 {
                     "name": "get",
@@ -1668,13 +1700,13 @@
                 {
                     "name": "createKey",
                     "line": 99,
-                    "end_line": 110,
+                    "end_line": 138,
                     "executable": true
                 },
                 {
                     "name": "{closure}",
-                    "line": 109,
-                    "end_line": 109,
+                    "line": 113,
+                    "end_line": 113,
                     "executable": true
                 }
             ],
@@ -1835,28 +1867,9 @@
         },
         "low_title/serialization.php": {
             "origin": "low_title/serialization.php",
-            "sha256": "6cb8579695099b8cbddc0f2b3ebff100db0d8c30a64032b2d15b3b9676bfdd41",
-            "bytes": 7386,
-            "functions": [
-                {
-                    "name": "decode",
-                    "line": 16,
-                    "end_line": 60,
-                    "executable": true
-                },
-                {
-                    "name": "{closure}",
-                    "line": 29,
-                    "end_line": 53,
-                    "executable": true
-                },
-                {
-                    "name": "normalizeEscapedStrings",
-                    "line": 68,
-                    "end_line": 178,
-                    "executable": true
-                }
-            ],
+            "sha256": "f22fe5a4a540c6759d9d606bc1c553ae73bbfdfbac187892b17dcd90578f9809",
+            "bytes": 265,
+            "functions": [],
             "procedural": false
         },
         "low_title/views/license.php": {

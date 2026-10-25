@@ -13,8 +13,9 @@ try {
     $contents = $temporary . '/contents';
     mkdir($contents, 0700);
     $provenance = json_decode(file_get_contents($source . '/provenance.json'), true, 512, JSON_THROW_ON_ERROR);
+    $members = array_merge($provenance['members'], isset($provenance['new_members']) ? $provenance['new_members'] : array());
     $expected = array();
-    foreach ($provenance['members'] as $name => $original) {
+    foreach ($members as $name => $original) {
         if ($original['compressed'] || $original['metadata'] !== null) {
             throw new RuntimeException('Unexpected original member packaging: ' . $name);
         }
@@ -41,13 +42,13 @@ try {
     }
     foreach ($expected as $name => $digest) {
         $member = $archive[$name];
-        if (hash('sha256', $member->getContent()) !== $digest || ($member->getPerms() & 0777) !== $provenance['members'][$name]['permissions'] || $member->isCompressed() || $member->getMetadata() !== null) {
+        if (hash('sha256', $member->getContent()) !== $digest || ($member->getPerms() & 0777) !== $members[$name]['permissions'] || $member->isCompressed() || $member->getMetadata() !== null) {
             throw new RuntimeException('Foundation archive member verification failed: ' . $name);
         }
     }
     unset($archive);
     $rawModes = lowTitlePharMemberModes($temporary . '/low_title.phar');
-    foreach ($provenance['members'] as $name => $original) {
+    foreach ($members as $name => $original) {
         if ($rawModes[$name] !== $original['permissions']) {
             throw new RuntimeException('Stored Foundation member mode changed: ' . $name);
         }

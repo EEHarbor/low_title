@@ -114,37 +114,16 @@ final class LowTitleDiagnostics
     }
 
     /**
-     * Validate an explicitly supervised negative control and retain every other event.
+     * Retain an invalid owned native outcome before its caller can ignore it.
      *
-     * @param string $journal Isolated receipt file created by the parent.
-     * @param array $expected Exact severity and anchored message patterns.
+     * @param array $event Severity, message, filename and source line.
      * @return void
      */
-    public static function joinControl($journal, array $expected): void
+    public static function nativeFailure(array $event): void
     {
-        $bytes = file_get_contents($journal);
-        if ($bytes === '') {
-            self::retain(array(E_WARNING, 'Supervised diagnostic control produced no receipt.', __FILE__, __LINE__));
-            return;
-        }
-        foreach (explode("\n", rtrim($bytes, "\n")) as $encoded) {
-            $event = json_decode($encoded, true);
-            if (!is_array($event) || count($event) !== 4 || !is_int($event[0]) || !is_string($event[1]) || !is_string($event[2]) || !is_int($event[3])) {
-                self::retain(array(E_WARNING, 'Invalid supervised diagnostic receipt.', __FILE__, __LINE__));
-                continue;
-            }
-            $accepted = false;
-            foreach ($expected as $diagnostic) {
-                if (in_array($event[0], (array) $diagnostic[0], true) && preg_match($diagnostic[1], $event[1]) === 1) {
-                    $accepted = true;
-                    break;
-                }
-            }
-            if (!$accepted) {
-                self::retain($event);
-            }
-        }
+        self::retain($event);
     }
+
 
     /**
      * Reject the invocation even when a native result or exception was ignored.
@@ -154,6 +133,7 @@ final class LowTitleDiagnostics
     public static function finish(): void
     {
         self::$shutdown = true;
+        LowTitleNativeInvocation::finish();
         $count = self::count();
         if ($count !== 0) {
             foreach (explode("\n", rtrim(file_get_contents(self::$journal), "\n")) as $event) {
@@ -167,6 +147,8 @@ final class LowTitleDiagnostics
         exit(70);
     }
 }
+
+require_once __DIR__ . '/Support/NativeInvocation.php';
 
 LowTitleDiagnostics::initialize();
 error_reporting(-1);

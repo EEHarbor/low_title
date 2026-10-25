@@ -5,13 +5,14 @@ namespace LowTitleTests;
 class MissingSerializationCallback
 {
     /**
-     * Leave an unknown native class unresolved for the owned warning control.
+     * Raise an authored callback warning before native missing-class fallback.
      *
      * @param string $name Requested class.
      * @return void
      */
     public static function load($name): void
     {
+        trigger_error('Low Title owned missing class callback', E_USER_WARNING);
     }
 }
 
