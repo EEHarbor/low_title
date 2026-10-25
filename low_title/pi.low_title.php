@@ -18,8 +18,6 @@ use Low\Title\FluxCapacitor\Base\Pi;
 
 class Low_title extends Pi
 {
-    public $return_data = '';
-
 
     /**
      * Resolve and format the requested entry title.

@@ -1,6 +1,6 @@
 {
     "baseline": "e3e13533ab0e67d13cdd16bedc0e377fa13910f0",
-    "archive_sha256": "714503d86c2ebb3c7439535b6c4d165a3f68880509f222031331e6f173327266",
+    "archive_sha256": "98b232d8128fac9ffa850ce24ba177a0d255401c577b245688fd6160413fea5f",
     "files": {
         "low_title/addon.setup.php": {
             "origin": "low_title/addon.setup.php",
@@ -345,8 +345,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Upd.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Upd.php",
-            "sha256": "970d75a75867862305362fa99d37d03226909a7e0df6836db01df8c09a102a41",
-            "bytes": 4134,
+            "sha256": "08cb8e93365a2e216404133ea9ecd24ed92b45b1d5721788e6e98b68f0773911",
+            "bytes": 4209,
             "functions": [
                 {
                     "name": "__construct",
@@ -363,13 +363,13 @@
                 {
                     "name": "update",
                     "line": 63,
-                    "end_line": 85,
+                    "end_line": 86,
                     "executable": true
                 },
                 {
                     "name": "uninstall",
-                    "line": 87,
-                    "end_line": 136,
+                    "line": 88,
+                    "end_line": 137,
                     "executable": true
                 }
             ],
@@ -1398,8 +1398,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/GlobalFieldSettings.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/GlobalFieldSettings.php",
-            "sha256": "23d1c631d067129ca7bf4fb0b694f2435ece391aa797c2844ddf169e101c8d54",
-            "bytes": 3354,
+            "sha256": "782fc7036be2f45d48b004ca8dc79e7c21b95911b9ba01d0a5aa2233fa1894b2",
+            "bytes": 4018,
             "functions": [
                 {
                     "name": "__construct",
@@ -1424,109 +1424,115 @@
                     "line": 79,
                     "end_line": 102,
                     "executable": true
+                },
+                {
+                    "name": "nativeArrayKey",
+                    "line": 110,
+                    "end_line": 127,
+                    "executable": true
                 }
             ],
             "procedural": false
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/McpNav.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/McpNav.php",
-            "sha256": "70b584046d4bd5982425b5c29d3e2313f8628c9b0c4a6a37284266768d976b37",
-            "bytes": 8078,
+            "sha256": "89146d6c07e1cbf17cf7a46fba72d53198bf2038ea83bf8ba35c38b506612894",
+            "bytes": 8142,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 35,
-                    "end_line": 62,
+                    "line": 36,
+                    "end_line": 63,
                     "executable": true
                 },
                 {
                     "name": "generateNav",
-                    "line": 68,
-                    "end_line": 79,
+                    "line": 69,
+                    "end_line": 80,
                     "executable": true
                 },
                 {
                     "name": "formatItems",
-                    "line": 81,
-                    "end_line": 113,
+                    "line": 82,
+                    "end_line": 114,
                     "executable": true
                 },
                 {
                     "name": "itemsToNav",
-                    "line": 115,
-                    "end_line": 129,
+                    "line": 116,
+                    "end_line": 130,
                     "executable": true
                 },
                 {
                     "name": "buttonsToItems",
-                    "line": 131,
-                    "end_line": 139,
+                    "line": 132,
+                    "end_line": 140,
                     "executable": true
                 },
                 {
                     "name": "setActive",
-                    "line": 141,
-                    "end_line": 168,
+                    "line": 142,
+                    "end_line": 169,
                     "executable": true
                 },
                 {
                     "name": "setBreadcrumb",
-                    "line": 170,
-                    "end_line": 176,
+                    "line": 171,
+                    "end_line": 177,
                     "executable": true
                 },
                 {
                     "name": "getActiveItem",
-                    "line": 178,
-                    "end_line": 181,
+                    "line": 179,
+                    "end_line": 182,
                     "executable": true
                 },
                 {
                     "name": "deferGenerate",
-                    "line": 183,
-                    "end_line": 186,
+                    "line": 184,
+                    "end_line": 187,
                     "executable": true
                 },
                 {
                     "name": "preGenerateNav",
-                    "line": 188,
-                    "end_line": 190,
+                    "line": 189,
+                    "end_line": 191,
                     "executable": true
                 },
                 {
                     "name": "postGenerateNav",
-                    "line": 192,
-                    "end_line": 194,
+                    "line": 193,
+                    "end_line": 195,
                     "executable": true
                 },
                 {
                     "name": "getUrl",
-                    "line": 223,
-                    "end_line": 236,
+                    "line": 224,
+                    "end_line": 237,
                     "executable": true
                 },
                 {
                     "name": "defaultItems",
-                    "line": 238,
-                    "end_line": 241,
+                    "line": 239,
+                    "end_line": 242,
                     "executable": true
                 },
                 {
                     "name": "defaultButtons",
-                    "line": 243,
-                    "end_line": 246,
+                    "line": 244,
+                    "end_line": 247,
                     "executable": true
                 },
                 {
                     "name": "defaultActiveMap",
-                    "line": 248,
-                    "end_line": 251,
+                    "line": 249,
+                    "end_line": 252,
                     "executable": true
                 },
                 {
                     "name": "setToolbarIcon",
-                    "line": 253,
-                    "end_line": 268,
+                    "line": 254,
+                    "end_line": 269,
                     "executable": true
                 }
             ],
@@ -1534,8 +1540,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/PersistentCache.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/PersistentCache.php",
-            "sha256": "306a6e6949b4a41a6702a0d64c0b2c3f362e1a8e5e242aa0a501d33d0b8291fd",
-            "bytes": 9447,
+            "sha256": "b3588a28d0a2b49c11e68184cd7cdb6cc33501f0dbd907e98b43e095627a7617",
+            "bytes": 9484,
             "functions": [
                 {
                     "name": "get",
@@ -1588,25 +1594,25 @@
                 {
                     "name": "serveCacheData",
                     "line": 179,
-                    "end_line": 183,
+                    "end_line": 184,
                     "executable": true
                 },
                 {
                     "name": "createDirectory",
-                    "line": 192,
-                    "end_line": 212,
+                    "line": 193,
+                    "end_line": 213,
                     "executable": true
                 },
                 {
                     "name": "{closure}",
-                    "line": 196,
-                    "end_line": 205,
+                    "line": 197,
+                    "end_line": 206,
                     "executable": true
                 },
                 {
                     "name": "checkPath",
-                    "line": 219,
-                    "end_line": 264,
+                    "line": 220,
+                    "end_line": 265,
                     "executable": true
                 }
             ],
@@ -1779,49 +1785,49 @@
         },
         "low_title/pi.low_title.php": {
             "origin": "low_title/pi.low_title.php",
-            "sha256": "3642d4605779a36f17a1debd064e1f724c331586b417452f78a4e17176d31ca3",
-            "bytes": 13205,
+            "sha256": "047ea4dd2942d57d654ddb7c38e3879506ad20487d0909424cf62c5178f37226",
+            "bytes": 13174,
             "functions": [
                 {
                     "name": "entry",
-                    "line": 29,
-                    "end_line": 159,
+                    "line": 27,
+                    "end_line": 157,
                     "executable": true
                 },
                 {
                     "name": "category",
-                    "line": 171,
-                    "end_line": 261,
+                    "line": 169,
+                    "end_line": 259,
                     "executable": true
                 },
                 {
                     "name": "channel",
-                    "line": 273,
-                    "end_line": 328,
+                    "line": 271,
+                    "end_line": 326,
                     "executable": true
                 },
                 {
                     "name": "site",
-                    "line": 340,
-                    "end_line": 395,
+                    "line": 338,
+                    "end_line": 393,
                     "executable": true
                 },
                 {
                     "name": "_format",
-                    "line": 404,
-                    "end_line": 416,
+                    "line": 402,
+                    "end_line": 414,
                     "executable": true
                 },
                 {
                     "name": "_get_channel_field_id",
-                    "line": 427,
-                    "end_line": 441,
+                    "line": 425,
+                    "end_line": 439,
                     "executable": true
                 },
                 {
                     "name": "_get_category_field_id",
-                    "line": 449,
-                    "end_line": 463,
+                    "line": 447,
+                    "end_line": 461,
                     "executable": true
                 }
             ],
@@ -1829,25 +1835,25 @@
         },
         "low_title/serialization.php": {
             "origin": "low_title/serialization.php",
-            "sha256": "0b4221e1d0e3aaec33333037a419a7e97dd72d75bbe73af67a441e2b7bde4c0e",
-            "bytes": 7247,
+            "sha256": "6cb8579695099b8cbddc0f2b3ebff100db0d8c30a64032b2d15b3b9676bfdd41",
+            "bytes": 7386,
             "functions": [
                 {
                     "name": "decode",
-                    "line": 15,
-                    "end_line": 59,
+                    "line": 16,
+                    "end_line": 60,
                     "executable": true
                 },
                 {
                     "name": "{closure}",
-                    "line": 28,
-                    "end_line": 52,
+                    "line": 29,
+                    "end_line": 53,
                     "executable": true
                 },
                 {
                     "name": "normalizeEscapedStrings",
-                    "line": 67,
-                    "end_line": 177,
+                    "line": 68,
+                    "end_line": 178,
                     "executable": true
                 }
             ],

@@ -179,7 +179,8 @@ class PersistentCache
     private static function serveCacheData($value)
     {
         require_once PATH_THIRD . 'low_title/serialization.php';
-        return \Low\Title\SerializedData::decode($value);
+        $valid = null;
+        return \Low\Title\SerializedData::decode($value, $valid, true);
     }
 
     /**

@@ -7,6 +7,32 @@ require_once dirname(__DIR__, 2) . '/Support/NativeContract.php';
 class NativePropertyContractTest extends TestCase
 {
     /**
+     * Cover original plugin field ownership, including inherited dynamic storage.
+     *
+     * @return array
+     */
+    public static function pluginPropertyKinds(): array
+    {
+        return array(array('bare'), array('public'), array('protected'), array('private'), array('magic'));
+    }
+
+    /**
+     * Retain consumer visibility and native magic dispatch for plugin return values.
+     *
+     * @dataProvider pluginPropertyKinds
+     * @param string $kind Consumer storage contract.
+     * @return void
+     */
+    public function testPluginReturnPropertyContracts($kind): void
+    {
+        $root = dirname(__DIR__, 3);
+        $result = NativeContract::run(array($root . '/tests/scripts/plugin-property-contract.php', $root, $kind));
+        self::assertSame(0, $result['exit'], $result['stdout'] . $result['stderr']);
+        self::assertSame('', $result['stderr']);
+        self::assertSame(array('value' => 'owned', 'reads' => $kind === 'magic' ? array('return_data') : array()), json_decode($result['stdout'], true));
+    }
+
+    /**
      * Cover every property introduced into the generic4.9 hierarchy by the held candidate.
      *
      * @return array

@@ -335,7 +335,7 @@ clearstatcache();
 
 Extract_low_title::go();
 __HALT_COMPILER(); ?>
-ÿ            low_title.phar    	   index.php{  İ8İj{  -DGí      )   FluxCapacitor/Conduit/PersistentCache.phpç$  İ8İjç$  Gõp„¤      %   FluxCapacitor/Conduit/StaticCache.phpŞ  İ8İjŞ  $Î~¤          FluxCapacitor/Conduit/McpNav.php  İ8İj  ªŞƒsí      !   FluxCapacitor/Conduit/Version.phpÚl  İ8İjÚl  /LòWí      -   FluxCapacitor/Conduit/GlobalFieldSettings.php  İ8İj  &Úè¬¤         FluxCapacitor/Bridge/EE2.phpÁB  İ8İjÁB  ‡!ôí         FluxCapacitor/Bridge/EE3.php D  İ8İj D  f“í         FluxCapacitor/Bridge/EE4.phpôD  İ8İjôD  ¬Ì]íí         FluxCapacitor/Bridge/EE5.phpôD  İ8İjôD  ûÖ[¤         FluxCapacitor/Bridge/EE6.php®  İ8İj®  RÃãN¤         FluxCapacitor/Bridge/EE.phpw  İ8İjw  Fu°í      '   FluxCapacitor/Bridge/AbstractBridge.phpX  İ8İjX  „Ë-í         FluxCapacitor/FluxCapacitor.php!  İ8İj!  ì)$óí         FluxCapacitor/Base/Ft.phpu  İ8İju  &û ˜í         FluxCapacitor/Base/Tab.phpE  İ8İjE  ¿:õ¼í         FluxCapacitor/Base/Pi.php˜  İ8İj˜  á(CÃ¤         FluxCapacitor/Base/Upd.php&  İ8İj&  b‚Ûí         FluxCapacitor/Base/Mod.php  İ8İj  ›ñ¿¾í         FluxCapacitor/Base/Mcp.php|  İ8İj|  öÍ.tí         FluxCapacitor/Base/Ext.php?  İ8İj?  ª‚D´í         Views/license.phpê)  İ8İjê)  Štc3í      <?php
+ÿ            low_title.phar    	   index.php{  zEİj{  -DGí      )   FluxCapacitor/Conduit/PersistentCache.php%  zEİj%  _{Q¤      %   FluxCapacitor/Conduit/StaticCache.phpŞ  zEİjŞ  $Î~¤          FluxCapacitor/Conduit/McpNav.phpÎ  zEİjÎ  œ{í      !   FluxCapacitor/Conduit/Version.phpÚl  zEİjÚl  /LòWí      -   FluxCapacitor/Conduit/GlobalFieldSettings.php²  zEİj²  k‰X^¤         FluxCapacitor/Bridge/EE2.phpÁB  zEİjÁB  ‡!ôí         FluxCapacitor/Bridge/EE3.php D  zEİj D  f“í         FluxCapacitor/Bridge/EE4.phpôD  zEİjôD  ¬Ì]íí         FluxCapacitor/Bridge/EE5.phpôD  zEİjôD  ûÖ[¤         FluxCapacitor/Bridge/EE6.php®  zEİj®  RÃãN¤         FluxCapacitor/Bridge/EE.phpw  zEİjw  Fu°í      '   FluxCapacitor/Bridge/AbstractBridge.phpX  zEİjX  „Ë-í         FluxCapacitor/FluxCapacitor.php!  zEİj!  ì)$óí         FluxCapacitor/Base/Ft.phpu  zEİju  &û ˜í         FluxCapacitor/Base/Tab.phpE  zEİjE  ¿:õ¼í         FluxCapacitor/Base/Pi.php˜  zEİj˜  á(CÃ¤         FluxCapacitor/Base/Upd.phpq  zEİjq  ¤1´†í         FluxCapacitor/Base/Mod.php  zEİj  ›ñ¿¾í         FluxCapacitor/Base/Mcp.php|  zEİj|  öÍ.tí         FluxCapacitor/Base/Ext.php?  zEİj?  ª‚D´í         Views/license.phpê)  zEİjê)  Štc3í      <?php
 // Register a new autoloader
 spl_autoload_register(function ($class_name) {
     // This is the PHAR path for this addon
@@ -544,7 +544,8 @@ class PersistentCache
     private static function serveCacheData($value)
     {
         require_once PATH_THIRD . 'low_title/serialization.php';
-        return \Low\Title\SerializedData::decode($value);
+        $valid = null;
+        return \Low\Title\SerializedData::decode($value, $valid, true);
     }
 
     /**
@@ -745,7 +746,8 @@ namespace Low\Title\FluxCapacitor\Conduit;
 
 use Low\Title\FluxCapacitor\FluxCapacitor;
 
-if (is_file(PATH_THIRD . 'low_title/Conduit/McpNav.php')) {
+if (is_file(PATH_THIRD . 'low_title/Conduit/McpNav.php')
+    && is_readable(PATH_THIRD . 'low_title/Conduit/McpNav.php')) {
     include_once PATH_THIRD . 'low_title/Conduit/McpNav.php';
 }
 
@@ -1290,7 +1292,7 @@ class GlobalFieldSettings
         }
 
         if (is_array($ftSettings) && is_float($name)) {
-            $name = (int) $name;
+            $name = self::nativeArrayKey($name);
         }
 
         return isset($ftSettings[$name]) ? $ftSettings[$name] : null;
@@ -1336,7 +1338,7 @@ class GlobalFieldSettings
             return false;
         }
         if (is_array($ftSettings) && is_float($key)) {
-            $key = (int) $key;
+            $key = self::nativeArrayKey($key);
         }
         if (is_string($ftSettings) && (is_scalar($value) || is_resource($value)
             || (is_object($value) && method_exists($value, '__toString')))) {
@@ -1352,6 +1354,31 @@ class GlobalFieldSettings
             ->update('fieldtypes', $settingsForDb);
 
         return true;
+    }
+
+    /**
+     * Retain native signed-word offsets without casting nonfinite or oversized floats.
+     *
+     * @param float $key Native ordinary-array offset.
+     * @return int The signed machine-word key used by native arrays.
+     */
+    private static function nativeArrayKey($key)
+    {
+        if (!is_finite($key)) {
+            return 0;
+        }
+
+        $width = 2.0 ** (PHP_INT_SIZE * 8);
+        $half = $width / 2;
+        $key = fmod($key, $width);
+        if ($key >= $half) {
+            $key -= $width;
+        }
+        if ($key < -$half) {
+            $key += $width;
+        }
+
+        return (int) $key;
     }
 }
 <?php
@@ -4112,7 +4139,8 @@ class Upd
 
         // If you add an extension after installing, it just doesnt work.
         try{
-            if (is_file(PATH_THIRD . 'low_title/ext.low_title.php')) {
+            if (is_file(PATH_THIRD . 'low_title/ext.low_title.php')
+                && is_readable(PATH_THIRD . 'low_title/ext.low_title.php')) {
                 include_once PATH_THIRD . 'low_title/ext.low_title.php';
             }
 
@@ -4909,4 +4937,4 @@ class Ext
 
     <?php echo form_close(); ?>
 </div>
-ë%h¨[a¬Kûö?àpñ¦›cáÂ   GBMB
+şÄ’SD’ùsÍUe^L   GBMB
