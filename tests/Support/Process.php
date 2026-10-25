@@ -12,7 +12,7 @@ class Process
      * @param array $environment Selected child environment.
      * @param float $timeout Positive finite deadline after process creation.
      * @param array $bindings Explicit owned fixture paths, never diagnostic authority.
-     * @return array Exit, complete streams, deadline and owned native PID.
+     * @return array Exit, complete streams, native log, deadline and owned native PID.
      * @throws \InvalidArgumentException When the deadline is invalid.
      * @throws \RuntimeException When native inputs or launch cannot be retained.
      */
@@ -23,9 +23,6 @@ class Process
         }
         $original = $command;
         $prepend = null;
-        if (isset($command[0]) && $command[0] === PHP_BINARY) {
-            $command = self::guardPhpCommand($command, $prepend);
-        }
         $identityPath = getenv('LOW_TITLE_RUNTIME_IDENTITIES');
         if ($identityPath && !array_key_exists('LOW_TITLE_RUNTIME_IDENTITIES', $environment)) {
             $environment['LOW_TITLE_RUNTIME_IDENTITIES'] = $identityPath;
@@ -40,12 +37,16 @@ class Process
         $process = null;
         $pid = null;
         $ownedGroup = false;
-        $result = array('exit' => null, 'stdout' => '', 'stderr' => '', 'timed_out' => false, 'pid' => null);
+        $result = array('exit' => null, 'stdout' => '', 'stderr' => '', 'timed_out' => false, 'pid' => null, 'native_errors' => '');
         try {
+            if (isset($command[0]) && $command[0] === PHP_BINARY) {
+                $command = self::guardPhpCommand($command, $prepend, $environment['LOW_TITLE_NATIVE_ERROR_LOG']);
+            }
+            \LowTitleNativeInvocation::guardedCommand($receipt, $command);
             if ($prepend !== null) {
                 self::validatePrepend($prepend, $bindings);
             }
-            $wrapper = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'log_errors=0', '-d', 'xdebug.mode=off', dirname(__DIR__) . '/scripts/process-worker.php', $receipt . '/group.pid');
+            $wrapper = array(PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'log_errors=1', '-d', 'error_log=' . $environment['LOW_TITLE_NATIVE_ERROR_LOG'], '-d', 'html_errors=0', '-d', 'xdebug.mode=off', dirname(__DIR__) . '/scripts/process-worker.php', $receipt . '/group.pid');
             $process = proc_open(array_merge($wrapper, $command), array(0 => array('pipe', 'r'), 1 => $output, 2 => $errors), $pipes, $directory, $environment);
             if (!is_resource($process)) {
                 throw new \RuntimeException('Cannot start the native process.');
@@ -86,6 +87,7 @@ class Process
             rewind($errors);
             $result['stdout'] = stream_get_contents($output);
             $result['stderr'] = stream_get_contents($errors);
+            $result['native_errors'] = file_get_contents($environment['LOW_TITLE_NATIVE_ERROR_LOG']);
             \LowTitleDiagnostics::observeNativeOutput($result['stderr'], $environment['LOW_TITLE_DIAGNOSTIC_JOURNAL'], 0);
             \LowTitleNativeInvocation::complete($receipt, array_merge($result, array('status' => $result['exit'])));
             fclose($output);
@@ -130,9 +132,10 @@ class Process
      *
      * @param array $command Selected PHP command and arguments.
      * @param string|null $prepend Effective declared native prepend path.
+     * @param string $nativeLog Parent-owned native error-log destination.
      * @return array Strict command with application arguments unchanged.
      */
-    private static function guardPhpCommand(array $command, &$prepend): array
+    private static function guardPhpCommand(array $command, &$prepend, $nativeLog): array
     {
         $guard = dirname(__DIR__) . '/strict-diagnostics.php';
         $hasPrepend = false;
@@ -174,13 +177,15 @@ class Process
                 break;
             }
         }
-        $flags = array('-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'log_errors=0');
+        // Native CLI HTML startup diagnostics can bypass stderr on PHP8.5.
+        $flags = array('-d', 'error_reporting=-1', '-d', 'display_errors=stderr', '-d', 'display_startup_errors=1', '-d', 'log_errors=1', '-d', 'error_log=' . $nativeLog, '-d', 'html_errors=0');
         if (!$hasPrepend) {
             $prepend = $guard;
             $flags[] = '-d';
             $flags[] = 'auto_prepend_file=' . $guard;
         }
-        array_splice($command, 1, 0, $flags);
+        // Keep startup settings authoritative after the original PHP options.
+        array_splice($command, $index, 0, $flags);
         return $command;
     }
 
@@ -263,7 +268,15 @@ class Process
                 $complete = true;
                 $index++;
                 if ($part !== ';') {
-                    break 2;
+                    $emptyEnd = $declaration === T_DECLARE ? self::emptyDeclarationEnd($tokens, $index, $part) : null;
+                    if ($emptyEnd === null) {
+                        break 2;
+                    }
+                    for (; $index <= $emptyEnd; $index++) {
+                        $token = $tokens[$index];
+                        $offset += \strlen(\is_array($token) ? $token[1] : $token);
+                    }
+                    $insertion = $offset - 6;
                 }
                 break;
             }
@@ -274,6 +287,35 @@ class Process
 
         return \substr($code, 0, $insertion) . 'require_once ' . \var_export($guard, true) . ';'
             . \substr($code, $insertion);
+    }
+
+    /**
+     * Skip an empty declare body that PHP7.4 permits before a namespace header.
+     *
+     * @param array $tokens Native inline tokens.
+     * @param int $index First token inside the declaration body.
+     * @param string $delimiter Opening brace or alternate-syntax colon.
+     * @return int|null Closing token when no statement executes in the body.
+     */
+    private static function emptyDeclarationEnd(array $tokens, $index, $delimiter): ?int
+    {
+        while (isset($tokens[$index]) && \is_array($tokens[$index])
+            && \in_array($tokens[$index][0], array(T_WHITESPACE, T_COMMENT, T_DOC_COMMENT), true)) {
+            $index++;
+        }
+        if ($delimiter === '{') {
+            return ($tokens[$index] ?? null) === '}' ? $index : null;
+        }
+        if (!isset($tokens[$index]) || !\is_array($tokens[$index]) || $tokens[$index][0] !== T_ENDDECLARE) {
+            return null;
+        }
+        $index++;
+        while (isset($tokens[$index]) && \is_array($tokens[$index])
+            && \in_array($tokens[$index][0], array(T_WHITESPACE, T_COMMENT, T_DOC_COMMENT), true)) {
+            $index++;
+        }
+
+        return ($tokens[$index] ?? null) === ';' ? $index : null;
     }
 
 }
