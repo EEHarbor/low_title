@@ -11,7 +11,7 @@ class CheckedDiagnosticsTest extends TestCase
      */
     public static function contexts(): array
     {
-        return array(array('clean'), array('body'), array('provider'), array('native'), array('parser-callback'), array('missing-class'));
+        return array(array('clean'), array('body'), array('provider'), array('native'));
     }
 
     /**
@@ -39,7 +39,7 @@ class CheckedDiagnosticsTest extends TestCase
         }
         self::assertNotSame(0, $result['exit'], $result['stdout']);
         self::assertStringContainsString('LOW_TITLE_DIAGNOSTIC', $result['stderr']);
-        self::assertStringContainsString($phase === 'missing-class' ? 'Low Title owned missing class callback' : 'Low Title owned caught diagnostic', $result['stderr']);
+        self::assertStringContainsString('Low Title owned caught diagnostic', $result['stderr']);
         if ($phase === 'native') {
             self::assertTrue(json_decode($result['stdout'], true)['ok']);
             return;

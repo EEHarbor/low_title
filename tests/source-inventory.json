@@ -1,6 +1,6 @@
 {
     "baseline": "e3e13533ab0e67d13cdd16bedc0e377fa13910f0",
-    "archive_sha256": "4667b1c853ef27dedd28a19b5085a03cd2f9017deacdda2cd1f08efa5daf54d6",
+    "archive_sha256": "79a7b868dcc5cf133984eb6c1a2f1f5942b1206b7b6661424bc6fd5142227d81",
     "files": {
         "low_title/addon.setup.php": {
             "origin": "low_title/addon.setup.php",
@@ -11,12 +11,12 @@
         },
         "low_title/autoload.php": {
             "origin": "low_title/autoload.php",
-            "sha256": "d4f05eff9be1ec48eb415e6cc98fc107ce399f581e4c8a7267ac35316314f27c",
-            "bytes": 3914,
+            "sha256": "2d25f51c2b7737f894d6e207db198ebf65de99fbd646651f8a5928f420124a31",
+            "bytes": 4086,
             "functions": [
                 {
                     "name": "{closure}",
-                    "line": 26,
+                    "line": 19,
                     "end_line": 92,
                     "executable": true
                 }
@@ -25,37 +25,37 @@
         },
         "low_title/low_title.phar#stub": {
             "origin": "low_title/low_title.phar#stub",
-            "sha256": "96697467e03d7549b4a8fba3148c53dd29458714549be4e27092b6c8da6e8165",
-            "bytes": 8088,
+            "sha256": "315911daf2709f48669d93496d996ddca0eb580c3cdb19ed50629666a16f99e2",
+            "bytes": 6710,
             "functions": [
                 {
                     "name": "go",
-                    "line": 119,
-                    "end_line": 221,
+                    "line": 113,
+                    "end_line": 194,
                     "executable": true
                 },
                 {
                     "name": "tmpdir",
-                    "line": 223,
-                    "end_line": 238,
+                    "line": 196,
+                    "end_line": 211,
                     "executable": true
                 },
                 {
                     "name": "_unpack",
-                    "line": 240,
-                    "end_line": 264,
+                    "line": 213,
+                    "end_line": 237,
                     "executable": true
                 },
                 {
                     "name": "extractFile",
-                    "line": 273,
-                    "end_line": 305,
+                    "line": 239,
+                    "end_line": 270,
                     "executable": true
                 },
                 {
                     "name": "_removeTmpFiles",
-                    "line": 314,
-                    "end_line": 333,
+                    "line": 272,
+                    "end_line": 288,
                     "executable": true
                 }
             ],
@@ -63,97 +63,97 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Ext.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Ext.php",
-            "sha256": "c14f0c9396da0d7bf1dc6d1c097962c31a39398cad21a821983c0c9473318dfc",
-            "bytes": 5951,
+            "sha256": "fea6904dc24e7c81a8cc21fbe2be85c94387345199028e7b49e6bc8478a6d668",
+            "bytes": 5336,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 28,
-                    "end_line": 35,
+                    "line": 25,
+                    "end_line": 32,
                     "executable": true
                 },
                 {
                     "name": "activateExtension",
-                    "line": 37,
-                    "end_line": 45,
+                    "line": 34,
+                    "end_line": 42,
                     "executable": true
                 },
                 {
                     "name": "updateExtension",
-                    "line": 47,
-                    "end_line": 52,
+                    "line": 44,
+                    "end_line": 49,
                     "executable": true
                 },
                 {
                     "name": "disableExtension",
-                    "line": 58,
-                    "end_line": 71,
+                    "line": 55,
+                    "end_line": 68,
                     "executable": true
                 },
                 {
                     "name": "updateVersion",
-                    "line": 73,
-                    "end_line": 86,
+                    "line": 70,
+                    "end_line": 83,
                     "executable": true
                 },
                 {
                     "name": "registerExtension",
-                    "line": 88,
-                    "end_line": 123,
+                    "line": 85,
+                    "end_line": 120,
                     "executable": true
                 },
                 {
                     "name": "unregisterExtension",
-                    "line": 125,
-                    "end_line": 139,
+                    "line": 122,
+                    "end_line": 136,
                     "executable": true
                 },
                 {
                     "name": "cpCustomMenu",
-                    "line": 148,
-                    "end_line": 156,
+                    "line": 145,
+                    "end_line": 153,
                     "executable": true
                 },
                 {
                     "name": "disable_extension",
-                    "line": 166,
-                    "end_line": 169,
+                    "line": 163,
+                    "end_line": 166,
                     "executable": true
                 },
                 {
                     "name": "activate_extension",
-                    "line": 171,
-                    "end_line": 174,
+                    "line": 168,
+                    "end_line": 171,
                     "executable": true
                 },
                 {
                     "name": "update_extension",
-                    "line": 176,
-                    "end_line": 179,
+                    "line": 173,
+                    "end_line": 176,
                     "executable": true
                 },
                 {
                     "name": "update_version",
-                    "line": 181,
-                    "end_line": 184,
+                    "line": 178,
+                    "end_line": 181,
                     "executable": true
                 },
                 {
                     "name": "register_extension",
-                    "line": 195,
-                    "end_line": 198,
+                    "line": 183,
+                    "end_line": 186,
                     "executable": true
                 },
                 {
                     "name": "unregister_extension",
-                    "line": 207,
-                    "end_line": 210,
+                    "line": 188,
+                    "end_line": 191,
                     "executable": true
                 },
                 {
                     "name": "cp_custom_menu",
-                    "line": 212,
-                    "end_line": 215,
+                    "line": 193,
+                    "end_line": 196,
                     "executable": true
                 }
             ],
@@ -161,55 +161,55 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Ft.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Ft.php",
-            "sha256": "1ff5201d7a7f4f4227d50c88b30e8579376104f0e2c6664803fe78d6d0eb7642",
-            "bytes": 4981,
+            "sha256": "034e09f6d2705541019cf9bb31e96af48a1903cd570e7e57d88efb6b7ecc0583",
+            "bytes": 5012,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 48,
-                    "end_line": 58,
+                    "line": 46,
+                    "end_line": 56,
                     "executable": true
                 },
                 {
                     "name": "update",
-                    "line": 60,
-                    "end_line": 63,
+                    "line": 58,
+                    "end_line": 61,
                     "executable": true
                 },
                 {
                     "name": "accepts_content_type",
-                    "line": 65,
-                    "end_line": 68,
+                    "line": 63,
+                    "end_line": 66,
                     "executable": true
                 },
                 {
                     "name": "getChannelId",
-                    "line": 70,
-                    "end_line": 100,
+                    "line": 68,
+                    "end_line": 98,
                     "executable": true
                 },
                 {
                     "name": "displaySettingsRow",
-                    "line": 102,
-                    "end_line": 127,
+                    "line": 100,
+                    "end_line": 125,
                     "executable": true
                 },
                 {
                     "name": "displaySettingsReturn",
-                    "line": 129,
-                    "end_line": 145,
+                    "line": 127,
+                    "end_line": 143,
                     "executable": true
                 },
                 {
                     "name": "_display_settings_add_row",
-                    "line": 148,
-                    "end_line": 151,
+                    "line": 146,
+                    "end_line": 149,
                     "executable": true
                 },
                 {
                     "name": "_package_display_settings",
-                    "line": 154,
-                    "end_line": 157,
+                    "line": 152,
+                    "end_line": 155,
                     "executable": true
                 }
             ],
@@ -217,43 +217,43 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Mcp.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Mcp.php",
-            "sha256": "a1b05eaac162d3c2d82353b5f3e39e46b30201aff765b48d724f49f0ce9c63b4",
-            "bytes": 7804,
+            "sha256": "c8958433ea20ef940947ccb9e3f1f717495aaba924befa9e2003df1e6fdd5d26",
+            "bytes": 7284,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 28,
-                    "end_line": 37,
+                    "line": 25,
+                    "end_line": 34,
                     "executable": true
                 },
                 {
                     "name": "index",
-                    "line": 39,
-                    "end_line": 42,
+                    "line": 36,
+                    "end_line": 39,
                     "executable": true
                 },
                 {
                     "name": "license",
-                    "line": 44,
-                    "end_line": 67,
+                    "line": 41,
+                    "end_line": 64,
                     "executable": true
                 },
                 {
                     "name": "save_license",
-                    "line": 69,
-                    "end_line": 139,
+                    "line": 66,
+                    "end_line": 136,
                     "executable": true
                 },
                 {
                     "name": "paginateModel",
-                    "line": 151,
-                    "end_line": 186,
+                    "line": 138,
+                    "end_line": 173,
                     "executable": true
                 },
                 {
                     "name": "canIncludeNav",
-                    "line": 194,
-                    "end_line": 207,
+                    "line": 181,
+                    "end_line": 194,
                     "executable": true
                 }
             ],
@@ -261,19 +261,19 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Mod.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Mod.php",
-            "sha256": "471d86ce1751e83bb1e31d23cd95941989884117a6bf4f692c350825bc11b000",
-            "bytes": 1292,
+            "sha256": "e0118418925fa0795621a271b77d5cede524110809cfaa932fc88e71c233a354",
+            "bytes": 1186,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 23,
-                    "end_line": 27,
+                    "line": 20,
+                    "end_line": 24,
                     "executable": true
                 },
                 {
                     "name": "getParameter",
-                    "line": 37,
-                    "end_line": 51,
+                    "line": 34,
+                    "end_line": 48,
                     "executable": true
                 }
             ],
@@ -281,19 +281,19 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Pi.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Pi.php",
-            "sha256": "f2c9c07f7794c34fecd70bc1f432c3e528e56cf0e87d4bd4f95265c3c46330dd",
-            "bytes": 1176,
+            "sha256": "056647e4ba8a8fa36ee9491cddb60648d1244dcc87873b6bcefb8aab70422fed",
+            "bytes": 919,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 23,
-                    "end_line": 27,
+                    "line": 20,
+                    "end_line": 24,
                     "executable": true
                 },
                 {
                     "name": "info",
-                    "line": 34,
-                    "end_line": 44,
+                    "line": 26,
+                    "end_line": 35,
                     "executable": true
                 }
             ],
@@ -301,43 +301,43 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Tab.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Tab.php",
-            "sha256": "c8d2fed67b8b0082663282f5e6010c0767129df262ff07aae6f88fd481df3a5e",
-            "bytes": 2117,
+            "sha256": "df5b5cc8ae24167538cb92ee939507b37bc428cc42784b6c49b424d1b5d37bd5",
+            "bytes": 2011,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 24,
-                    "end_line": 33,
+                    "line": 21,
+                    "end_line": 30,
                     "executable": true
                 },
                 {
                     "name": "display",
-                    "line": 36,
-                    "end_line": 39,
+                    "line": 33,
+                    "end_line": 36,
                     "executable": true
                 },
                 {
                     "name": "publish_tabs",
-                    "line": 42,
-                    "end_line": 45,
+                    "line": 39,
+                    "end_line": 42,
                     "executable": true
                 },
                 {
                     "name": "save",
-                    "line": 48,
-                    "end_line": 51,
+                    "line": 45,
+                    "end_line": 48,
                     "executable": true
                 },
                 {
                     "name": "publish_data_db",
-                    "line": 54,
-                    "end_line": 57,
+                    "line": 51,
+                    "end_line": 54,
                     "executable": true
                 },
                 {
                     "name": "getEntryVariables",
-                    "line": 59,
-                    "end_line": 78,
+                    "line": 56,
+                    "end_line": 75,
                     "executable": true
                 }
             ],
@@ -345,31 +345,31 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Base/Upd.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Base/Upd.php",
-            "sha256": "4ec77b3f4ede80bbebd0e3ec394ecddbcb8b3926deec32430a0a8102c5c8a676",
-            "bytes": 4211,
+            "sha256": "44a6c52d9b74c80ef8ce3646a9f388d0324fe6776ab327144c85ed00be220f76",
+            "bytes": 3753,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 27,
-                    "end_line": 35,
+                    "line": 24,
+                    "end_line": 32,
                     "executable": true
                 },
                 {
                     "name": "install",
-                    "line": 37,
-                    "end_line": 55,
+                    "line": 34,
+                    "end_line": 52,
                     "executable": true
                 },
                 {
                     "name": "update",
-                    "line": 63,
-                    "end_line": 86,
+                    "line": 54,
+                    "end_line": 74,
                     "executable": true
                 },
                 {
                     "name": "uninstall",
-                    "line": 88,
-                    "end_line": 137,
+                    "line": 76,
+                    "end_line": 125,
                     "executable": true
                 }
             ],
@@ -645,8 +645,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE2.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE2.php",
-            "sha256": "236523a86bcd14546d62f83f8fa1c83dee01aa126646e9c1c168b27cb884fc35",
-            "bytes": 17845,
+            "sha256": "164679ce06c0dd4594efb0cadde03cec70a748ff835ffb66d2b723185137bbc1",
+            "bytes": 16028,
             "functions": [
                 {
                     "name": "__construct",
@@ -662,164 +662,164 @@
                 },
                 {
                     "name": "getBaseURL",
-                    "line": 44,
-                    "end_line": 84,
+                    "line": 37,
+                    "end_line": 76,
                     "executable": true
                 },
                 {
                     "name": "getNav",
-                    "line": 86,
-                    "end_line": 98,
+                    "line": 78,
+                    "end_line": 90,
                     "executable": true
                 },
                 {
                     "name": "cpURL",
-                    "line": 100,
-                    "end_line": 148,
+                    "line": 92,
+                    "end_line": 140,
                     "executable": true
                 },
                 {
                     "name": "moduleURL",
-                    "line": 150,
-                    "end_line": 163,
+                    "line": 142,
+                    "end_line": 155,
                     "executable": true
                 },
                 {
                     "name": "view",
-                    "line": 165,
-                    "end_line": 179,
+                    "line": 157,
+                    "end_line": 171,
                     "executable": true
                 },
                 {
                     "name": "getCurrentPage",
-                    "line": 181,
-                    "end_line": 192,
+                    "line": 173,
+                    "end_line": 184,
                     "executable": true
                 },
                 {
                     "name": "getStartNum",
-                    "line": 194,
-                    "end_line": 197,
+                    "line": 186,
+                    "end_line": 189,
                     "executable": true
                 },
                 {
                     "name": "pagination",
-                    "line": 199,
-                    "end_line": 209,
+                    "line": 191,
+                    "end_line": 201,
                     "executable": true
                 },
                 {
                     "name": "getSettings",
-                    "line": 211,
-                    "end_line": 220,
+                    "line": 203,
+                    "end_line": 212,
                     "executable": true
                 },
                 {
                     "name": "getConfig",
-                    "line": 222,
-                    "end_line": 227,
+                    "line": 214,
+                    "end_line": 219,
                     "executable": true
                 },
                 {
                     "name": "setConfig",
-                    "line": 229,
-                    "end_line": 261,
+                    "line": 221,
+                    "end_line": 253,
                     "executable": true
                 },
                 {
                     "name": "cache",
-                    "line": 272,
-                    "end_line": 310,
+                    "line": 255,
+                    "end_line": 293,
                     "executable": true
                 },
                 {
                     "name": "flashData",
-                    "line": 319,
-                    "end_line": 322,
+                    "line": 302,
+                    "end_line": 305,
                     "executable": true
                 },
                 {
                     "name": "getAddonThemesDir",
-                    "line": 328,
-                    "end_line": 332,
+                    "line": 311,
+                    "end_line": 315,
                     "executable": true
                 },
                 {
                     "name": "overwriteEEClass",
-                    "line": 341,
-                    "end_line": 344,
+                    "line": 324,
+                    "end_line": 327,
                     "executable": true
                 },
                 {
                     "name": "removeEEClass",
-                    "line": 352,
-                    "end_line": 355,
+                    "line": 335,
+                    "end_line": 338,
                     "executable": true
                 },
                 {
                     "name": "xss_clean",
-                    "line": 362,
-                    "end_line": 365,
+                    "line": 345,
+                    "end_line": 348,
                     "executable": true
                 },
                 {
                     "name": "url_title",
-                    "line": 372,
-                    "end_line": 375,
+                    "line": 355,
+                    "end_line": 358,
                     "executable": true
                 },
                 {
                     "name": "getCurrentUrlInfo",
-                    "line": 382,
-                    "end_line": 397,
+                    "line": 365,
+                    "end_line": 380,
                     "executable": true
                 },
                 {
                     "name": "getCachePath",
-                    "line": 403,
-                    "end_line": 412,
+                    "line": 386,
+                    "end_line": 395,
                     "executable": true
                 },
                 {
                     "name": "getFooter",
-                    "line": 414,
-                    "end_line": 417,
+                    "line": 397,
+                    "end_line": 400,
                     "executable": true
                 },
                 {
                     "name": "reduce_double_slashes",
-                    "line": 423,
-                    "end_line": 431,
+                    "line": 406,
+                    "end_line": 414,
                     "executable": true
                 },
                 {
                     "name": "initiateSettings",
-                    "line": 439,
-                    "end_line": 506,
+                    "line": 420,
+                    "end_line": 475,
                     "executable": true
                 },
                 {
                     "name": "javascript_to_page",
-                    "line": 511,
-                    "end_line": 514,
+                    "line": 480,
+                    "end_line": 483,
                     "executable": true
                 },
                 {
                     "name": "module_installed",
-                    "line": 516,
-                    "end_line": 526,
+                    "line": 485,
+                    "end_line": 495,
                     "executable": true
                 },
                 {
                     "name": "assign_parameters",
-                    "line": 528,
-                    "end_line": 531,
+                    "line": 497,
+                    "end_line": 500,
                     "executable": true
                 },
                 {
                     "name": "assign_variables",
-                    "line": 538,
-                    "end_line": 541,
+                    "line": 507,
+                    "end_line": 510,
                     "executable": true
                 }
             ],
@@ -827,8 +827,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE3.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE3.php",
-            "sha256": "15b4ea6dd0d85c475803672c7d3998c2fbf0bc1e9e10a2ac3b049632ed9e6f05",
-            "bytes": 18326,
+            "sha256": "d0f82539d2e038a85b94a321b0e76fef8f327e20a73afa3505b85ff6e0e2cf90",
+            "bytes": 16926,
             "functions": [
                 {
                     "name": "__construct",
@@ -850,164 +850,164 @@
                 },
                 {
                     "name": "getNav",
-                    "line": 64,
-                    "end_line": 111,
+                    "line": 62,
+                    "end_line": 104,
                     "executable": true
                 },
                 {
                     "name": "cpURL",
-                    "line": 113,
-                    "end_line": 136,
+                    "line": 106,
+                    "end_line": 129,
                     "executable": true
                 },
                 {
                     "name": "moduleURL",
-                    "line": 138,
-                    "end_line": 143,
+                    "line": 131,
+                    "end_line": 136,
                     "executable": true
                 },
                 {
                     "name": "view",
-                    "line": 145,
-                    "end_line": 171,
+                    "line": 138,
+                    "end_line": 164,
                     "executable": true
                 },
                 {
                     "name": "getCurrentPage",
-                    "line": 173,
-                    "end_line": 183,
+                    "line": 166,
+                    "end_line": 176,
                     "executable": true
                 },
                 {
                     "name": "getStartNum",
-                    "line": 185,
-                    "end_line": 188,
+                    "line": 178,
+                    "end_line": 181,
                     "executable": true
                 },
                 {
                     "name": "pagination",
-                    "line": 190,
-                    "end_line": 208,
+                    "line": 183,
+                    "end_line": 201,
                     "executable": true
                 },
                 {
                     "name": "getSettings",
-                    "line": 210,
-                    "end_line": 219,
+                    "line": 203,
+                    "end_line": 212,
                     "executable": true
                 },
                 {
                     "name": "getConfig",
-                    "line": 221,
-                    "end_line": 226,
+                    "line": 214,
+                    "end_line": 219,
                     "executable": true
                 },
                 {
                     "name": "setConfig",
-                    "line": 228,
-                    "end_line": 261,
+                    "line": 221,
+                    "end_line": 254,
                     "executable": true
                 },
                 {
                     "name": "cache",
-                    "line": 263,
-                    "end_line": 291,
+                    "line": 256,
+                    "end_line": 284,
                     "executable": true
                 },
                 {
                     "name": "flashData",
-                    "line": 300,
-                    "end_line": 330,
+                    "line": 293,
+                    "end_line": 323,
                     "executable": true
                 },
                 {
                     "name": "getAddonThemesDir",
-                    "line": 336,
-                    "end_line": 340,
+                    "line": 329,
+                    "end_line": 333,
                     "executable": true
                 },
                 {
                     "name": "overwriteEEClass",
-                    "line": 349,
-                    "end_line": 355,
+                    "line": 342,
+                    "end_line": 345,
                     "executable": true
                 },
                 {
                     "name": "removeEEClass",
+                    "line": 353,
+                    "end_line": 356,
+                    "executable": true
+                },
+                {
+                    "name": "xss_clean",
                     "line": 363,
                     "end_line": 366,
                     "executable": true
                 },
                 {
-                    "name": "xss_clean",
+                    "name": "url_title",
                     "line": 373,
                     "end_line": 376,
                     "executable": true
                 },
                 {
-                    "name": "url_title",
+                    "name": "assign_variables",
                     "line": 383,
                     "end_line": 386,
                     "executable": true
                 },
                 {
-                    "name": "assign_variables",
+                    "name": "prep_url",
                     "line": 393,
                     "end_line": 396,
                     "executable": true
                 },
                 {
-                    "name": "prep_url",
-                    "line": 403,
-                    "end_line": 406,
-                    "executable": true
-                },
-                {
                     "name": "getCurrentUrlInfo",
-                    "line": 413,
-                    "end_line": 430,
+                    "line": 403,
+                    "end_line": 420,
                     "executable": true
                 },
                 {
                     "name": "getCachePath",
-                    "line": 436,
-                    "end_line": 445,
+                    "line": 426,
+                    "end_line": 435,
                     "executable": true
                 },
                 {
                     "name": "getFooter",
-                    "line": 447,
-                    "end_line": 450,
+                    "line": 437,
+                    "end_line": 440,
                     "executable": true
                 },
                 {
                     "name": "reduce_double_slashes",
-                    "line": 456,
-                    "end_line": 460,
+                    "line": 446,
+                    "end_line": 450,
                     "executable": true
                 },
                 {
                     "name": "initiateSettings",
-                    "line": 468,
-                    "end_line": 536,
+                    "line": 456,
+                    "end_line": 512,
                     "executable": true
                 },
                 {
                     "name": "javascript_to_page",
-                    "line": 541,
-                    "end_line": 544,
+                    "line": 517,
+                    "end_line": 520,
                     "executable": true
                 },
                 {
                     "name": "module_installed",
-                    "line": 546,
-                    "end_line": 549,
+                    "line": 522,
+                    "end_line": 525,
                     "executable": true
                 },
                 {
                     "name": "assign_parameters",
-                    "line": 551,
-                    "end_line": 554,
+                    "line": 527,
+                    "end_line": 530,
                     "executable": true
                 }
             ],
@@ -1015,8 +1015,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE4.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE4.php",
-            "sha256": "807c8b031a6ce4be5449d58c0b82c06f30ccf24ffb5700bfb8d238859e7be7bd",
-            "bytes": 18410,
+            "sha256": "132e732e145234a66efe2cf47828087b74335e277e66da1208e931b6be517304",
+            "bytes": 17010,
             "functions": [
                 {
                     "name": "__construct",
@@ -1038,164 +1038,164 @@
                 },
                 {
                     "name": "getNav",
-                    "line": 64,
-                    "end_line": 111,
+                    "line": 62,
+                    "end_line": 104,
                     "executable": true
                 },
                 {
                     "name": "cpURL",
-                    "line": 113,
-                    "end_line": 136,
+                    "line": 106,
+                    "end_line": 129,
                     "executable": true
                 },
                 {
                     "name": "moduleURL",
-                    "line": 138,
-                    "end_line": 143,
+                    "line": 131,
+                    "end_line": 136,
                     "executable": true
                 },
                 {
                     "name": "view",
-                    "line": 145,
-                    "end_line": 171,
+                    "line": 138,
+                    "end_line": 164,
                     "executable": true
                 },
                 {
                     "name": "getCurrentPage",
-                    "line": 173,
-                    "end_line": 183,
+                    "line": 166,
+                    "end_line": 176,
                     "executable": true
                 },
                 {
                     "name": "getStartNum",
-                    "line": 185,
-                    "end_line": 188,
+                    "line": 178,
+                    "end_line": 181,
                     "executable": true
                 },
                 {
                     "name": "pagination",
-                    "line": 190,
-                    "end_line": 208,
+                    "line": 183,
+                    "end_line": 201,
                     "executable": true
                 },
                 {
                     "name": "getSettings",
-                    "line": 210,
-                    "end_line": 219,
+                    "line": 203,
+                    "end_line": 212,
                     "executable": true
                 },
                 {
                     "name": "getConfig",
-                    "line": 221,
-                    "end_line": 226,
+                    "line": 214,
+                    "end_line": 219,
                     "executable": true
                 },
                 {
                     "name": "setConfig",
-                    "line": 228,
-                    "end_line": 261,
+                    "line": 221,
+                    "end_line": 254,
                     "executable": true
                 },
                 {
                     "name": "cache",
-                    "line": 263,
-                    "end_line": 291,
+                    "line": 256,
+                    "end_line": 284,
                     "executable": true
                 },
                 {
                     "name": "flashData",
-                    "line": 300,
-                    "end_line": 330,
+                    "line": 293,
+                    "end_line": 323,
                     "executable": true
                 },
                 {
                     "name": "getAddonThemesDir",
-                    "line": 336,
-                    "end_line": 340,
+                    "line": 329,
+                    "end_line": 333,
                     "executable": true
                 },
                 {
                     "name": "overwriteEEClass",
-                    "line": 349,
-                    "end_line": 355,
+                    "line": 342,
+                    "end_line": 345,
                     "executable": true
                 },
                 {
                     "name": "removeEEClass",
+                    "line": 353,
+                    "end_line": 356,
+                    "executable": true
+                },
+                {
+                    "name": "xss_clean",
                     "line": 363,
                     "end_line": 366,
                     "executable": true
                 },
                 {
-                    "name": "xss_clean",
+                    "name": "url_title",
                     "line": 373,
                     "end_line": 376,
                     "executable": true
                 },
                 {
-                    "name": "url_title",
+                    "name": "assign_variables",
                     "line": 383,
                     "end_line": 386,
                     "executable": true
                 },
                 {
-                    "name": "assign_variables",
+                    "name": "prep_url",
                     "line": 393,
                     "end_line": 396,
                     "executable": true
                 },
                 {
-                    "name": "prep_url",
-                    "line": 403,
-                    "end_line": 406,
-                    "executable": true
-                },
-                {
                     "name": "getCurrentUrlInfo",
-                    "line": 413,
-                    "end_line": 430,
+                    "line": 403,
+                    "end_line": 420,
                     "executable": true
                 },
                 {
                     "name": "getCachePath",
-                    "line": 436,
-                    "end_line": 445,
+                    "line": 426,
+                    "end_line": 435,
                     "executable": true
                 },
                 {
                     "name": "getFooter",
-                    "line": 447,
-                    "end_line": 450,
+                    "line": 437,
+                    "end_line": 440,
                     "executable": true
                 },
                 {
                     "name": "reduce_double_slashes",
-                    "line": 456,
-                    "end_line": 460,
+                    "line": 446,
+                    "end_line": 450,
                     "executable": true
                 },
                 {
                     "name": "initiateSettings",
-                    "line": 468,
-                    "end_line": 536,
+                    "line": 456,
+                    "end_line": 512,
                     "executable": true
                 },
                 {
                     "name": "javascript_to_page",
-                    "line": 541,
-                    "end_line": 544,
+                    "line": 517,
+                    "end_line": 520,
                     "executable": true
                 },
                 {
                     "name": "module_installed",
-                    "line": 546,
-                    "end_line": 549,
+                    "line": 522,
+                    "end_line": 525,
                     "executable": true
                 },
                 {
                     "name": "assign_parameters",
-                    "line": 551,
-                    "end_line": 554,
+                    "line": 527,
+                    "end_line": 530,
                     "executable": true
                 }
             ],
@@ -1203,8 +1203,8 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Bridge/EE5.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Bridge/EE5.php",
-            "sha256": "57ee6eabcb2a6bb317a459f28bbc2c879cf0c313b08c93ac78b965a484d1a7d0",
-            "bytes": 18410,
+            "sha256": "beb413b377d85b321dda1aa048bfc8cf0b2131106ce2653da42c2041d750af12",
+            "bytes": 17010,
             "functions": [
                 {
                     "name": "__construct",
@@ -1226,164 +1226,164 @@
                 },
                 {
                     "name": "getNav",
-                    "line": 64,
-                    "end_line": 111,
+                    "line": 62,
+                    "end_line": 104,
                     "executable": true
                 },
                 {
                     "name": "cpURL",
-                    "line": 113,
-                    "end_line": 136,
+                    "line": 106,
+                    "end_line": 129,
                     "executable": true
                 },
                 {
                     "name": "moduleURL",
-                    "line": 138,
-                    "end_line": 143,
+                    "line": 131,
+                    "end_line": 136,
                     "executable": true
                 },
                 {
                     "name": "view",
-                    "line": 145,
-                    "end_line": 171,
+                    "line": 138,
+                    "end_line": 164,
                     "executable": true
                 },
                 {
                     "name": "getCurrentPage",
-                    "line": 173,
-                    "end_line": 183,
+                    "line": 166,
+                    "end_line": 176,
                     "executable": true
                 },
                 {
                     "name": "getStartNum",
-                    "line": 185,
-                    "end_line": 188,
+                    "line": 178,
+                    "end_line": 181,
                     "executable": true
                 },
                 {
                     "name": "pagination",
-                    "line": 190,
-                    "end_line": 208,
+                    "line": 183,
+                    "end_line": 201,
                     "executable": true
                 },
                 {
                     "name": "getSettings",
-                    "line": 210,
-                    "end_line": 219,
+                    "line": 203,
+                    "end_line": 212,
                     "executable": true
                 },
                 {
                     "name": "getConfig",
-                    "line": 221,
-                    "end_line": 226,
+                    "line": 214,
+                    "end_line": 219,
                     "executable": true
                 },
                 {
                     "name": "setConfig",
-                    "line": 228,
-                    "end_line": 261,
+                    "line": 221,
+                    "end_line": 254,
                     "executable": true
                 },
                 {
                     "name": "cache",
-                    "line": 263,
-                    "end_line": 291,
+                    "line": 256,
+                    "end_line": 284,
                     "executable": true
                 },
                 {
                     "name": "flashData",
-                    "line": 300,
-                    "end_line": 330,
+                    "line": 293,
+                    "end_line": 323,
                     "executable": true
                 },
                 {
                     "name": "getAddonThemesDir",
-                    "line": 336,
-                    "end_line": 340,
+                    "line": 329,
+                    "end_line": 333,
                     "executable": true
                 },
                 {
                     "name": "overwriteEEClass",
-                    "line": 349,
-                    "end_line": 355,
+                    "line": 342,
+                    "end_line": 345,
                     "executable": true
                 },
                 {
                     "name": "removeEEClass",
+                    "line": 353,
+                    "end_line": 356,
+                    "executable": true
+                },
+                {
+                    "name": "xss_clean",
                     "line": 363,
                     "end_line": 366,
                     "executable": true
                 },
                 {
-                    "name": "xss_clean",
+                    "name": "url_title",
                     "line": 373,
                     "end_line": 376,
                     "executable": true
                 },
                 {
-                    "name": "url_title",
+                    "name": "assign_variables",
                     "line": 383,
                     "end_line": 386,
                     "executable": true
                 },
                 {
-                    "name": "assign_variables",
+                    "name": "prep_url",
                     "line": 393,
                     "end_line": 396,
                     "executable": true
                 },
                 {
-                    "name": "prep_url",
-                    "line": 403,
-                    "end_line": 406,
-                    "executable": true
-                },
-                {
                     "name": "getCurrentUrlInfo",
-                    "line": 413,
-                    "end_line": 430,
+                    "line": 403,
+                    "end_line": 420,
                     "executable": true
                 },
                 {
                     "name": "getCachePath",
-                    "line": 436,
-                    "end_line": 445,
+                    "line": 426,
+                    "end_line": 435,
                     "executable": true
                 },
                 {
                     "name": "getFooter",
-                    "line": 447,
-                    "end_line": 450,
+                    "line": 437,
+                    "end_line": 440,
                     "executable": true
                 },
                 {
                     "name": "reduce_double_slashes",
-                    "line": 456,
-                    "end_line": 460,
+                    "line": 446,
+                    "end_line": 450,
                     "executable": true
                 },
                 {
                     "name": "initiateSettings",
-                    "line": 468,
-                    "end_line": 536,
+                    "line": 456,
+                    "end_line": 512,
                     "executable": true
                 },
                 {
                     "name": "javascript_to_page",
-                    "line": 541,
-                    "end_line": 544,
+                    "line": 517,
+                    "end_line": 520,
                     "executable": true
                 },
                 {
                     "name": "module_installed",
-                    "line": 546,
-                    "end_line": 549,
+                    "line": 522,
+                    "end_line": 525,
                     "executable": true
                 },
                 {
                     "name": "assign_parameters",
-                    "line": 551,
-                    "end_line": 554,
+                    "line": 527,
+                    "end_line": 530,
                     "executable": true
                 }
             ],
@@ -1398,31 +1398,31 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/GlobalFieldSettings.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/GlobalFieldSettings.php",
-            "sha256": "c69bf4f17a0f5b5be3cba1745b71ac90c5d14d3227c59162bddb467272e0db5e",
-            "bytes": 6165,
+            "sha256": "7c90ae5a54ba7b9f7c33eb53160985e795d2c1a2a1ae75944e27cc34af1e6ded",
+            "bytes": 1385,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 12,
-                    "end_line": 16,
+                    "line": 9,
+                    "end_line": 13,
                     "executable": true
                 },
                 {
                     "name": "getSetting",
-                    "line": 25,
-                    "end_line": 63,
+                    "line": 15,
+                    "end_line": 22,
                     "executable": true
                 },
                 {
                     "name": "getSettings",
-                    "line": 71,
-                    "end_line": 97,
+                    "line": 24,
+                    "end_line": 37,
                     "executable": true
                 },
                 {
                     "name": "updateSetting",
-                    "line": 107,
-                    "end_line": 156,
+                    "line": 39,
+                    "end_line": 54,
                     "executable": true
                 }
             ],
@@ -1430,103 +1430,103 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/McpNav.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/McpNav.php",
-            "sha256": "404a66f9ee8c16361178ac50a038d3a9945920659299ef52565a77be54f6cc46",
-            "bytes": 8145,
+            "sha256": "b47a1eda78dff9486df5155419e3c6dba5196d1cfd73799addccc53ef5c93801",
+            "bytes": 7720,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 36,
-                    "end_line": 63,
+                    "line": 30,
+                    "end_line": 57,
                     "executable": true
                 },
                 {
                     "name": "generateNav",
-                    "line": 69,
-                    "end_line": 80,
+                    "line": 63,
+                    "end_line": 74,
                     "executable": true
                 },
                 {
                     "name": "formatItems",
-                    "line": 82,
-                    "end_line": 114,
+                    "line": 76,
+                    "end_line": 108,
                     "executable": true
                 },
                 {
                     "name": "itemsToNav",
-                    "line": 116,
-                    "end_line": 130,
+                    "line": 110,
+                    "end_line": 124,
                     "executable": true
                 },
                 {
                     "name": "buttonsToItems",
-                    "line": 132,
-                    "end_line": 140,
+                    "line": 126,
+                    "end_line": 134,
                     "executable": true
                 },
                 {
                     "name": "setActive",
-                    "line": 142,
-                    "end_line": 169,
+                    "line": 136,
+                    "end_line": 163,
                     "executable": true
                 },
                 {
                     "name": "setBreadcrumb",
-                    "line": 171,
-                    "end_line": 177,
+                    "line": 165,
+                    "end_line": 171,
                     "executable": true
                 },
                 {
                     "name": "getActiveItem",
-                    "line": 179,
-                    "end_line": 182,
+                    "line": 173,
+                    "end_line": 176,
                     "executable": true
                 },
                 {
                     "name": "deferGenerate",
-                    "line": 184,
-                    "end_line": 187,
+                    "line": 178,
+                    "end_line": 181,
                     "executable": true
                 },
                 {
                     "name": "preGenerateNav",
-                    "line": 189,
-                    "end_line": 191,
+                    "line": 183,
+                    "end_line": 185,
                     "executable": true
                 },
                 {
                     "name": "postGenerateNav",
-                    "line": 193,
-                    "end_line": 195,
+                    "line": 187,
+                    "end_line": 189,
                     "executable": true
                 },
                 {
                     "name": "getUrl",
-                    "line": 224,
-                    "end_line": 237,
+                    "line": 212,
+                    "end_line": 225,
                     "executable": true
                 },
                 {
                     "name": "defaultItems",
-                    "line": 239,
-                    "end_line": 242,
+                    "line": 227,
+                    "end_line": 230,
                     "executable": true
                 },
                 {
                     "name": "defaultButtons",
-                    "line": 244,
-                    "end_line": 247,
+                    "line": 232,
+                    "end_line": 235,
                     "executable": true
                 },
                 {
                     "name": "defaultActiveMap",
-                    "line": 249,
-                    "end_line": 252,
+                    "line": 237,
+                    "end_line": 240,
                     "executable": true
                 },
                 {
                     "name": "setToolbarIcon",
-                    "line": 254,
-                    "end_line": 269,
+                    "line": 242,
+                    "end_line": 257,
                     "executable": true
                 }
             ],
@@ -1534,117 +1534,61 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/PersistentCache.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/PersistentCache.php",
-            "sha256": "fd6910e5d01373639b6e77ac8b119d1000428f4d078ee03b6de293116100caa7",
-            "bytes": 11841,
+            "sha256": "670767a090ea35349ef39cf76ce7d6f21495a1dc41f21899286ff009637fd43d",
+            "bytes": 7989,
             "functions": [
                 {
                     "name": "get",
-                    "line": 20,
-                    "end_line": 45,
+                    "line": 18,
+                    "end_line": 48,
                     "executable": true
                 },
                 {
                     "name": "set",
-                    "line": 52,
-                    "end_line": 79,
+                    "line": 55,
+                    "end_line": 82,
                     "executable": true
                 },
                 {
                     "name": "delete",
-                    "line": 85,
-                    "end_line": 101,
+                    "line": 88,
+                    "end_line": 104,
                     "executable": true
                 },
                 {
                     "name": "has",
-                    "line": 110,
-                    "end_line": 114,
+                    "line": 112,
+                    "end_line": 116,
                     "executable": true
                 },
                 {
                     "name": "clear",
-                    "line": 120,
-                    "end_line": 139,
+                    "line": 122,
+                    "end_line": 141,
                     "executable": true
                 },
                 {
                     "name": "createKey",
-                    "line": 152,
-                    "end_line": 187,
-                    "executable": true
-                },
-                {
-                    "name": "{closure}",
-                    "line": 162,
-                    "end_line": 162,
+                    "line": 154,
+                    "end_line": 161,
                     "executable": true
                 },
                 {
                     "name": "prepCacheData",
-                    "line": 195,
-                    "end_line": 198,
+                    "line": 169,
+                    "end_line": 172,
                     "executable": true
                 },
                 {
                     "name": "serveCacheData",
-                    "line": 206,
-                    "end_line": 215,
+                    "line": 179,
+                    "end_line": 182,
                     "executable": true
                 },
                 {
                     "name": "checkPath",
-                    "line": 225,
-                    "end_line": 310,
-                    "executable": true
-                },
-                {
-                    "name": "{closure}",
-                    "line": 229,
-                    "end_line": 238,
-                    "executable": true
-                }
-            ],
-            "procedural": false
-        },
-        "low_title/low_title.phar/FluxCapacitor/Conduit/SerializedData.php": {
-            "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/SerializedData.php",
-            "sha256": "0cd3e3062314c6b32d4385bc9761dbda7d91ea28d48129ad41ec0587784903c0",
-            "bytes": 9060,
-            "functions": [
-                {
-                    "name": "hasLocal",
-                    "line": 15,
-                    "end_line": 24,
-                    "executable": true
-                },
-                {
-                    "name": "nativeCarrier",
-                    "line": 32,
-                    "end_line": 42,
-                    "executable": true
-                },
-                {
-                    "name": "decode",
-                    "line": 53,
-                    "end_line": 97,
-                    "executable": true
-                },
-                {
-                    "name": "{closure}",
-                    "line": 66,
-                    "end_line": 90,
-                    "executable": true
-                },
-                {
-                    "name": "releaseInput",
-                    "line": 105,
-                    "end_line": 111,
-                    "executable": true
-                },
-                {
-                    "name": "normalizeEscapedStrings",
-                    "line": 119,
-                    "end_line": 229,
+                    "line": 189,
+                    "end_line": 234,
                     "executable": true
                 }
             ],
@@ -1652,61 +1596,55 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/StaticCache.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/StaticCache.php",
-            "sha256": "e6ddef6a206106fa2e3f8b3d63e7e9fb3d24ef4415ce7ed569ac0fc7ab3f9b29",
-            "bytes": 5083,
+            "sha256": "d7f9e1a57b5eb9c542c925dffd72839a4215eae59f9978a4dcdfedf6ad082072",
+            "bytes": 3819,
             "functions": [
                 {
                     "name": "get",
-                    "line": 16,
-                    "end_line": 21,
+                    "line": 14,
+                    "end_line": 19,
                     "executable": true
                 },
                 {
                     "name": "set",
-                    "line": 30,
-                    "end_line": 33,
+                    "line": 28,
+                    "end_line": 31,
                     "executable": true
                 },
                 {
                     "name": "put",
-                    "line": 42,
-                    "end_line": 45,
+                    "line": 40,
+                    "end_line": 43,
                     "executable": true
                 },
                 {
                     "name": "delete",
-                    "line": 53,
-                    "end_line": 58,
+                    "line": 51,
+                    "end_line": 56,
                     "executable": true
                 },
                 {
                     "name": "has",
-                    "line": 67,
-                    "end_line": 70,
+                    "line": 64,
+                    "end_line": 67,
                     "executable": true
                 },
                 {
                     "name": "all",
-                    "line": 76,
-                    "end_line": 79,
+                    "line": 73,
+                    "end_line": 76,
                     "executable": true
                 },
                 {
                     "name": "clear",
-                    "line": 85,
-                    "end_line": 90,
+                    "line": 82,
+                    "end_line": 87,
                     "executable": true
                 },
                 {
                     "name": "createKey",
-                    "line": 99,
-                    "end_line": 138,
-                    "executable": true
-                },
-                {
-                    "name": "{closure}",
-                    "line": 113,
-                    "end_line": 113,
+                    "line": 96,
+                    "end_line": 107,
                     "executable": true
                 }
             ],
@@ -1714,67 +1652,67 @@
         },
         "low_title/low_title.phar/FluxCapacitor/Conduit/Version.php": {
             "origin": "low_title/low_title.phar/FluxCapacitor/Conduit/Version.php",
-            "sha256": "48c157e36a78483ba0b4c49543256574f500f0a6df5e1cf3d55fd3e6bca1d1df",
-            "bytes": 27866,
+            "sha256": "26a1c427a4dff18062311f1c0d9c505a61dcb42b111dab6d1caa6d314cf0e52d",
+            "bytes": 27275,
             "functions": [
                 {
                     "name": "__construct",
-                    "line": 26,
-                    "end_line": 30,
+                    "line": 23,
+                    "end_line": 27,
                     "executable": true
                 },
                 {
                     "name": "keyExistsForAddon",
-                    "line": 32,
-                    "end_line": 47,
+                    "line": 29,
+                    "end_line": 44,
                     "executable": true
                 },
                 {
                     "name": "saveLicenseKey",
-                    "line": 49,
-                    "end_line": 66,
+                    "line": 46,
+                    "end_line": 63,
                     "executable": true
                 },
                 {
                     "name": "deleteLicenseKey",
-                    "line": 68,
-                    "end_line": 73,
+                    "line": 65,
+                    "end_line": 70,
                     "executable": true
                 },
                 {
                     "name": "verifyLicenseTable",
-                    "line": 80,
-                    "end_line": 134,
+                    "line": 72,
+                    "end_line": 126,
                     "executable": true
                 },
                 {
                     "name": "check",
-                    "line": 141,
-                    "end_line": 198,
+                    "line": 128,
+                    "end_line": 182,
                     "executable": true
                 },
                 {
                     "name": "getLicenseKey",
-                    "line": 200,
-                    "end_line": 213,
+                    "line": 184,
+                    "end_line": 197,
                     "executable": true
                 },
                 {
                     "name": "getIgnoreSite",
-                    "line": 215,
-                    "end_line": 227,
+                    "line": 199,
+                    "end_line": 211,
                     "executable": true
                 },
                 {
                     "name": "getOpenSSLPublicKey",
-                    "line": 229,
-                    "end_line": 232,
+                    "line": 213,
+                    "end_line": 216,
                     "executable": true
                 },
                 {
                     "name": "spiderSafe",
-                    "line": 234,
-                    "end_line": 242,
+                    "line": 218,
+                    "end_line": 226,
                     "executable": true
                 }
             ],
@@ -1864,13 +1802,6 @@
                 }
             ],
             "procedural": true
-        },
-        "low_title/serialization.php": {
-            "origin": "low_title/serialization.php",
-            "sha256": "f22fe5a4a540c6759d9d606bc1c553ae73bbfdfbac187892b17dcd90578f9809",
-            "bytes": 265,
-            "functions": [],
-            "procedural": false
         },
         "low_title/views/license.php": {
             "origin": "low_title/views/license.php",

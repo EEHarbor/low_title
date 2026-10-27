@@ -3,3 +3,5 @@
 /tests/reports/*
 !/tests/reports/.gitkeep
 /.phpunit.result.cache
+
+/tests/.phpunit/phpunit-9-output.phar.json

@@ -24,8 +24,7 @@ try {
         }
     }
     if ($case === 'constructor') {
-        ee()->db->results = array(array());
-        new Low_title;
+        Low_title::info();
     }
     if (strpos($case, 'construct:') === 0) {
         $class = 'Low\\Title\\FluxCapacitor\\' . str_replace('/', '\\', substr($case, 10));

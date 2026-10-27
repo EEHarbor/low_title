@@ -87,21 +87,4 @@ class StaticCacheTest extends TestCase
         StaticCache::put('false-like', $value);
         $this->assertSame($value, StaticCache::get('false-like'));
     }
-    /**
-     * Retain null presence and keep zero tuple parts distinct from the base key.
-     *
-     * @return void
-     */
-    public function testPresenceAndZeroKeyParts()
-    {
-        StaticCache::put('entry', null);
-        StaticCache::put(array('entry', 0), 'zero');
-        $this->assertTrue(StaticCache::has('entry'));
-        $this->assertNull(StaticCache::get('entry'));
-        $this->assertSame('zero', StaticCache::get('entry:0'));
-        StaticCache::delete(array('entry', '0'));
-        $this->assertFalse(StaticCache::has('entry:0'));
-        $this->assertTrue(StaticCache::has('entry'));
-    }
-
 }

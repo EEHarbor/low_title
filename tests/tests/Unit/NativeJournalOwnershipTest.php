@@ -2,6 +2,8 @@
 
 namespace LowTitleTests;
 
+require_once dirname(__DIR__, 2) . "/Support/NativeContract.php";
+
 class NativeJournalOwnershipTest extends TestCase
 {
     /**

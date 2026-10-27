@@ -6,10 +6,7 @@ $case = $argv[1];
 require $root . '/tests/bootstrap.php';
 require $root . '/tests/Support/BaseSubjects.php';
 ee()->input = new \LowTitleTests\Input;
-$urlFactory = new \LowTitleTests\UrlFactory;
-ee()->services['CP/URL'] = static function ($path = null) use ($urlFactory) {
-    return $path === null ? $urlFactory : $urlFactory->make($path);
-};
+ee()->services['CP/URL'] = new \LowTitleTests\UrlFactory;
 $pagination = new \LowTitleTests\Pagination;
 foreach (array('perPage', 'currentPage', 'displayPageLinks', 'queryStringVariable') as $method) {
     $pagination->returns[$method] = $pagination;
@@ -21,8 +18,7 @@ ee()->services['CP/Pagination'] = function ($total) use ($pagination, &$totals) 
 
     return $pagination;
 };
-$mcpClass = $case === 'bare-default' ? \Low\Title\FluxCapacitor\Base\Mcp::class : \LowTitleTests\McpSubject::class;
-$mcp = (new ReflectionClass($mcpClass))->newInstanceWithoutConstructor();
+$mcp = (new ReflectionClass(\LowTitleTests\McpSubject::class))->newInstanceWithoutConstructor();
 $mcp->flux = new \Low\Title\FluxCapacitor\FluxCapacitor;
 $model = new \LowTitleTests\ModelQuery;
 
@@ -49,7 +45,7 @@ try {
     if ($case === 'global-explicit') {
         $result = $mcp->paginateModel($model, new \LowTitleTests\Url('entries'));
     }
-    if ($case === 'global-default' || $case === 'bare-default') {
+    if ($case === 'global-default') {
         $result = $mcp->paginateModel($model);
     }
     echo json_encode(array('ok' => true, 'same_model' => $result === $model, 'model_calls' => $model->calls, 'data' => $mcp->data, 'pagination_calls' => $pagination->calls, 'totals' => $totals));

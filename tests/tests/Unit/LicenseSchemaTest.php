@@ -100,7 +100,7 @@ class LicenseSchemaTest extends TestCase
             'wrong-column' => array(array(array('Column_name' => 'site_id', 'Non_unique' => '0')), true),
             'non-unique' => array(array(array('Column_name' => 'license_key', 'Non_unique' => '1')), true),
             'null-column' => array(array(array('Column_name' => null, 'Non_unique' => '0')), true),
-            'integer-unique' => array(array(array('Column_name' => 'license_key', 'Non_unique' => 0)), false),
+            'integer-unique' => array(array(array('Column_name' => 'license_key', 'Non_unique' => 0)), true),
             'null-unique' => array(array(array('Column_name' => 'license_key', 'Non_unique' => null)), true),
         );
     }

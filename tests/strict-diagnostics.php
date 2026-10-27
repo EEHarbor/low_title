@@ -150,7 +150,7 @@ final class LowTitleDiagnostics
 
 require_once __DIR__ . '/Support/NativeInvocation.php';
 
-LowTitleDiagnostics::initialize();
+LowTitleDiagnostics::initialize(); LowTitleNativeInvocation::bindCaseOutput();
 error_reporting(-1);
 set_error_handler(array(LowTitleDiagnostics::class, 'handle'), E_ALL);
 register_shutdown_function(array(LowTitleDiagnostics::class, 'finish'));

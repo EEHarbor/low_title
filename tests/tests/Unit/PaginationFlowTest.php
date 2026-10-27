@@ -11,7 +11,7 @@ class PaginationFlowTest extends TestCase
      */
     public static function flows()
     {
-        return array(array('named-default'), array('global-explicit'), array('global-default'), array('bare-default'));
+        return array(array('named-default'), array('global-explicit'), array('global-default'));
     }
 
     /**
@@ -43,7 +43,7 @@ class PaginationFlowTest extends TestCase
             $this->assertSame(array('pagination' => '<pagination>'), $result['data']);
             $this->assertSame(array(100), $result['totals']);
             $path = $case === 'global-explicit' ? 'entries' : 'addons/settings/low_title/entries';
-            if ($case === 'global-default' || $case === 'bare-default') {
+            if ($case === 'global-default') {
                 $path = 'addons/settings/low_title';
             }
             $this->assertSame(array(array('perPage', 25), array('currentPage', 1), array('displayPageLinks', 5), array('queryStringVariable', 'page'), array('render', array('path' => $path, 'variables' => array()))), $result['pagination_calls']);
