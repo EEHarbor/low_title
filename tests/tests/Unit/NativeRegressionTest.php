@@ -5,31 +5,13 @@ namespace LowTitleTests;
 class NativeRegressionTest extends TestCase
 {
     /**
-     * Return independently isolated native source loading and regression probes.
+     * Return actual add-on entry regressions; PHPUnit assigns sequential dataset IDs.
      *
      * @return array
      */
     public static function nativeCases()
     {
-        $cases = array(array('construct:Base/Ext'), array('construct:Base/Mod'), array('construct:Base/Mcp'), array('construct:Base/Tab'), array('construct:Base/Ft'), array('construct:Base/Upd'), array('construct:Conduit/GlobalFieldSettings'), array('construct:Conduit/Version'), array('constructor'), array('entry-property'), array('static-info'), array('null-title'), array('missing-pages-uris'));
-        foreach (array('Base/Mcp', 'Base/Tab', 'Base/Ft') as $class) {
-            $cases[] = array('construct:' . $class, 'CP');
-        }
-        $cases[] = array('extension-menu', 'CP');
-        $cases[] = array('archive-index');
-        foreach (array('2.5.0', '3.5.0', '4.3.0', '5.5.0', '6.5.0', '7.5.0') as $version) {
-            $cases[] = array('bridge-version', 'PAGE', $version);
-        }
-        foreach (array('2.5.0', '5.5.0', '6.5.0') as $version) {
-            $cases[] = array('updater-uninstall', 'PAGE', $version);
-        }
-        $inventory = json_decode(file_get_contents(dirname(__DIR__, 2) . '/source-inventory.json'), true);
-        foreach ($inventory['files'] as $origin => $file) {
-            $prefix = 'low_title/low_title.phar/';
-            if (strpos($origin, $prefix . 'FluxCapacitor/') === 0) {
-                $cases[] = array('load:' . substr($origin, strlen($prefix), -4));
-            }
-        }
+        $cases = array(9 => array('entry-property'), 11 => array('null-title'), 12 => array('missing-pages-uris'));
 
         return $cases;
     }

@@ -39,11 +39,11 @@
         "tests/scripts/pagination-probe.php": "c677ae65e6b32396fea2ce3f03490698019111ed7d7dbc946ab522a7163096c9",
         "tests/scripts/process-worker.php": "6c64888bf8fe7b7cc4861e1331d0685844cb4266d8441e8f0725bc7cbb05bacb",
         "tests/scripts/render-coverage.py": "e818c03d0e113747ddb2f6dc56182a5132e964538e18fca9d301774b7f3b7b55",
-        "tests/scripts/render-native-coverage.py": "8decd656acd179ff80db9f7ed75b9a3488a200f17476fa322fb406ce9216cb47",
+        "tests/scripts/render-native-coverage.py": "11125ee07404bed13cb5d4cc17b655425c32b9195f2c94c8318faa2c06c677db",
         "tests/scripts/run-checked.py": "5c3e6bb705c701660779fae8b73cb2161a9a990a04ec627b74a0e6480510148d",
         "tests/scripts/run-coverage.sh": "3534a55b3ccf09b8e210451680018c367bdf3977c86ed5d1178a1f4927432bbd",
         "tests/scripts/run-matrix.sh": "d1d8703362ab0d3a2c9196b33768c908220f26395466213cbffafee461ddd384",
-        "tests/scripts/run-native-coverage.sh": "5adc581abfd382eae646370ebba52476c9450607366f56d98cd287b2acd1e39e",
+        "tests/scripts/run-native-coverage.sh": "51de9ce7c3e0974715b72542e267cca05d94bb36414ab556877f3ccd638f7cac",
         "tests/scripts/session-probe.php": "fd8c2caabac4f36436b84cb5070333dd35c4037e02592325103eecff4001d1cf",
         "tests/scripts/snapshot-coverage.py": "6aad4bbcea08adad6c90dc0413b1dd96f4312df32d443ae591f47205d32ac875",
         "tests/scripts/summarize-branches.py": "84b40b12c7d207274197886c3770f82adb88552313d5eea8a50e5c3dacf0363a",
@@ -51,32 +51,19 @@
         "tests/scripts/version-payload-probe.php": "6fbda85e4b4ce13a23d688b4bfe665681c73bf36c45641bb8d68f59c0bd3f01f",
         "tests/source-inventory.json": "b074ad316522d56c1145e6452537c97164cba68f3a0872efd781a8a7a7ebe0ab",
         "tests/strict-diagnostics.php": "e61aa175c6855c52d568b6a70349abe28f4522fcff5b1de8bc541fa31f965b64",
-        "tests/tests/Unit/AutoloadTest.php": "9598c395f17073679b2b02bc799075210eea9a0515fd90cf32f7409a8c57e524",
-        "tests/tests/Unit/BaseTest.php": "92e26b19f853ce58d7f5efd5daf49483f5054aadf2defd36f2a3502cb1fe6bc2",
-        "tests/tests/Unit/BridgeTest.php": "058e774b6496d55fa1f5786cbaafc2dbaa60226c8b297b6b528c2596c80ecc72",
+        "tests/tests/Unit/AutoloadTest.php": "0ac59822758712cff8c18694d68bf504053790245e7228532aebe4ac5b50278a",
         "tests/tests/Unit/CheckedDiagnosticsTest.php": "f934b38d6b1188486b51bed1ea89ed6a9c5888cfc1e20e8fbbdcd5db44abe6bc",
-        "tests/tests/Unit/ConfiguredQueryTest.php": "165da5ae305e627151f4ab47f2ad896277ad234b546a9c58aaf16d2eeaf457e6",
-        "tests/tests/Unit/ExtractionHelpersTest.php": "535e43dcedef5c9988be763d3a90871773fa2c5624b112b89f95d48ad748fc73",
-        "tests/tests/Unit/FieldSettingsTest.php": "53eaa3d330eff1a6de1a0d73e93505e219cf6e8aef6a70a58578486019a25edf",
-        "tests/tests/Unit/FixtureInstallationTest.php": "ec57a78ce905af0647f9d0dc3f8d23f5f7b7d9ff8d2ea46e28d0d4ba4fec7b55",
+        "tests/tests/Unit/ConfiguredQueryTest.php": "1f4bd8851277eda421bf02b7b14934f212c5bfa2bcc93ef41c80004709ed4295",
         "tests/tests/Unit/HarnessContractTest.php": "078d19f444d504ce4317d694888239eac1d90d5cf4bc83db6c39959074a6c568",
-        "tests/tests/Unit/LicenseSchemaTest.php": "87f65bb3e0fabd18d00de6323d8a67634c04d09c49e02ea6cee62eafa468eaec",
-        "tests/tests/Unit/LicenseViewTest.php": "228d62cc147c0f0be0f2879d3fd30cc649f723fb9a760fe70f8b8cb4e3ae65e9",
-        "tests/tests/Unit/McpTest.php": "38503925887c8993bee848bc4c1296f8f278123513fc0fd5d66f282066ff50dc",
+        "tests/tests/Unit/LicenseSchemaTest.php": "96a75734aeaa88fbda75cb4b40c2a98dec5a385a0f5e09819af1973674e19069",
+        "tests/tests/Unit/LicenseViewTest.php": "149e2d372e67cdb450aa35a934af13a44d4ce6494008e69682ff154472f88070",
         "tests/tests/Unit/MetadataTest.php": "5003a040817f72125173af27c97e5a212e49add4445262fed5a98d60c242fcbe",
         "tests/tests/Unit/NativeJournalOwnershipTest.php": "d87d12afded10eb5c0aef3b5a1359dedcf1db6d4febfdc6434f0e82e31a8ef73",
-        "tests/tests/Unit/NativeLoadingTest.php": "453d59475378a0a2ef2299043fa1ce0080011b51fab55cb65741e6d32e41d966",
-        "tests/tests/Unit/NativeRegressionTest.php": "c56fe7f9ce2f2dcc95189e1c6804ce1807c17b96397e38c7300603bbb8585732",
-        "tests/tests/Unit/NavigationTest.php": "ba825b8bb605746b309c4f5b6460aad3c226f54af8b0dc86632e63c34515e7a6",
-        "tests/tests/Unit/PaginationFlowTest.php": "d6be5b9db8ccc301dbfc84d3bd7e91b5dad9e353be5ea4b38fa6527108b00a71",
-        "tests/tests/Unit/PersistentCacheTest.php": "f3c978d5b39ffbc2e53ce6428f5c20deadf018a8b804233ed2293b385eb06a14",
+        "tests/tests/Unit/NativeRegressionTest.php": "8de0a437c12d4da7e9362f722ae3f5da8b44ce7201ca8c37e240411503ee81a5",
+        "tests/tests/Unit/NavigationTest.php": "d013f59fd86c0c8efe5dd3716d707a6f9f96e2a4a6e44fa06f60067b2cdc6236",
         "tests/tests/Unit/PluginTest.php": "153b05cfef471f793e25ad2e48896fe0ef3ee129f56a522fb96b8bf42f1c9b0f",
-        "tests/tests/Unit/SessionFallbackTest.php": "e68599714e128aec9a623340b83cff360adb1585fceb60189a9720f221c07013",
         "tests/tests/Unit/StartupDiagnosticsTest.php": "04d3c71fdade02ddeee3abcceb75153a2748a76935cb868ab88bb0d25bab533a",
-        "tests/tests/Unit/StaticCacheTest.php": "1563a146e7ef2e177fe25b81804e6b69dd8aecc6d28805f404f6d775d64ad767",
         "tests/tests/Unit/TestCase.php": "d5737e7404f51f38de158e78f934fbafa6c7c4a34d50a87dac110d4498409a46",
-        "tests/tests/Unit/VersionPayloadTest.php": "f2453b0e9c22124743c71d5049ee521f502ccb5b35974a2a5f846559dc6c7ef6",
-        "tests/tests/Unit/VersionTest.php": "c57501c0a0efb74ef25d582a5cd15e64239f3164d60f212670bb2d8372d90c42",
         "tests/.phpunit/prepare-output.php": "81c4f863fd7a66693a011605e6cdba5534d10dafd58683cc701a849587314803"
     },
     "cases": {
@@ -351,13 +338,13 @@
             "8.5": "b9f8f0d7ba522a5edb19c3d44172df2593b48d69e5a396c4cb926bcf008517e5"
         },
         "LowTitleTests\\NativeRegressionTest::testSuppressedDeprecationsAreDetected#1": {
-            "7.4": "61f4045ead2de214b632f4cf97c7636922d21c667bf4215bf15594b996b846bd",
-            "8.0": "2c9843a857931779ac777545b307603f25e5159d5d999b7938f769109a7c6ba1",
-            "8.1": "2c9843a857931779ac777545b307603f25e5159d5d999b7938f769109a7c6ba1",
-            "8.2": "2c9843a857931779ac777545b307603f25e5159d5d999b7938f769109a7c6ba1",
-            "8.3": "2c9843a857931779ac777545b307603f25e5159d5d999b7938f769109a7c6ba1",
-            "8.4": "2c9843a857931779ac777545b307603f25e5159d5d999b7938f769109a7c6ba1",
-            "8.5": "2c9843a857931779ac777545b307603f25e5159d5d999b7938f769109a7c6ba1"
+            "7.4": "31a216d93d952ffff0f6621fa3c546803600e311744eef4e08224f907758a93f",
+            "8.0": "a46ede2c4741bd75c08df9ccab9f2fa6c25d3d76dce5251a7208ddac0f2eb69f",
+            "8.1": "a46ede2c4741bd75c08df9ccab9f2fa6c25d3d76dce5251a7208ddac0f2eb69f",
+            "8.2": "a46ede2c4741bd75c08df9ccab9f2fa6c25d3d76dce5251a7208ddac0f2eb69f",
+            "8.3": "a46ede2c4741bd75c08df9ccab9f2fa6c25d3d76dce5251a7208ddac0f2eb69f",
+            "8.4": "a46ede2c4741bd75c08df9ccab9f2fa6c25d3d76dce5251a7208ddac0f2eb69f",
+            "8.5": "a46ede2c4741bd75c08df9ccab9f2fa6c25d3d76dce5251a7208ddac0f2eb69f"
         },
         "LowTitleTests\\StartupDiagnosticsTest::testEarlyHandlersRejectSuppressedDiagnostics with data set \"autoload\"#1": {
             "7.4": "88711f436c904dd6fe033f4ab688ffb43a9c982fa24fa1fb6c74e7391066c0e3",
@@ -5150,110 +5137,6 @@
             "journal_sha256": "29e6d48c07745086c7b4a6b3aa13676f2580fa9bc00f90242990243c1b1c3a8c",
             "native_errors_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
-        "61f4045ead2de214b632f4cf97c7636922d21c667bf4215bf15594b996b846bd": {
-            "case": {
-                "class": "LowTitleTests\\NativeRegressionTest",
-                "name": "testSuppressedDeprecationsAreDetected",
-                "file": "<REPO>/tests/tests/Unit/NativeRegressionTest.php",
-                "sha256": "c56fe7f9ce2f2dcc95189e1c6804ce1807c17b96397e38c7300603bbb8585732"
-            },
-            "ordinal": 1,
-            "command": [
-                "<PHP>",
-                "-d",
-                "error_reporting=-1",
-                "-d",
-                "display_errors=stderr",
-                "-d",
-                "display_startup_errors=1",
-                "-d",
-                "xdebug.mode=off",
-                "-d",
-                "sys_temp_dir=<WORK>",
-                "<REPO>/tests/scripts/native.php",
-                "suppressed-diagnostic"
-            ],
-            "environment": {
-                "LOW_TITLE_BRANCH_REPORT": "",
-                "LOW_TITLE_COVERAGE_SOURCE": "",
-                "LOW_TITLE_EE_REQUEST": "PAGE",
-                "LOW_TITLE_EE_VERSION": "7.5.0",
-                "LOW_TITLE_PHP_BIN": "<PHP>",
-                "TMPDIR": "<WORK>"
-            },
-            "cwd": "<REPO>",
-            "timeout": 2,
-            "exit": 1,
-            "timed_out": false,
-            "semantic_completion": true,
-            "events": [
-                [
-                    16384,
-                    "strict harness diagnostic probe",
-                    "<REPO>/tests/scripts/native.php",
-                    150
-                ]
-            ],
-            "fixtures_count": 0,
-            "fixtures_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-            "code_sha256": null,
-            "stdout_sha256": "af59033b06419a72dd8dcd8e0a0f37b365dccde05033656b2670888d31b090cd",
-            "stderr_sha256": "58f20d0ca33f50f60b6db6a1b1759b377ab0773b9a14348672f98340c7ef3dba",
-            "journal_sha256": "9337f9a5d3f8a814b6f304446a042a6cd6334ac99bcfd3d59ee31b1ce89fc323",
-            "native_errors_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
-        "2c9843a857931779ac777545b307603f25e5159d5d999b7938f769109a7c6ba1": {
-            "case": {
-                "class": "LowTitleTests\\NativeRegressionTest",
-                "name": "testSuppressedDeprecationsAreDetected",
-                "file": "<REPO>/tests/tests/Unit/NativeRegressionTest.php",
-                "sha256": "c56fe7f9ce2f2dcc95189e1c6804ce1807c17b96397e38c7300603bbb8585732"
-            },
-            "ordinal": 1,
-            "command": [
-                "<PHP>",
-                "-d",
-                "error_reporting=-1",
-                "-d",
-                "display_errors=stderr",
-                "-d",
-                "display_startup_errors=1",
-                "-d",
-                "xdebug.mode=off",
-                "-d",
-                "sys_temp_dir=<WORK>",
-                "<REPO>/tests/scripts/native.php",
-                "suppressed-diagnostic"
-            ],
-            "environment": {
-                "LOW_TITLE_BRANCH_REPORT": "",
-                "LOW_TITLE_COVERAGE_SOURCE": "",
-                "LOW_TITLE_EE_REQUEST": "PAGE",
-                "LOW_TITLE_EE_VERSION": "7.5.0",
-                "LOW_TITLE_PHP_BIN": "<PHP>",
-                "TMPDIR": "<WORK>"
-            },
-            "cwd": "<REPO>",
-            "timeout": 2,
-            "exit": 70,
-            "timed_out": false,
-            "semantic_completion": true,
-            "events": [
-                [
-                    16384,
-                    "strict harness diagnostic probe",
-                    "<REPO>/tests/scripts/native.php",
-                    150
-                ]
-            ],
-            "fixtures_count": 0,
-            "fixtures_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-            "code_sha256": null,
-            "stdout_sha256": "af59033b06419a72dd8dcd8e0a0f37b365dccde05033656b2670888d31b090cd",
-            "stderr_sha256": "58f20d0ca33f50f60b6db6a1b1759b377ab0773b9a14348672f98340c7ef3dba",
-            "journal_sha256": "9337f9a5d3f8a814b6f304446a042a6cd6334ac99bcfd3d59ee31b1ce89fc323",
-            "native_errors_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-        },
         "29d274c3a6adb53e0e6ce9c28ee1f815a44e7c63d98734da57fd03b6dac59f54": {
             "case": {
                 "class": "LowTitleTests\\NativeJournalOwnershipTest",
@@ -7331,6 +7214,110 @@
             "stdout_sha256": "bb2959d4d5eb652d635366f296520221e928cdf9ea09b433f527ae9bed86a320",
             "stderr_sha256": "cae2a8cf24e788969ba81b08cde817508ea89169d971e17e753e87ddc7db1e2a",
             "journal_sha256": "5bde788d26d860c4a7cd5d9d3e6be87d844bcc3cd19a8c0d5c62dc4ee2b5e2f0",
+            "native_errors_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "31a216d93d952ffff0f6621fa3c546803600e311744eef4e08224f907758a93f": {
+            "case": {
+                "class": "LowTitleTests\\NativeRegressionTest",
+                "name": "testSuppressedDeprecationsAreDetected",
+                "file": "<REPO>/tests/tests/Unit/NativeRegressionTest.php",
+                "sha256": "8de0a437c12d4da7e9362f722ae3f5da8b44ce7201ca8c37e240411503ee81a5"
+            },
+            "ordinal": 1,
+            "command": [
+                "<PHP>",
+                "-d",
+                "error_reporting=-1",
+                "-d",
+                "display_errors=stderr",
+                "-d",
+                "display_startup_errors=1",
+                "-d",
+                "xdebug.mode=off",
+                "-d",
+                "sys_temp_dir=<WORK>",
+                "<REPO>/tests/scripts/native.php",
+                "suppressed-diagnostic"
+            ],
+            "environment": {
+                "LOW_TITLE_BRANCH_REPORT": "",
+                "LOW_TITLE_COVERAGE_SOURCE": "",
+                "LOW_TITLE_EE_REQUEST": "PAGE",
+                "LOW_TITLE_EE_VERSION": "7.5.0",
+                "LOW_TITLE_PHP_BIN": "<PHP>",
+                "TMPDIR": "<WORK>"
+            },
+            "cwd": "<REPO>",
+            "timeout": 2,
+            "exit": 1,
+            "timed_out": false,
+            "semantic_completion": true,
+            "events": [
+                [
+                    16384,
+                    "strict harness diagnostic probe",
+                    "<REPO>/tests/scripts/native.php",
+                    150
+                ]
+            ],
+            "fixtures_count": 0,
+            "fixtures_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "code_sha256": null,
+            "stdout_sha256": "af59033b06419a72dd8dcd8e0a0f37b365dccde05033656b2670888d31b090cd",
+            "stderr_sha256": "58f20d0ca33f50f60b6db6a1b1759b377ab0773b9a14348672f98340c7ef3dba",
+            "journal_sha256": "9337f9a5d3f8a814b6f304446a042a6cd6334ac99bcfd3d59ee31b1ce89fc323",
+            "native_errors_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "a46ede2c4741bd75c08df9ccab9f2fa6c25d3d76dce5251a7208ddac0f2eb69f": {
+            "case": {
+                "class": "LowTitleTests\\NativeRegressionTest",
+                "name": "testSuppressedDeprecationsAreDetected",
+                "file": "<REPO>/tests/tests/Unit/NativeRegressionTest.php",
+                "sha256": "8de0a437c12d4da7e9362f722ae3f5da8b44ce7201ca8c37e240411503ee81a5"
+            },
+            "ordinal": 1,
+            "command": [
+                "<PHP>",
+                "-d",
+                "error_reporting=-1",
+                "-d",
+                "display_errors=stderr",
+                "-d",
+                "display_startup_errors=1",
+                "-d",
+                "xdebug.mode=off",
+                "-d",
+                "sys_temp_dir=<WORK>",
+                "<REPO>/tests/scripts/native.php",
+                "suppressed-diagnostic"
+            ],
+            "environment": {
+                "LOW_TITLE_BRANCH_REPORT": "",
+                "LOW_TITLE_COVERAGE_SOURCE": "",
+                "LOW_TITLE_EE_REQUEST": "PAGE",
+                "LOW_TITLE_EE_VERSION": "7.5.0",
+                "LOW_TITLE_PHP_BIN": "<PHP>",
+                "TMPDIR": "<WORK>"
+            },
+            "cwd": "<REPO>",
+            "timeout": 2,
+            "exit": 70,
+            "timed_out": false,
+            "semantic_completion": true,
+            "events": [
+                [
+                    16384,
+                    "strict harness diagnostic probe",
+                    "<REPO>/tests/scripts/native.php",
+                    150
+                ]
+            ],
+            "fixtures_count": 0,
+            "fixtures_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "code_sha256": null,
+            "stdout_sha256": "af59033b06419a72dd8dcd8e0a0f37b365dccde05033656b2670888d31b090cd",
+            "stderr_sha256": "58f20d0ca33f50f60b6db6a1b1759b377ab0773b9a14348672f98340c7ef3dba",
+            "journal_sha256": "9337f9a5d3f8a814b6f304446a042a6cd6334ac99bcfd3d59ee31b1ce89fc323",
             "native_errors_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         }
     }

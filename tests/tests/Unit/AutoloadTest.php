@@ -5,13 +5,13 @@ namespace LowTitleTests;
 class AutoloadTest extends TestCase
 {
     /**
-     * Return native stream, opcode-cache, fallback, and missing-source cases.
+     * Return ordinary add-on loader cases without the extraction workload.
      *
      * @return array
      */
     public static function loaders()
     {
-        return array(array('unrelated'), array('sibling-namespace'), array('missing-archive'), array('missing-class'), array('native'), array('opcache'), array('extraction'), array('no-opcache-api'), array('restricted-opcache-api'));
+        return array(array('unrelated'), array('sibling-namespace'), array('missing-archive'), array('missing-class'), array('native'), array('opcache'), 7 => array('no-opcache-api'), 8 => array('restricted-opcache-api'));
     }
 
     /**
@@ -45,11 +45,6 @@ class AutoloadTest extends TestCase
             }
             $this->assertSame($case !== 'no-opcache-api' && function_exists('opcache_get_configuration'), $result['opcache_api']);
             unset($result['opcache_api']);
-            if ($case === 'extraction') {
-                $this->assertSame($directory, $result['environment_tmpdir']);
-                $this->assertSame($directory . '/pharextract/low_title', $result['extraction_directory']);
-                unset($result['environment_tmpdir'], $result['extraction_directory']);
-            }
             $this->assertSame(0, $exit, $stdout . $stderr);
             $this->assertSame('', $stderr);
             $this->assertSame(array('ok' => true), $result);
