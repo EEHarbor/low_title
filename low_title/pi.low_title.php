@@ -20,6 +20,20 @@ class Low_title extends Pi
 {
 
     /**
+     * Plugin return data
+     *
+     * @var         string
+     */
+    public $return_data;
+
+    /**
+     * Version, set by the parent constructor
+     *
+     * @var         string
+     */
+    public $version;
+
+    /**
      * Entry
      *
      * Get title for entry
