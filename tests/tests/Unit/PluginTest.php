@@ -164,12 +164,15 @@ class PluginTest extends TestCase
      */
     public static function customFields()
     {
-        return array(
-            array('entry', 'channel_fields', false, 'd.field_id_7 AS title'),
-            array('entry', 'channel_fields', 'yes', "IF(d.field_id_7='',t.title,d.field_id_7) AS title"),
-            array('category', 'category_fields', false, 'd.field_id_7 AS title'),
-            array('category', 'category_fields', 'yes', "IF(d.field_id_7='',c.cat_name,d.field_id_7) AS title"),
-        );
+        $sets = array();
+        foreach (array(false, true) as $own) {
+            $sets[] = array('entry', 'channel_fields', false, 'd.field_id_7 AS title', $own);
+            $sets[] = array('entry', 'channel_fields', 'yes', "IF(IFNULL(d.field_id_7,'')='',t.title,d.field_id_7) AS title", $own);
+            $sets[] = array('category', 'category_fields', false, 'd.field_id_7 AS title', $own);
+            $sets[] = array('category', 'category_fields', 'yes', "IF(IFNULL(d.field_id_7,'')='',c.cat_name,d.field_id_7) AS title", $own);
+        }
+
+        return $sets;
     }
 
     /**
@@ -180,11 +183,13 @@ class PluginTest extends TestCase
      * @param string $table
      * @param string|false $fallback
      * @param string $select
+     * @param bool $own Whether the field has a table of its own, as in EE 4 and later.
      * @return void
      */
-    public function testCustomFieldsAreSelectedAndCached($tag, $table, $fallback, $select)
+    public function testCustomFieldsAreSelectedAndCached($tag, $table, $fallback, $select, $own)
     {
-        $name = $tag . '_' . ($fallback ?: 'default');
+        $name = $tag . '_' . ($fallback ?: 'default') . ($own ? '_own' : '');
+        $this->environment->db->tableExists = $own;
         $this->environment->TMPL->tagparams = array('custom_field' => $name, 'fallback' => $fallback, 'format' => 'no');
         $this->environment->db->results = array(array(array('field_id' => 7)), array(array('title' => 'custom')), array(array('title' => 'cached')));
         $plugin = $this->plugin();
@@ -194,7 +199,7 @@ class PluginTest extends TestCase
         $calls = $this->environment->db->calls;
         $this->assertSame(array(array('select', 'field_id'), array('from', $table), array('where', 'field_name', $name), array('get')), array_slice($calls, 0, 4));
         $this->assertSame(array('select', $select, false), $calls[4]);
-        $this->assertContains(array('join', $tag === 'entry' ? 'exp_channel_data AS d' : 'exp_category_field_data AS d', $tag === 'entry' ? 'd.entry_id = t.entry_id' : 'd.cat_id = c.cat_id'), $calls);
+        $this->assertContains(array('join', ($tag === 'entry' ? 'exp_channel_data' : 'exp_category_field_data') . ($own ? '_field_7' : '') . ' AS d', $tag === 'entry' ? 'd.entry_id = t.entry_id' : 'd.cat_id = c.cat_id', 'left'), $calls);
         $this->assertCount(1, array_filter($calls, function ($call) use ($table) { return $call === array('from', $table); }));
         $this->assertSame(array(), $this->environment->db->results);
     }
