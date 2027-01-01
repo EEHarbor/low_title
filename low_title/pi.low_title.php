@@ -75,7 +75,7 @@ class Low_title extends Pi
         if ($params['custom_field']) {
             if ($field_id = $this->_get_channel_field_id($params['custom_field'])) {
                 $sql_select = (($params['fallback'] == 'yes')
-                    ? "IF(d.field_id_{$field_id}='',t.title,d.field_id_{$field_id})"
+                    ? "IF(IFNULL(d.field_id_{$field_id},'')='',t.title,d.field_id_{$field_id})"
                     : "d.field_id_{$field_id}") . " AS title";
             } else {
                 if ($params['show_error'] == 'yes') {
@@ -95,7 +95,7 @@ class Low_title extends Pi
 
         // extra join if needed
         if ($field_id) {
-            ee()->db->join('exp_channel_data AS d', 'd.entry_id = t.entry_id');
+            ee()->db->join($this->_get_data_table('channel_data', $field_id) . ' AS d', 'd.entry_id = t.entry_id', 'left');
         }
 
         // sql for entry_id
@@ -215,7 +215,7 @@ class Low_title extends Pi
         if ($params['custom_field']) {
             if ($field_id = $this->_get_category_field_id($params['custom_field'])) {
                 $sql_select = (($params['fallback'] == 'yes')
-                    ? "IF(d.field_id_{$field_id}='',c.cat_name,d.field_id_{$field_id})"
+                    ? "IF(IFNULL(d.field_id_{$field_id},'')='',c.cat_name,d.field_id_{$field_id})"
                     : "d.field_id_{$field_id}");
             } else {
                 if ($params['show_error'] == 'yes') {
@@ -235,7 +235,7 @@ class Low_title extends Pi
 
         // extra join if needed
         if ($field_id) {
-            ee()->db->join('exp_category_field_data AS d', 'd.cat_id = c.cat_id');
+            ee()->db->join($this->_get_data_table('category_field_data', $field_id) . ' AS d', 'd.cat_id = c.cat_id', 'left');
         }
 
         // sql for category_id
@@ -452,6 +452,19 @@ class Low_title extends Pi
         }
 
         return $map[$name];
+    }
+
+    /**
+     * Get the table a custom field's data is in: fields made in EE 4 or later have their own
+     *
+     * @access  private
+     * @return  string
+     */
+    private function _get_data_table($table, $field_id)
+    {
+        $own = $table . '_field_' . $field_id;
+
+        return 'exp_' . (ee()->db->table_exists($own) ? $own : $table);
     }
 
     /**
